@@ -73,3 +73,7 @@ Run `bun .apps/monkeyjump/src/cli.ts doctor` in a game's folder if a build fails
 Set `MJ=../monkeyjump` to use your own copy of monkeyjump. Without it, `build` keeps the newest `main` in `.apps/`.
 
 `dist/` goes to the `gh-pages` branch as one commit that replaces the last, so old builds don't pile up. On a new machine, `build` starts from what is published.
+
+## Licence
+
+The [MIT licence](LICENSE) covers the tools in this repo that build and check the site. Each game keeps the licence of its own repo.

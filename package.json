@@ -1,6 +1,7 @@
 {
   "name": "watch-games",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "update": "bun site.ts update",
