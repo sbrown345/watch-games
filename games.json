@@ -1,0 +1,200 @@
+{
+  "title": "Watch Games",
+  "about": "Games, small worlds and watch faces I made for a Garmin watch. They all play here, no watch needed.",
+  "site": "https://sbrown345.github.io/watch-games/",
+  "sections": [
+    {
+      "title": "Games",
+      "apps": [
+        {
+          "slug": "sorry-we-missed-you", "from": "github:sbrown345/sorry-we-missed-you",
+          "clip": { "video": "mj:assets/missed-you.mp4", "seconds": 9.8 },
+          "credit": "The meow in Sorry We Missed You is [a real cat](https://opengameart.org/content/meow), recorded by IgnasD (CC0)."
+        },
+        {
+          "slug": "starwake", "from": "github:sbrown345/starwake/demos/starwake",
+          "clip": { "video": "github:sbrown345/starwake/media/pursuit-and-race.mp4", "from": 17.5, "seconds": 9, "crop": 466 },
+          "page": {
+            "title": "Starwake Grand Prix",
+            "about": "A hover racer. Flick into a drift, countersteer to earn boost, and race five rivals through tunnels, loops and jumps.",
+            "background": "#120a24", "accent": "#ffcf33",
+            "controls": { "left": "Steer left", "right": "Steer right", "up": "Accelerate", "down": "Brake", "start": "Boost", "back": "Spin", "hold up": "Menu", "touch": "Flick sideways to drift, then hold the other side" }
+          }
+        },
+        {
+          "slug": "polarity", "from": "github:sbrown345/polarity", "prepare": "bun install && bun tools/build.ts",
+          "clip": { "video": "app:media/fight.mp4", "from": 0.5, "seconds": 8 },
+          "page": {
+            "title": "Polarity",
+            "about": "A one-on-one fighter. Hana and Kaiden fight through six chapters, from Giza to the Inner Light. It starts muted, so tap the speaker.",
+            "background": "#170b26", "accent": "#5fe3c8",
+            "controls": { "up": "Walk forward", "down": "Step back and guard", "start": "Jab", "back": "Pause", "left": "Hop", "right": "Heavy strike", "touch": "Swipe right to dash, left for a beam, up for a rising strike, down for a super" }
+          },
+          "credit": "Polarity: the film's narration uses Piper's LibriTTS-R voice, trained on [LibriTTS-R](https://www.openslr.org/141/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The announcer was made with [Chatterbox](https://github.com/resemble-ai/chatterbox) by Resemble AI. The music plays S. Christian Collins's [GeneralUser GS](https://github.com/mrbumpy409/GeneralUser-GS). Its story is a loose paraphrase of ideas from the Ra Contact, and isn't affiliated with or endorsed by L/L Research."
+        },
+        {
+          "slug": "rooklight", "from": "github:sbrown345/rooklight",
+          "clip": { "video": "mj:assets/rooklight.mp4" },
+          "page": {
+            "title": "Rooklight",
+            "about": "Chess by lamplight, against the watch or a friend. The camera flies down for the big moments.",
+            "background": "#0a1716", "accent": "#e2b45c",
+            "controls": { "start": "Play, or follow the action", "up": "High view", "down": "Low view", "back": "Pause", "touch": "Tap a piece, then a square" }
+          }
+        },
+        {
+          "slug": "drowned-meridian", "from": "github:sbrown345/drowned-meridian", "prepare": "bun install && bun tools/build.ts",
+          "clip": { "video": "app:media/harbour.mp4", "from": 3, "seconds": 9 },
+          "page": {
+            "title": "The Drowned Meridian",
+            "about": "A point-and-click adventure. The Azores, 1937: a telegraphist-diver, and a ghost signal in her dead grandfather's code.",
+            "background": "#101826", "accent": "#e8b56a",
+            "controls": { "up": "Show what you can use", "down": "Scrapbook", "start": "Satchel", "back": "Pause", "touch": "Tap the floor to walk, or a thing to look at it" }
+          }
+        },
+        {
+          "slug": "rift-runner", "from": "github:sbrown345/rift-runner",
+          "clip": { "video": "app:docs/flight.mp4", "from": 0.3, "seconds": 8 },
+          "page": {
+            "title": "Rift Runner",
+            "about": "Fly down a canyon at sunset. Collect the crystals and miss the red spires. Three hits and you're wrecked.",
+            "background": "#120a33", "accent": "#4fe0e6",
+            "controls": { "left": "Steer left", "right": "Steer right", "up": "Step left", "down": "Step right", "start": "Boost", "back": "Pause", "hold up": "Options" }
+          }
+        },
+        { "slug": "firebridge", "from": "demo:firebridge", "clip": { "video": "mj:assets/firebridge.mp4" } },
+        { "slug": "duat", "from": "demo:duat", "clip": { "video": "mj:assets/duat.mp4", "seconds": 8 } },
+        { "slug": "bellwake", "from": "demo:bellwake", "clip": { "script": "wait 450ms; tap 233 210; wait 1630ms; press enter; wait 800ms; tap 233 180; wait 1760ms; press enter; wait 920ms; swipe left; wait 850ms; swipe left; wait 1s", "from": 0.3, "seconds": 8 } },
+        {
+          "slug": "raycrawl", "from": "demo:raycrawl", "clip": { "script": "wait 7s", "from": 1, "seconds": 3.5 },
+          "page": {
+            "title": "RayCrawl",
+            "about": "The corridor that Duat grew from. It walks itself until you take over.",
+            "background": "#14110d", "accent": "#d9a066",
+            "controls": { "up": "Walk forward", "down": "Walk back", "start": "Turn right", "back": "Turn left", "hold up": "Watch the demo" }
+          }
+        },
+        { "slug": "tictactoe", "from": "demo:tictactoe", "clip": { "script": "wait 1s; press enter; wait 3s", "seconds": 4, "still": 0.9 } }
+      ]
+    },
+    {
+      "title": "Worlds to walk around",
+      "apps": [
+        { "slug": "tilewind-3d", "from": "demo:tilewind-3d", "clip": { "video": "mj:assets/tilewind-3d.mp4", "from": 1, "seconds": 7.4 } },
+        {
+          "slug": "atelier-astra", "from": "demo:atelier-astra", "clip": { "video": "mj:assets/astra.mp4", "from": 1, "seconds": 9 },
+          "page": {
+            "title": "Atelier Astra",
+            "about": "Walk through a sunken cathedral, a golden sanctuary and a moonlit pagoda, and change the weather as you go.",
+            "background": "#0d1026", "accent": "#e5b3ff",
+            "controls": { "up": "Light the floor", "down": "Next world", "start": "Change the light", "back": "Leave", "touch": "Tap to walk. Swipe up or down to move the camera" }
+          }
+        },
+        {
+          "slug": "oddyssey", "from": "github:sbrown345/oddyssey/watch", "clip": { "video": "github:sbrown345/oddyssey/media/oddyssey.mp4", "from": 2, "seconds": 9 },
+          "page": {
+            "title": "Oddyssey",
+            "about": "Walk the island where Odysseus washed ashore, from the river mouth to the twin harbours.",
+            "background": "#15252b", "accent": "#e9c46a",
+            "controls": { "touch": "Tap to walk. Swipe sideways to turn" }
+          }
+        },
+        {
+          "slug": "sunreef", "from": "github:sbrown345/sunreef", "clip": { "video": "app:media/sunreef.mp4", "from": 1, "seconds": 9 },
+          "page": {
+            "title": "Sunreef",
+            "about": "A tiny block island. Pat the animals, dig down to the cavern, and build your way back up.",
+            "background": "#0c2730", "accent": "#ffd45e",
+            "controls": { "up": "Walk forward", "down": "Walk back", "start": "Build", "touch": "Tap the middle to step. Drag sideways to look round" }
+          }
+        },
+        { "slug": "tilewind", "from": "demo:tilewind", "clip": { "script": "wait 16s", "from": 5, "seconds": 9 } },
+        {
+          "slug": "tilewind-town", "from": "demo:tilewind-town", "clip": { "script": "wait 16s", "from": 5, "seconds": 9 },
+          "page": {
+            "title": "Tilewind Town",
+            "about": "A village with no paths to follow. Wander anywhere and find 19 stars.",
+            "background": "#141a26", "accent": "#ffb35c",
+            "controls": { "up": "Turn left", "down": "Turn right", "start": "Walk or stop", "back": "Leave", "touch": "Hold high to walk that way. Tap the sky to skip three hours" }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Graphics experiments",
+      "apps": [
+        { "slug": "vitrine2", "from": "demo:vitrine2", "clip": { "video": "mj:assets/vitrine2.mp4", "from": 6, "seconds": 6 } },
+        {
+          "slug": "afterglow", "from": "demo:afterglow", "clip": { "video": "mj:assets/afterglow.mp4", "seconds": 12 },
+          "page": {
+            "title": "Afterglow",
+            "about": "A black hole, a jellyfish, a shape-shifting knot and a tunnel of light.",
+            "background": "#0b0a1a", "accent": "#ff8b4a",
+            "controls": { "up": "Last scene", "down": "Next scene", "start": "Play with it", "back": "Leave", "touch": "Tap to play with it" }
+          }
+        },
+        { "slug": "mirage2", "from": "demo:mirage2", "clip": { "video": "mj:assets/mirage2.mp4", "seconds": 12 } },
+        { "slug": "sunflower", "from": "demo:sunflower", "clip": { "script": "wait 10s", "from": 2, "seconds": 7 } },
+        {
+          "slug": "mirage", "from": "demo:mirage", "clip": { "script": "wait 4s; press enter; wait 3s; press down; wait 5s", "from": 2, "seconds": 9 },
+          "page": {
+            "title": "Mirage",
+            "about": "A seaplane over islands, a rainy Paris alley, an airship above the clouds and a chapel in a snow globe.",
+            "background": "#171420", "accent": "#ffb457",
+            "controls": { "up": "Last scene", "down": "Next scene", "start": "Its special effect", "back": "Leave", "left": "Steer left", "right": "Steer right" }
+          }
+        },
+        {
+          "slug": "atelier-lab", "from": "demo:atelier-lab", "clip": { "video": "mj:assets/atelier-lab.mp4", "seconds": 10 },
+          "page": {
+            "title": "Atelier Lab",
+            "about": "Two studies: a pagoda with real depth, and oil paint that catches a moving lamp.",
+            "background": "#161022", "accent": "#ffb03b",
+            "controls": { "up": "Steer right, or look closer", "down": "Steer left, or show the strokes", "start": "Other study", "back": "Leave", "touch": "Tap a side to steer, or slide the gold line" }
+          }
+        },
+        {
+          "slug": "astra-camera", "from": "demo:astra-camera", "clip": { "script": "wait 2s; press enter; wait 200ms; press enter; wait 200ms; tap 95 310; wait 9s", "from": 3, "seconds": 8 },
+          "page": {
+            "title": "Astra Camera",
+            "about": "Fly a camera round the cathedral from Atelier Astra while the explorer walks.",
+            "background": "#0d1026", "accent": "#d9a4ff",
+            "controls": { "up": "Closer", "down": "Further back", "start": "Walk, place the camera, or let it fly", "back": "Leave", "touch": "Tap to walk. Drag to move the camera" }
+          }
+        },
+        {
+          "slug": "lantern-camera", "from": "demo:lantern-camera", "clip": { "script": "wait 3s; press up; wait 1s; press up; wait 1s; press up; wait 1s; press up; wait 1s; press up; wait 1s; swipe left; wait 2s", "from": 2, "seconds": 8 },
+          "page": {
+            "title": "Lantern Camera",
+            "about": "A lantern hall and a vault. Find the key and open the gate.",
+            "background": "#15100c", "accent": "#ffb648",
+            "controls": { "up": "Walk forward", "down": "Walk back", "start": "Use what's beside you", "touch": "Tap to walk there. Swipe to turn" }
+          }
+        },
+        { "slug": "vitrine", "from": "demo:vitrine", "clip": { "video": "mj:assets/vitrine.mp4" } }
+      ]
+    },
+    {
+      "title": "Watch faces and glances",
+      "apps": [
+        {
+          "slug": "heliopolis", "from": "github:sbrown345/heliopolis", "clip": { "video": "app:docs/city.mp4", "seconds": 14 },
+          "page": {
+            "title": "Heliopolis",
+            "about": "A golden city above the hands. Its windows go dark as the battery drains.",
+            "background": "#0b0a08", "accent": "#e0b354"
+          }
+        },
+        {
+          "slug": "station", "from": "demo:station", "clip": { "script": "wait 6s", "seconds": 6 },
+          "page": {
+            "title": "Station",
+            "about": "A railway clock with gilt hands and a red disc for the seconds.",
+            "background": "#17120f", "accent": "#e5484d"
+          }
+        },
+        { "slug": "steps", "from": "demo:steps", "clip": { "script": "wait 3s", "seconds": 3 } }
+      ]
+    }
+  ]
+}

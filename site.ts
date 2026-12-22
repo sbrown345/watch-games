@@ -1,0 +1,154 @@
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { availableParallelism, tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { $ } from "bun";
+import { type App, apps, CLONES, DIST, HERE, MJ, type PageSettings, pick, site } from "./games.ts";
+import { indexPage } from "./index-page.ts";
+
+const PAGES_BRANCH = "gh-pages";
+const CLIP_SIZE = 320;
+
+const readJson = (file: string) => JSON.parse(readFileSync(file, "utf8"));
+
+const pulls = new Map<string, Promise<string>>();
+
+function clone(owner: string, repo: string): Promise<string> {
+  const key = `${owner}/${repo}`, dir = join(CLONES, repo);
+  const pull = async () => {
+    if (existsSync(dir)) {
+      await $`git -C ${dir} fetch -q --depth 1 origin HEAD && git -C ${dir} reset -q --hard FETCH_HEAD`.quiet();
+    } else await $`git clone -q --depth 1 https://github.com/${key}.git ${dir}`.quiet();
+    return dir;
+  };
+  if (!pulls.has(key)) pulls.set(key, pull());
+  return pulls.get(key)!;
+}
+
+// demo:name and mj:path are in monkeyjump, app:path in the app's own folder, github:owner/repo/path in a clone, and the rest beside this file.
+async function locate(where: string, app = HERE): Promise<string> {
+  const [, kind, path = ""] = /^(demo|mj|app|github):(.*)$/.exec(where) ?? [];
+  if (kind === "demo") return join(MJ, "demos", path);
+  if (kind === "mj") return join(MJ, path);
+  if (kind === "app") return join(app, path);
+  if (kind !== "github") return resolve(HERE, where);
+  const [owner = "", repo = "", ...rest] = path.split("/");
+  return join(await clone(owner, repo), ...rest);
+}
+
+function settingsOf(app: App, dir: string): PageSettings {
+  const own = join(dir, "web.json");
+  const page = { ...(existsSync(own) && readJson(own)), ...app.page };
+  if (!page.title || !page.about) throw new Error(`${app.slug} needs a title and an about, in its web.json or in games.json`);
+  const links = [{ text: "More watch games", url: site.site }];
+  if (app.credit) links.push({ text: "Credits", url: `${site.site}#credits` });
+  return { ...page, links };
+}
+
+async function film(app: App, dir: string, out: string) {
+  const { script, video, from = 0, seconds = 60, crop } = app.clip;
+  let source = video ? await locate(video, dir) : "", start = from;
+  if (script) {
+    source = join(out, "recording.mp4");
+    start = 0;
+    await $`bun ${MJ}/src/cli.ts record ${dir} ${source} ${script} --build --release --from ${from}s --frames ${Math.ceil(seconds * 60)} --fps 30`.quiet();
+  }
+  const cut = crop ? `crop=${crop}:${crop}:0:0,` : "";
+  await $`ffmpeg -v error -y -ss ${start} -t ${seconds} -i ${source} -an -vf ${`${cut}scale=${CLIP_SIZE}:${CLIP_SIZE}:flags=lanczos,fps=20`} -c:v libx264 -crf 27 -preset slow -pix_fmt yuv420p -movflags +faststart ${join(out, "clip.mp4")}`.quiet();
+  const still = Math.min(seconds, Number((await $`ffprobe -v error -show_entries format=duration -of csv=p=0 ${join(out, "clip.mp4")}`.text()).trim())) * (app.clip.still ?? 0.5);
+  await $`ffmpeg -v error -y -ss ${still} -i ${join(out, "clip.mp4")} -frames:v 1 -quality 80 ${join(out, "still.webp")}`.quiet();
+  await $`ffmpeg -v error -y -ss ${start + still} -i ${source} -vf ${`${cut}scale=466:466`} -frames:v 1 ${join(out, "index.png")}`.quiet();
+  if (script) rmSync(source);
+}
+
+async function build(app: App) {
+  const dir = await locate(app.from), out = join(CLONES, ".new", app.slug);
+  if (!existsSync(dir)) throw new Error(`there is no ${dir}`);
+  rmSync(out, { recursive: true, force: true });
+  mkdirSync(out, { recursive: true });
+  if (app.prepare) await $`sh -c ${app.prepare}`.cwd(dir).env({ ...process.env, MJ }).quiet();
+  const settings = join(out, "page.json");
+  writeFileSync(settings, JSON.stringify(settingsOf(app, dir)));
+  await $`bun ${MJ}/src/cli.ts web ${dir} ${join(out, "index.html")} --build --release --page ${settings} --url ${`${site.site}${app.slug}/`}`.quiet();
+  await film(app, dir, out);
+  const live = join(DIST, app.slug);
+  rmSync(live, { recursive: true, force: true });
+  renameSync(out, live);
+}
+
+async function restore() {
+  if (existsSync(DIST)) return;
+  const live = await $`git ls-remote --heads origin ${PAGES_BRANCH}`.cwd(HERE).nothrow().quiet();
+  if (live.stdout.length === 0) return void mkdirSync(DIST);
+  const origin = (await $`git remote get-url origin`.cwd(HERE).text()).trim();
+  await $`git clone -q --depth 1 -b ${PAGES_BRANCH} ${origin} ${DIST}`;
+  rmSync(join(DIST, ".git"), { recursive: true });
+}
+
+function writeIndex() {
+  const missing = apps.filter((a) => !existsSync(join(DIST, a.slug, "index.html")));
+  if (missing.length) throw new Error(`not built yet: ${missing.map((a) => a.slug).join(" ")}`);
+  for (const name of readdirSync(DIST, { withFileTypes: true })) if (name.isDirectory() && !apps.some((a) => a.slug === name.name)) rmSync(join(DIST, name.name), { recursive: true });
+  writeFileSync(join(DIST, "index.html"), indexPage(site, (app) => {
+    const page = readJson(join(DIST, app.slug, "page.json"));
+    return { ...page, bytes: statSync(join(DIST, app.slug, "index.html")).size };
+  }));
+  writeFileSync(join(DIST, ".nojekyll"), "");
+}
+
+async function buildAll(slugs: string[]) {
+  mkdirSync(CLONES, { recursive: true });
+  if (!process.env.MJ) await $`bun install`.cwd(await clone("sbrown345", "monkeyjump")).quiet();
+  await restore();
+  const queue = [...pick(slugs)], failed: string[] = [];
+  const work = async () => {
+    for (let app = queue.shift(); app; app = queue.shift()) {
+      const begun = Date.now();
+      try {
+        await build(app);
+        console.log(`${app.slug}: ${((Date.now() - begun) / 1000).toFixed(0)} s`);
+      } catch (e) {
+        failed.push(app.slug);
+        console.error(`${app.slug} FAILED: ${e instanceof $.ShellError ? e.stderr.toString() || e.stdout.toString() : e}`);
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.max(1, Math.floor(availableParallelism() / 5)) }, work));
+  if (failed.length) throw new Error(`failed: ${failed.join(" ")}. The rest are built, and nothing was published`);
+  writeIndex();
+}
+
+function serve(port: number) {
+  return Bun.serve({ port, async fetch(request) {
+    const path = decodeURIComponent(new URL(request.url).pathname);
+    const file = Bun.file(join(DIST, path.endsWith("/") ? `${path}index.html` : path));
+    return (await file.exists()) ? new Response(file) : new Response("not here", { status: 404 });
+  } });
+}
+
+async function publish() {
+  await restore();
+  writeIndex();
+  const origin = (await $`git remote get-url origin`.cwd(HERE).text()).trim();
+  const [name, email] = await Promise.all(["name", "email"].map(async (k) => (await $`git config user.${k}`.cwd(HERE).text()).trim()));
+  const work = join(tmpdir(), `watch-games-${process.pid}`);
+  await $`cp -r ${DIST} ${work}`;
+  const git = ["-C", work, "-c", `user.name=${name}`, "-c", `user.email=${email}`];
+  await $`git ${git} init -q -b ${PAGES_BRANCH} && git ${git} add -A && git ${git} commit -qm "Publish" && git ${git} push -q --force ${origin} ${PAGES_BRANCH}`;
+  rmSync(work, { recursive: true });
+  console.log(`published to ${site.site} (GitHub takes a minute or so)`);
+}
+
+async function update(slugs: string[]) {
+  await buildAll(slugs);
+  const checked = await $`bun check.ts ${slugs}`.cwd(HERE).nothrow();
+  if (checked.exitCode !== 0) throw new Error("a page is broken, so nothing was published");
+  await publish();
+}
+
+const [command, ...rest] = process.argv.slice(2);
+if (command === "update") await update(rest);
+else if (command === "build") await buildAll(rest);
+else if (command === "index") writeIndex();
+else if (command === "publish") await publish();
+else if (command === "serve") console.log(`http://localhost:${serve(Number(rest[0] ?? 8080)).port}/`);
+else throw new Error("bun site.ts update [slug…] | build [slug…] | index | serve [port] | publish");

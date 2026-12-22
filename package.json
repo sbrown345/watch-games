@@ -1,0 +1,16 @@
+{
+  "name": "watch-games",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "update": "bun site.ts update",
+    "build": "bun site.ts build",
+    "check": "bun check.ts",
+    "serve": "bun site.ts serve",
+    "publish": "bun site.ts publish"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.5.0",
+    "typescript": "^7.1.2"
+  }
+}
