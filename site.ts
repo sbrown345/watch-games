@@ -1,5 +1,5 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { availableParallelism, tmpdir } from "node:os";
+import { availableParallelism } from "node:os";
 import { join, resolve } from "node:path";
 import { $ } from "bun";
 import { type App, apps, CLONES, DIST, HERE, MJ, type PageSettings, pick, site } from "./games.ts";
@@ -130,7 +130,10 @@ async function publish() {
   writeIndex();
   const origin = (await $`git remote get-url origin`.cwd(HERE).text()).trim();
   const [name, email] = await Promise.all(["name", "email"].map(async (k) => (await $`git config user.${k}`.cwd(HERE).text()).trim()));
-  const work = join(tmpdir(), `watch-games-${process.pid}`);
+  // Inside this repo, so git signs in with the account it uses here.
+  const work = join(CLONES, ".publish");
+  mkdirSync(CLONES, { recursive: true });
+  rmSync(work, { recursive: true, force: true });
   await $`cp -r ${DIST} ${work}`;
   const git = ["-C", work, "-c", `user.name=${name}`, "-c", `user.email=${email}`];
   await $`git ${git} init -q -b ${PAGES_BRANCH} && git ${git} add -A && git ${git} commit -qm "Publish" && git ${git} push -q --force ${origin} ${PAGES_BRANCH}`;
