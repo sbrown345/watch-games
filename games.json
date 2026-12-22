@@ -64,7 +64,6 @@
         },
         { "slug": "firebridge", "from": "demo:firebridge", "clip": { "video": "mj:assets/firebridge.mp4" } },
         { "slug": "duat", "from": "demo:duat", "clip": { "video": "mj:assets/duat.mp4", "seconds": 8 } },
-        { "slug": "bellwake", "from": "demo:bellwake", "clip": { "script": "wait 450ms; tap 233 210; wait 1630ms; press enter; wait 800ms; tap 233 180; wait 1760ms; press enter; wait 920ms; swipe left; wait 850ms; swipe left; wait 1s", "from": 0.3, "seconds": 8 } },
         {
           "slug": "raycrawl", "from": "demo:raycrawl", "clip": { "script": "wait 7s", "from": 1, "seconds": 3.5 },
           "page": {
@@ -109,6 +108,7 @@
           }
         },
         { "slug": "tilewind", "from": "demo:tilewind", "clip": { "script": "wait 16s", "from": 5, "seconds": 9 } },
+        { "slug": "bellwake", "from": "demo:bellwake", "clip": { "script": "wait 450ms; tap 233 210; wait 1630ms; press enter; wait 800ms; tap 233 180; wait 1760ms; press enter; wait 920ms; swipe left; wait 850ms; swipe left; wait 1s", "from": 0.3, "seconds": 8 } },
         {
           "slug": "tilewind-town", "from": "demo:tilewind-town", "clip": { "script": "wait 16s", "from": 5, "seconds": 9 },
           "page": {

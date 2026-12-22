@@ -87,6 +87,7 @@ ${s.apps.slice(i === 0 ? 1 : 0).map((a) => card(a, read(a))).join("\n")}
 <h2 id="credits">Credits</h2>
 ${credits.map((c) => `<p>${linked(c)}</p>`).join("\n")}
 </footer>
+<script type="speculationrules">{ "prefetch": [{ "where": { "selector_matches": ".lead, .card" }, "eagerness": "moderate" }] }</script>
 <script>
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const seen = new IntersectionObserver((entries) => {
