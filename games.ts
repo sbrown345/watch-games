@@ -26,7 +26,7 @@ export interface App {
   clip: Clip;
   page?: Partial<PageSettings>;
   credit?: string;
-  // How the first game is introduced at the top of the page.
+  // Gives it a banner at the top of the page, with these words.
   top?: { label: string; subtitle: string; about: string };
 }
 

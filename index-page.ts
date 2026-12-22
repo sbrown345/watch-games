@@ -15,8 +15,17 @@ function card(app: App, { title, about, accent = "#ff9a6b", bytes }: Card): stri
   return `<li><a class="card" href="${app.slug}/" style="--accent:${accent}">${watch(app)}<strong>${escape(title)}</strong><span class="about">${escape(about)}</span>${mb >= WORTH_WARNING_MB ? `<small>${mb} MB to load</small>` : ""}</a></li>`;
 }
 
+function banner(app: App, { title, about, accent }: Card): string {
+  const { top } = app;
+  return `<a class="lead" href="${app.slug}/" style="--accent:${accent}">
+<span>${top ? `<span class="label">${escape(top.label)}</span>` : ""}<h2>${escape(title)}</h2>${top ? `<span class="subtitle">${escape(top.subtitle)}</span>` : ""}<p>${escape(top?.about ?? about)}</p><span class="play">Play</span></span>
+${watch(app)}
+</a>`;
+}
+
 export function indexPage(site: typeof Site, read: (app: App) => Card): string {
-  const [first] = site.sections[0]!.apps, lead = read(first!);
+  const first = site.sections[0]!.apps[0]!;
+  const featured = site.sections.flatMap((s) => s.apps).filter((a) => a === first || a.top);
   const credits = site.sections.flatMap((s) => s.apps).flatMap((a) => a.credit ?? []);
   return `<!DOCTYPE html>
 <html lang="en">
@@ -28,7 +37,7 @@ export function indexPage(site: typeof Site, read: (app: App) => Card): string {
 <meta property="og:description" content="${escape(site.about)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${site.site}">
-<meta property="og:image" content="${site.site}${first!.slug}/index.png">
+<meta property="og:image" content="${site.site}${first.slug}/index.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c0e12">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23181c24' stroke='%23268cff' stroke-width='3'/%3E%3Cpath d='M13 10l9 6-9 6z' fill='%23fff'/%3E%3C/svg%3E">
@@ -45,6 +54,8 @@ h2 { font-size: 20px; margin: 72px 0 24px; letter-spacing: -.01em; }
 .watch { display: block; aspect-ratio: 1; border-radius: 50%; background: #000; padding: 3.2%; box-shadow: inset 0 0 0 1px #2c323d, inset 0 0 0 6px #171b22, 0 18px 40px -22px #000; transition: box-shadow .2s; }
 video { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 .lead { display: grid; grid-template-columns: 1fr minmax(0, 460px); gap: 56px; align-items: center; margin-top: 40px; text-decoration: none; }
+.lead + .lead { grid-template-columns: minmax(0, 460px) 1fr; margin-top: 72px; }
+.lead + .lead .watch { order: -1; }
 .lead h2 { font-size: clamp(40px, 6.4vw, 76px); line-height: .98; letter-spacing: -.035em; margin: 0 0 20px; text-wrap: balance; }
 .label { display: block; margin-bottom: 14px; color: var(--accent); font-size: 15px; font-weight: 650; }
 .subtitle { display: block; margin: -6px 0 18px; font-size: clamp(22px, 2.6vw, 30px); font-weight: 600; line-height: 1.2; letter-spacing: -.015em; }
@@ -66,7 +77,8 @@ footer p { max-width: 80ch; margin: 0 0 12px; }
 footer h2 { font-size: 15px; margin: 24px 0 8px; color: var(--paper); }
 @media (max-width: 760px) {
   header { padding-top: 24px; }
-  .lead { grid-template-columns: 1fr; gap: 28px; margin-top: 28px; }
+  .lead, .lead + .lead { grid-template-columns: 1fr; gap: 28px; }
+  .lead { margin-top: 28px; }
   .lead .watch { order: -1; width: min(100%, 340px); margin-inline: auto; }
   h2 { margin-top: 56px; }
   ul { grid-template-columns: repeat(2, 1fr); gap: 32px 18px; }
@@ -77,14 +89,11 @@ footer h2 { font-size: 15px; margin: 24px 0 8px; color: var(--paper); }
 <p>${escape(site.about)}</p>
 </header>
 <main>
-<a class="lead" href="${first!.slug}/" style="--accent:${lead.accent}">
-<span>${first!.top ? `<span class="label">${escape(first!.top.label)}</span>` : ""}<h2>${escape(lead.title)}</h2>${first!.top ? `<span class="subtitle">${escape(first!.top.subtitle)}</span>` : ""}<p>${escape(first!.top?.about ?? lead.about)}</p><span class="play">Play</span></span>
-${watch(first!)}
-</a>
+${featured.map((a) => banner(a, read(a))).join("\n")}
 ${site.note ? `<aside><h2>${escape(site.note.title)}</h2><p>${linked(site.note.text)}</p></aside>` : ""}
 ${site.sections.map((s, i) => `<section><h2>${escape(i === 0 ? `More ${s.title.toLowerCase()}` : s.title)}</h2>
 <ul>
-${s.apps.slice(i === 0 ? 1 : 0).map((a) => card(a, read(a))).join("\n")}
+${s.apps.filter((a) => !featured.includes(a)).map((a) => card(a, read(a))).join("\n")}
 </ul></section>`).join("\n")}
 </main>
 <footer>

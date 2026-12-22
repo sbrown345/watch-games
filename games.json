@@ -84,7 +84,11 @@
     {
       "title": "Worlds to walk around",
       "apps": [
-        { "slug": "tilewind-3d", "from": "demo:tilewind-3d", "clip": { "video": "mj:assets/tilewind-3d.mp4", "from": 1, "seconds": 7.4 } },
+        {
+          "slug": "tilewind-3d", "from": "demo:tilewind-3d",
+          "top": { "label": "Featured world", "subtitle": "Mind the Pigs", "about": "A small 3D town to walk and fly around. Deliver five letters before dawn. One is for the pigs, so follow the bells." },
+          "clip": { "video": "mj:assets/tilewind-3d-pigs.mp4", "from": 1, "seconds": 8.6, "still": 0.62 }
+        },
         {
           "slug": "atelier-astra", "from": "demo:atelier-astra", "clip": { "video": "mj:assets/astra.mp4", "from": 1, "seconds": 9 },
           "page": {
