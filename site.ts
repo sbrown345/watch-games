@@ -37,7 +37,8 @@ async function locate(where: string, app = HERE): Promise<string> {
 
 async function settingsOf(app: App, dir: string): Promise<PageSettings> {
   const own = join(dir, "web.json");
-  const page = { ...(existsSync(own) && readJson(own)), ...app.page };
+  // The app's own DevTools tabs are source code, which --no-source leaves out.
+  const { devtools: _, ...page } = { ...(existsSync(own) && readJson(own)), ...app.page };
   if (!page.title || !page.about) throw new Error(`${app.slug} needs a title and an about, in its web.json or in games.json`);
   if (page.icons) {
     // The page's settings are written somewhere else, so its pictures go along in them.
