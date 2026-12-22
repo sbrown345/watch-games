@@ -15,6 +15,7 @@ export interface PageSettings {
   about: string;
   background?: string;
   accent?: string;
+  icons?: Record<string, string>;
   links?: { text: string; url: string }[];
 }
 

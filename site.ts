@@ -35,10 +35,15 @@ async function locate(where: string, app = HERE): Promise<string> {
   return join(await clone(owner, repo), ...rest);
 }
 
-function settingsOf(app: App, dir: string): PageSettings {
+async function settingsOf(app: App, dir: string): Promise<PageSettings> {
   const own = join(dir, "web.json");
   const page = { ...(existsSync(own) && readJson(own)), ...app.page };
   if (!page.title || !page.about) throw new Error(`${app.slug} needs a title and an about, in its web.json or in games.json`);
+  if (page.icons) {
+    // The page's settings are written somewhere else, so its pictures go along in them.
+    const { pictureUrl } = await import(join(MJ, "src/web/settings.ts"));
+    page.icons = Object.fromEntries(Object.entries(page.icons as Record<string, string>).map(([input, picture]) => [input, pictureUrl(own, picture)]));
+  }
   const links = [{ text: "More watch games", url: site.site }];
   if (app.credit) links.push({ text: "Credits", url: `${site.site}#credits` });
   return { ...page, links };
@@ -67,7 +72,7 @@ async function build(app: App) {
   mkdirSync(out, { recursive: true });
   if (app.prepare) await $`sh -c ${app.prepare}`.cwd(dir).env({ ...process.env, MJ }).quiet();
   const settings = join(out, "page.json");
-  writeFileSync(settings, JSON.stringify(settingsOf(app, dir)));
+  writeFileSync(settings, JSON.stringify(await settingsOf(app, dir)));
   const page = await $`bun ${MJ}/src/cli.ts web ${dir} ${join(out, "index.html")} --build --release --split --debug --no-source --page ${settings} --url ${`${site.site}${app.slug}/`} --json`.quiet().json() as { sourceFiles: number };
   if (page.sourceFiles !== 0) throw new Error("the page holds source code, and the site is public");
   await film(app, dir, out);
