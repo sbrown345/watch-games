@@ -42,6 +42,7 @@ Add an entry to a section of [games.json](games.json), then run `bun run update 
 | `clip` | The moving preview. `script` plays the game with monkeyjump's script steps and films it. `video` uses a film you have (`app:` is the game's folder, `mj:` is monkeyjump's). `from` and `seconds` cut it, and `still` picks the picture shown before it plays, from 0 to 1 |
 | `page` | Title, description, colours, button labels and button icons (files in the game's folder). Leave it out if the game has a `web.json` |
 | `prepare` | A shell command to run in the game's folder before building |
+| `top` | For the first game only: the label, subtitle and description it has at the top of the page |
 | `credit` | A line for the credits at the foot of the page |
 
 To take a game off the site, delete its entry and run `bun run publish`.

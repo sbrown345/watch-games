@@ -26,6 +26,8 @@ export interface App {
   clip: Clip;
   page?: Partial<PageSettings>;
   credit?: string;
+  // How the first game is introduced at the top of the page.
+  top?: { label: string; subtitle: string; about: string };
 }
 
 export const site: { title: string; about: string; site: string; sections: { title: string; apps: App[] }[] } = games;

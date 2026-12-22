@@ -39,13 +39,15 @@ body { margin: 0; background: var(--ink); color: var(--paper); font: 16px/1.5 sy
 main, header, footer { width: min(1180px, 100% - 40px); margin-inline: auto; }
 a { color: inherit; }
 header { padding-top: 40px; }
-h1 { font-size: 22px; margin: 0; letter-spacing: -.01em; }
-header p { margin: 4px 0 0; color: var(--quiet); max-width: 60ch; }
+h1 { font-size: 34px; line-height: 1.15; margin: 0; letter-spacing: -.02em; }
+header p { margin: 6px 0 0; color: var(--quiet); max-width: 60ch; }
 h2 { font-size: 20px; margin: 72px 0 24px; letter-spacing: -.01em; }
 .watch { display: block; aspect-ratio: 1; border-radius: 50%; background: #000; padding: 3.2%; box-shadow: inset 0 0 0 1px #2c323d, inset 0 0 0 6px #171b22, 0 18px 40px -22px #000; transition: box-shadow .2s; }
 video { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 .lead { display: grid; grid-template-columns: 1fr minmax(0, 460px); gap: 56px; align-items: center; margin-top: 40px; text-decoration: none; }
 .lead h2 { font-size: clamp(40px, 6.4vw, 76px); line-height: .98; letter-spacing: -.035em; margin: 0 0 20px; text-wrap: balance; }
+.label { display: block; margin-bottom: 14px; color: var(--accent); font-size: 15px; font-weight: 650; }
+.subtitle { display: block; margin: -6px 0 18px; font-size: clamp(22px, 2.6vw, 30px); font-weight: 600; line-height: 1.2; letter-spacing: -.015em; }
 .lead p { font-size: 19px; color: #c8ced9; max-width: 38ch; margin: 0 0 28px; }
 .play { display: inline-block; background: var(--accent); color: #fff; font-weight: 650; padding: 12px 26px; border-radius: 999px; }
 ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 40px 32px; }
@@ -73,7 +75,7 @@ footer h2 { font-size: 15px; margin: 24px 0 8px; color: var(--paper); }
 </header>
 <main>
 <a class="lead" href="${first!.slug}/" style="--accent:${lead.accent}">
-<span><h2>${escape(lead.title)}</h2><p>${escape(lead.about)}</p><span class="play">Play</span></span>
+<span>${first!.top ? `<span class="label">${escape(first!.top.label)}</span>` : ""}<h2>${escape(lead.title)}</h2>${first!.top ? `<span class="subtitle">${escape(first!.top.subtitle)}</span>` : ""}<p>${escape(first!.top?.about ?? lead.about)}</p><span class="play">Play</span></span>
 ${watch(first!)}
 </a>
 ${site.sections.map((s, i) => `<section><h2>${escape(i === 0 ? `More ${s.title.toLowerCase()}` : s.title)}</h2>
