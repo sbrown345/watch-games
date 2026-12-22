@@ -30,7 +30,7 @@ export interface App {
   top?: { label: string; subtitle: string; about: string };
 }
 
-export const site: { title: string; about: string; site: string; sections: { title: string; apps: App[] }[] } = games;
+export const site: { title: string; about: string; note?: { title: string; text: string }; site: string; sections: { title: string; apps: App[] }[] } = games;
 export const apps = site.sections.flatMap((s) => s.apps);
 
 export const HERE = import.meta.dir;

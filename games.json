@@ -1,6 +1,10 @@
 {
   "title": "Watch Games",
   "about": "Games, small worlds and watch faces I made for a Garmin watch. They all play here, no watch needed.",
+  "note": {
+    "title": "The big caveat: controls",
+    "text": "I haven't figured out a good way to control a game on a watch yet. There are five buttons, and a small screen that your finger covers when you touch it. Point and click seems to work best so far, as in [The Drowned Meridian](drowned-meridian/)."
+  },
   "site": "https://sbrown345.github.io/watch-games/",
   "sections": [
     {

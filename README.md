@@ -45,6 +45,8 @@ Add an entry to a section of [games.json](games.json), then run `bun run update 
 | `top` | For the first game only: the label, subtitle and description it has at the top of the page |
 | `credit` | A line for the credits at the foot of the page |
 
+The note about controls under the first game is `note` in the same file.
+
 To take a game off the site, delete its entry and run `bun run publish`.
 
 ## Before you publish a game

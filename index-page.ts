@@ -6,7 +6,7 @@ const WORTH_WARNING_MB = 12;
 type Card = PageSettings & { bytes: number };
 
 const escape = (text: string) => text.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
-const linked = (text: string) => escape(text).replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, '<a href="$2">$1</a>');
+const linked = (text: string) => escape(text).replace(/\[([^\]]+)\]\(((?:https:|[\w-]+\/)[^)\s]*)\)/g, '<a href="$2">$1</a>');
 
 const watch = (app: App) => `<span class="watch"><video muted loop playsinline preload="none" poster="${app.slug}/still.webp" data-src="${app.slug}/clip.mp4" aria-hidden="true" tabindex="-1"></video></span>`;
 
@@ -58,6 +58,9 @@ ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-colum
 a:hover .watch, a:focus-visible .watch { box-shadow: inset 0 0 0 6px var(--accent), 0 18px 44px -18px var(--accent); }
 .card:hover strong { color: var(--accent); }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px; border-radius: 12px; }
+aside { margin-top: 64px; padding: 24px 28px; border-radius: 16px; background: #171b22; }
+aside h2 { margin: 0 0 6px; font-size: 18px; }
+aside p { margin: 0; max-width: 72ch; color: #c8ced9; }
 footer { margin-top: 88px; padding: 28px 0 56px; border-top: 1px solid #222831; color: var(--quiet); font-size: 14px; }
 footer p { max-width: 80ch; margin: 0 0 12px; }
 footer h2 { font-size: 15px; margin: 24px 0 8px; color: var(--paper); }
@@ -78,6 +81,7 @@ footer h2 { font-size: 15px; margin: 24px 0 8px; color: var(--paper); }
 <span>${first!.top ? `<span class="label">${escape(first!.top.label)}</span>` : ""}<h2>${escape(lead.title)}</h2>${first!.top ? `<span class="subtitle">${escape(first!.top.subtitle)}</span>` : ""}<p>${escape(first!.top?.about ?? lead.about)}</p><span class="play">Play</span></span>
 ${watch(first!)}
 </a>
+${site.note ? `<aside><h2>${escape(site.note.title)}</h2><p>${linked(site.note.text)}</p></aside>` : ""}
 ${site.sections.map((s, i) => `<section><h2>${escape(i === 0 ? `More ${s.title.toLowerCase()}` : s.title)}</h2>
 <ul>
 ${s.apps.slice(i === 0 ? 1 : 0).map((a) => card(a, read(a))).join("\n")}
