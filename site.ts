@@ -68,7 +68,8 @@ async function build(app: App) {
   if (app.prepare) await $`sh -c ${app.prepare}`.cwd(dir).env({ ...process.env, MJ }).quiet();
   const settings = join(out, "page.json");
   writeFileSync(settings, JSON.stringify(settingsOf(app, dir)));
-  await $`bun ${MJ}/src/cli.ts web ${dir} ${join(out, "index.html")} --build --release --page ${settings} --url ${`${site.site}${app.slug}/`}`.quiet();
+  const page = await $`bun ${MJ}/src/cli.ts web ${dir} ${join(out, "index.html")} --build --release --debug --no-source --page ${settings} --url ${`${site.site}${app.slug}/`} --json`.quiet().json() as { sourceFiles: number };
+  if (page.sourceFiles !== 0) throw new Error("the page holds source code, and the site is public");
   await film(app, dir, out);
   const live = join(DIST, app.slug);
   rmSync(live, { recursive: true, force: true });

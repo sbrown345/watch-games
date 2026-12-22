@@ -48,7 +48,7 @@ To take a game off the site, delete its entry and run `bun run publish`.
 
 ## Before you publish a game
 
-The site is public. Anyone can take the compiled app out of its page, with its pictures and sounds. The source stays out, because the pages are release builds made without `--debug`. Ports of other people's games don't belong here.
+The site is public. Anyone can take the compiled app out of its page, with its pictures and sounds. Every page has monkeyjump's DevTools, made with `--debug --no-source`: the code stays out, and `build` refuses a page that holds any. File names, line numbers and local variable names can be seen in it. Ports of other people's games don't belong here.
 
 ## What it needs
 
