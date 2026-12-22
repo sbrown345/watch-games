@@ -33,7 +33,15 @@
             "title": "Polarity",
             "about": "A one-on-one fighter. Hana and Kaiden fight through six chapters, from Giza to the Inner Light. It starts muted, so tap the speaker.",
             "background": "#170b26", "accent": "#5fe3c8",
-            "controls": { "up": "Walk forward", "down": "Step back and guard", "start": "Jab", "back": "Pause", "left": "Hop", "right": "Heavy strike", "touch": "Swipe right to dash, left for a beam, up for a rising strike, down for a super" }
+            "controls": {
+              "up": "Forward", "down": "Guard", "start": "Jab", "back": "Pause", "left": "Hop", "right": "Heavy",
+              "swipe right": "Dash", "swipe up": "Rise or pull", "swipe left": "Beam", "swipe down": "Super",
+              "touch": "Swipe right to dash, left for a beam, up for a rising strike (Kaiden pulls), down for a super. Jab while walking forward to kick"
+            },
+            "keys": {
+              "d": "up", "right arrow": "up", "a": "down", "s": "down", "left arrow": "down", "w": "tap left",
+              "j": "start", "k": "tap right", "l": "swipe left", "u": "swipe right", "i": "swipe up", "o": "swipe down"
+            }
           },
           "credit": "Polarity: the film's narration uses Piper's LibriTTS-R voice, trained on [LibriTTS-R](https://www.openslr.org/141/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The announcer was made with [Chatterbox](https://github.com/resemble-ai/chatterbox) by Resemble AI. The music plays S. Christian Collins's [GeneralUser GS](https://github.com/mrbumpy409/GeneralUser-GS). Its story is a loose paraphrase of ideas from the Ra Contact, and isn't affiliated with or endorsed by L/L Research."
         },
