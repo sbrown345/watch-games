@@ -27,6 +27,11 @@
           }
         },
         {
+          "slug": "you-hid-it-well", "from": "github:sbrown345/you-hid-it-well",
+          "clip": { "video": "app:media/places.mp4" },
+          "credit": "You Hid It Well grew out of the premise of Dolores Cannon's book The Search for Hidden, Sacred Knowledge. Its people, places and story are new, and it isn't affiliated with or endorsed by the author's estate or publisher."
+        },
+        {
           "slug": "polarity", "from": "github:sbrown345/polarity", "prepare": "bun install && bun tools/build.ts",
           "clip": { "video": "app:media/fight.mp4", "from": 0.5, "seconds": 8 },
           "page": {
