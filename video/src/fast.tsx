@@ -32,7 +32,7 @@ function Chest() {
     <>
       <Backdrop tint="#4a3216" />
       <Watch x={mix(960, 490, half)} y={mix(540, 540, half)} size={mix(780, 620, half)}><Clip src="chest.mp4" crisp cuts={[{ at: 0, from: CHEST_FROM }]} /><Finger t={clip} /></Watch>
-      <At x={mix(1500, 1080, half)} y={mix(170, 40, all)} w={mix(740, 470, all)} h={mix(740, 470, all)} style={{ opacity: half, marginLeft: 83 * all }}><Clip src="chest3d.mp4" cuts={[{ at: 0, from: CHEST_FROM }]} style={{ mixBlendMode: "lighten" }} /></At>
+      <At x={mix(1500, 1080, half)} y={mix(170, 40, all)} w={mix(740, 470, all)} h={mix(740, 470, all)} style={{ opacity: half, marginLeft: 83 * all, mixBlendMode: "lighten" }}><Clip src="chest3d.mp4" cuts={[{ at: 0, from: CHEST_FROM }]} /></At>
       <Text x={490} y={905} size={32} weight={400} colour={C.dim} align="center" show={half}>On the watch</Text>
       <Text x={mix(1450, 1398, all)} y={mix(905, 505, all)} size={32} weight={400} colour={C.dim} align="center" show={half}>In Blender</Text>
       <At x={930} y={575} w={cell * wide} h={cell * 6} style={{ opacity: all, transform: `scale(${mix(0.8, 1, all)})` }}>

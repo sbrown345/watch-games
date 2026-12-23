@@ -14,7 +14,7 @@ await bundle();
 const share = String(Math.max(2, Math.floor((availableParallelism() * 0.7) / names.length)));
 await Promise.all(names.map(async (name) => {
   const from = Date.now(), raw = out(`${name}-raw.mp4`), film = out(draft ? `${name}-draft.mp4` : `${name}.mp4`);
-  await run("bunx", "remotion", "render", "out/bundle", name, raw, "--concurrency", share, "--log=error", ...(draft ? ["--scale", "0.5"] : ["--crf", "18", "--x264-preset", "slow"]));
+  await run("bunx", "remotion", "render", "out/bundle", name, raw, "--concurrency", share, "--log=error", "--timeout=180000", ...(draft ? ["--scale", "0.5"] : ["--crf", "18", "--x264-preset", "slow"]));
   await run("ffmpeg", "-v", "error", "-y", "-i", raw, "-c:v", "copy", "-af", LOUDNESS, "-ar", "48000", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", film);
   await poster(name, out(`${name}.webp`));
   if (draft) await run("ffmpeg", "-v", "error", "-y", "-i", film, "-vf", "fps=1,scale=480:-1,tile=6x8", out(`${name}-sheet%d.png`));
