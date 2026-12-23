@@ -10,7 +10,7 @@ const file = (folder: string) => `layers/${folder}/${String(facts.freeze).padSta
 /** What each function drew, under the name a viewer would give it. */
 export const GROUPS = [
   { name: "Sky", of: ["Stage.drawFar"] },
-  { name: "Level", of: ["Stage.draw"] },
+  { name: "Dockyard", of: ["Stage.draw"] },
   { name: "Soldiers", of: ["Foes.", "Items.", "Hero.", "Shots."] },
   { name: "Smoke", of: ["Fx."] },
   { name: "Score", of: ["Words.", "Hud."] },

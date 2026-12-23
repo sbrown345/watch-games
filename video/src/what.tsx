@@ -32,7 +32,7 @@ function Open() {
 
 function Apart() {
   const { t, seconds, line, beat } = useScene();
-  const open = rise(t, line("stop").at + 0.5, 1.5) * (1 - rise(t, seconds - 1.05, 1)), named = beat("stop", 1);
+  const open = rise(t, line("stop").at + 0.5, 1.5) * (1 - rise(t, seconds - 1.05, 1)), named = (i: number) => beat("stop", 1 + i);
   return (
     <>
       <Backdrop />
@@ -41,7 +41,7 @@ function Apart() {
         <AbsoluteFill style={{ perspective: 3000, perspectiveOrigin: "50% 45%" }}>
           <div style={{ position: "absolute", left: 530, top: 110, width: 860, height: 860, transformStyle: "preserve-3d", transform: `translateY(${-78 * open}px) scale(${mix(1, 0.78, open)}) rotateX(${-9 * open}deg) rotateY(${mix(0, -52, open) - 5 * open * smooth(t / seconds)}deg)` }}>
             {GROUPS.map((group, i) => {
-              const at = named + i * 0.49, lit = rise(t, at - 0.05, 0.2) * (1 - rise(t, i === 4 ? seconds - 1.3 : at + 0.5, 0.3));
+              const lit = rise(t, named(i) - 0.05, 0.2) * (1 - rise(t, i === 4 ? seconds - 1.3 : named(i + 1) - 0.1, 0.3));
               return (
                 <div key={group.name} style={{ position: "absolute", inset: 0, transform: `translateZ(${(i - 1.9) * 430 * open}px)` }}>
                   <div style={{ position: "absolute", inset: 0, borderRadius: "50%", overflow: "hidden", boxShadow: `0 0 0 ${2 + 5 * lit}px ${lit > 0.1 ? C.teal : "#5a6b85"}${open > 0.05 ? "" : "00"}` }}><Group index={i} /></div>
@@ -51,7 +51,7 @@ function Apart() {
           </div>
           {GROUPS.map((group, i) => {
             const turn = (52 + 5 * smooth(t / seconds)) * (Math.PI / 180), z = (i - 1.9) * 430 * 0.78, near = 3000 / (3000 - z * Math.cos(turn));
-            return <Text key={group.name} x={960 - z * Math.sin(turn) * near} y={918} size={50} weight={800} align="center" show={rise(t, named + i * 0.49 - 0.05, 0.2) * rise(open, 0.75, 0.25)}>{group.name}</Text>;
+            return <Text key={group.name} x={960 - z * Math.sin(turn) * near} y={918} size={50} weight={800} align="center" show={rise(t, named(i) - 0.05, 0.2) * rise(open, 0.75, 0.25)}>{group.name}</Text>;
           })}
         </AbsoluteFill>
       )}

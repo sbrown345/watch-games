@@ -50,7 +50,7 @@ Three things aren't filmed again:
 
 ## The voice
 
-[Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) reads the script on this computer. `bun run hear` listens to it and prints what it heard, to catch words it says wrongly. A line can have a `say` with another spelling for the voice, so when you change such a line, change both.
+[Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) reads the script on this computer. `bun run hear` listens to it and prints what it heard, to catch words it says wrongly. A line can have a `say` with another spelling for the voice, so when you change such a line, change both. A `|` in it makes the voice pause.
 
 To use your own voice, put a recording in `voice/<film>/<line id>.wav`. It replaces that line, and the scene takes its length from it.
 

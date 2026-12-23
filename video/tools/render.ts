@@ -11,7 +11,7 @@ import { HERE } from "./kit.ts";
 
 type Name = keyof typeof voice;
 /** Seconds into each film for the picture shown before it plays. */
-const POSTER: Record<Name, number> = { what: 24.5, fast: 14 };
+const POSTER: Record<Name, number> = { what: 28, fast: 14 };
 const LOUDNESS = "loudnorm=I=-16:TP=-1.5:LRA=11";
 const args = process.argv.slice(2), draft = args.includes("--draft"), wanted = args.filter((a) => !a.startsWith("--"));
 const names = (wanted.length ? wanted : Object.keys(voice)) as Name[];

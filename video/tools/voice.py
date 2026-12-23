@@ -19,6 +19,7 @@ import soundfile as sf
 VOICE, SPEED = "bf_emma", 1.0
 LOUDNESS = 0.09  # RMS of the spoken part
 CARD = 1.5  # seconds a chapter's title holds the film up
+PAUSE = 0.22  # seconds, where a script line has a |
 HERE = Path(__file__).resolve().parents[1]
 MODEL = Path(os.environ.get("KOKORO", Path.home() / ".cache/kokoro"))
 FROM = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
@@ -41,6 +42,14 @@ def speak(text):
     sound = sound[max(0, loud[0] - rate // 50): loud[-1] + rate // 12]
     sound = sound * (LOUDNESS / np.sqrt(np.mean(sound[np.abs(sound) > 0.01] ** 2)))
     return np.clip(sound, -0.95, 0.95), rate
+
+
+def speak_in_parts(words):
+    """Reads each part between | marks by itself, with a pause after it."""
+    parts = [speak(part.strip()) for part in words.split("|")]
+    rate = parts[0][1]
+    pause = np.zeros(int(PAUSE * rate), dtype=parts[0][0].dtype)
+    return np.concatenate([piece for sound, _ in parts for piece in (sound, pause)][:-1]), rate
 
 
 def beats(file):
@@ -77,7 +86,7 @@ for script in sorted((HERE / "script").glob("*.json")):
             file.write_bytes(mine.read_bytes())
             mark.write_text("own")
         elif not file.exists() or not mark.exists() or mark.read_text() != stamp:
-            sf.write(file, *speak(words))
+            sf.write(file, *speak_in_parts(words))
             mark.write_text(stamp)
             print("spoke", script.stem, line["id"])
         info = sf.info(file)

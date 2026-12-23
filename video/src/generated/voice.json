@@ -325,11 +325,15 @@
   {
    "scene": "apart",
    "id": "stop",
-   "text": "Stop it anywhere, and the frame comes apart. Sky. Level. Soldiers. Smoke. Score.",
-   "seconds": 4.79,
+   "text": "Stop it anywhere, and the frame comes apart. The night sky. The dockyard. The soldiers. The smoke. And the score.",
+   "seconds": 8.308,
    "beats": [
-    0.03,
-    2.38
+    0.02,
+    2.53,
+    3.87,
+    5.01,
+    6.27,
+    7.35
    ],
    "lead": 0,
    "gap": 1.4,
