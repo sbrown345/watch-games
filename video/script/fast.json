@@ -1,0 +1,20 @@
+[
+  {"scene": "chest", "id": "turn", "text": "This chest turns as you drag it. But the watch has no 3D drawing calls.", "say": "This chest turns as you drag it. But the watch has no three-D drawing calls.", "gap": 1.2},
+  {"scene": "chest", "id": "real", "text": "Here's the real one, in Blender. The watch never sees it. It gets two hundred and sixteen pictures, taken from all round.", "gap": 1.2},
+  {"scene": "chest", "id": "once", "text": "Most fast watch graphics work like that. A computer does the slow work once. The watch does a little, every frame.", "gap": 1.0},
+  {"scene": "budget", "id": "thirty", "text": "So how much is a little? At thirty frames a second, each frame gets thirty-three milliseconds.", "gap": 0.7},
+  {"scene": "budget", "id": "floor", "text": "The watch never goes faster than one frame every twenty-one point seven. Finish sooner, and it just waits.", "gap": 0.8},
+  {"scene": "budget", "id": "left", "text": "Clearing the screen and showing the picture takes about seven of those. For full speed, that leaves fourteen for everything else.", "gap": 1.2},
+  {"scene": "frame", "id": "busy", "text": "Here's a busy frame from Sorry We Missed You, one drawing call at a time.", "gap": 4.5},
+  {"scene": "frame", "id": "sum", "text": "The big pictures cost the most. All the soldiers together cost less than the sky.", "gap": 1.6},
+  {"scene": "costs", "id": "pixel", "text": "Every call costs about a tenth of a millisecond, even for a single pixel. Filling the whole screen keeps your code for only twelve times as long.", "gap": 1.0},
+  {"scene": "costs", "id": "wide", "text": "Shapes are drawn in rows, so wide is cheap and tall is costly. Stand this ellipse on its end, and it costs four times as much.", "gap": 1.0},
+  {"scene": "costs", "id": "text", "text": "And text costs by the letter. These seven take nearly two milliseconds.", "gap": 1.2},
+  {"scene": "tricks", "id": "buffer", "text": "So, draw things once. Paint anything that stays still into a buffer, and copy the buffer every frame.", "gap": 1.4},
+  {"scene": "tricks", "id": "crop", "text": "Crop your sprites. The empty pixels round the edge cost the same as the ones you can see.", "gap": 1.2},
+  {"scene": "tricks", "id": "palette", "text": "Change colours, not pictures. A new palette takes twenty-six millionths of a second, whatever the size.", "gap": 1.6},
+  {"scene": "fix", "id": "slow", "text": "And measure, don't guess. This skyline draws every window, every frame. M J perf says it manages ${beforeFps} frames a second.", "gap": 1.0},
+  {"scene": "fix", "id": "line", "text": "M J prof names the line. It's the windows.", "gap": 1.4},
+  {"scene": "fix", "id": "after", "text": "Paint them into a buffer once, and the same picture runs at ${afterFps}.", "gap": 3.0},
+  {"scene": "recap", "id": "recap", "text": "Fewer calls, fewer pixels, and slow work done early. The guide has every measurement, and twenty demos to copy.", "gap": 2.5}
+]

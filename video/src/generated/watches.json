@@ -1,0 +1,44 @@
+[
+ {
+  "id": "fenix9pro51mm",
+  "name": "fēnix® 9 Pro 51mm",
+  "width": 466,
+  "height": 466,
+  "round": true
+ },
+ {
+  "id": "fenix843mm",
+  "name": "fēnix® 8 43mm",
+  "width": 416,
+  "height": 416,
+  "round": true
+ },
+ {
+  "id": "venu3s",
+  "name": "Venu® 3S",
+  "width": 390,
+  "height": 390,
+  "round": true
+ },
+ {
+  "id": "vivoactive6",
+  "name": "vívoactive® 6",
+  "width": 390,
+  "height": 390,
+  "round": true
+ },
+ {
+  "id": "fenix7x",
+  "name": "fēnix® 7X / tactix® 7 / quatix® 7X Solar / Enduro™ 2",
+  "width": 280,
+  "height": 280,
+  "round": true
+ },
+ {
+  "id": "venux1",
+  "name": "Venu® X1",
+  "width": 448,
+  "height": 486,
+  "round": false
+ }
+]

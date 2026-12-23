@@ -1,0 +1,57 @@
+# The videos
+
+Two short films about [monkeyjump](https://github.com/sbrown345/monkeyjump), made from code. Change a line of the script or a scene, render again, and the film is up to date.
+
+| Film | What it shows |
+| --- | --- |
+| `what` | What monkeyjump does: a frame taken apart, the 3D model behind it, DevTools, real timings, many watches at once, an agent building a game, the web page |
+| `fast` | How to draw fast: the time a frame has, what each call costs, three tricks and a fix from 14 to 46 fps |
+
+## Change something
+
+| To change | Edit | Then |
+| --- | --- | --- |
+| The words, or the pauses | `script/what.json`, `script/fast.json` | `bun run voice` |
+| The pictures and text on the screen | `src/what.tsx`, `src/fast.tsx` | nothing |
+| The colours, type and frames round things | `src/look.tsx` | nothing |
+| The footage | `tools/footage.ts`, `tools/pages.ts` | `bun run footage <shot>` |
+| The 3D shots | `blender/` | `bun run footage pier3d chest3d` |
+
+A scene lasts as long as its lines, and things on the screen wait for the words (`line("sum").at`, `beat("stop", 1)`), so a new sentence moves everything after it.
+
+```sh
+bun install
+bun run studio          # edit with a live preview
+bun run draft           # both films at half size, with contact sheets
+bun run render          # out/what.mp4 and out/fast.mp4, with subtitles and posters
+```
+
+Render, then run `bun run update` or `bun run publish` in the folder above to put them on the site.
+
+## A new version of monkeyjump
+
+`bun run footage` films only what is missing. Name a shot to film it again, or delete `out/made` to film all of them:
+
+```sh
+MJ=~/monkeyjump APPS=~/apps bun run footage
+```
+
+`MJ` is a monkeyjump checkout, and `APPS` holds clones of `sorry-we-missed-you` and `rift-runner`. The filming also writes the numbers the films quote, such as the frame rates and the paths `mj verify` tried, to `src/generated`. Run `bun run voice` afterwards, because the script reads some of them out.
+
+Three things aren't filmed again:
+
+- **The agent's session** was recorded once and is kept in `agent/`: its steps, the pictures it looked at and the game it made. It ran for 14 minutes 41 seconds.
+- **Rift Runner's frame rates** (40 in Garmin's simulator, 11 on a watch, 11.6 from monkeyjump) and **24 simulators playing 12 minutes in 32 seconds** on a 10-core M4 are monkeyjump's README's. They are written in the scenes and the script.
+- **The costs in `fast`** (a tenth of a millisecond a call, 21.7 ms a frame and so on) are from monkeyjump's WATCH-PERF.md, firmware 8.26. Check them there when the watch is measured again.
+
+## The voice
+
+[Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) reads the script on this computer. `bun run hear` listens to it and prints what it heard, to catch words it says wrongly. A line can have a `say` with another spelling for the voice, so when you change such a line, change both.
+
+To use your own voice, put a recording in `voice/<film>/<line id>.wav`. It replaces that line, and the scene takes its length from it.
+
+## What it needs
+
+[Bun](https://bun.sh), [ffmpeg](https://ffmpeg.org), [ImageMagick](https://imagemagick.org), [uv](https://docs.astral.sh/uv/) and Chromium, and the Connect IQ SDK for filming. The 3D shots need [Blender](https://www.blender.org) 5.3 and a GPU. The pier takes about 25 minutes there, and frames that are already in `out/render` are kept. Build its model first, with `art/levels/pier.py` in Sorry We Missed You.
+
+[Remotion](https://www.remotion.dev/docs/license) is free for people and for companies of up to three. Larger companies need a licence.

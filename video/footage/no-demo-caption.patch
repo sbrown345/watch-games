@@ -1,0 +1,13 @@
+diff --git i/source/Flow.mc w/source/Flow.mc
+index 6fc18f2..93ab576 100644
+--- i/source/Flow.mc
++++ w/source/Flow.mc
+@@ -511,7 +511,7 @@ class Flow {
+         if (mBy == BY_PLAYER && tape != null) { tape.record(ms, bits); }
+         now.frame(dc, ms, bits);
+         if (mBy == BY_PILOT) {
+-            if ((mMs >> 9 & 1) == 0) { (mHint as Words).centre(dc, 384); }
++            // filmed without the demo caption
+             if (now.state != PLAYING && now.stateMs > 4200 || !mWholeDemo && mMs > DEMO_MS) { showTitle(); }
+             return;
+         }

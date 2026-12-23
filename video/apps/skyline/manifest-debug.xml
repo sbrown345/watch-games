@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
+    <iq:application id="e216ca14a9020bc80f8c22c451483d45" type="watch-app" name="@Strings.AppNameDebug" entry="SkylineApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.2.0">
+        <iq:products>
+            <iq:product id="fenix9pro51mm"/><iq:product id="fenix843mm"/><iq:product id="venu3s"/><iq:product id="vivoactive6"/><iq:product id="fenix7x"/><iq:product id="venux1"/>
+        </iq:products>
+        <iq:permissions/>
+        <iq:languages>
+            <iq:language>eng</iq:language>
+        </iq:languages>
+        <iq:barrels/>
+    </iq:application>
+</iq:manifest>

@@ -1,0 +1,12 @@
+Use the monkeyjump skill and mj new to build a 20-second Monkey C
+fighting game for a round fēnix 9 Pro. Draw two clockwork boxers on
+a rooftop. Give them brass fists, spring arms and a skyline that
+scrolls more slowly than the roof. Use original art.
+
+Tap left to duck a punch, then right to counter. Support UP and DOWN
+too. Flash the opponent's glove just before each punch. On a perfect
+counter, zoom in on the impact and throw off sparks. Keep the score
+in view. Let START restart the bout.
+
+Test a miss and a perfect counter in mj, and check the score after
+each. Show me a clip and the simulated frame times.

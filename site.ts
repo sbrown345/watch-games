@@ -5,6 +5,7 @@ import { $ } from "bun";
 import { type App, apps, CLONES, DIST, HERE, MJ, type PageSettings, pick, site } from "./games.ts";
 import { compile } from "./compile.ts";
 import { FONT, indexPage } from "./index-page.ts";
+import { FOLDER, haveVideos, VIDEOS, videosPage } from "./videos-page.ts";
 
 const PAGES_BRANCH = "gh-pages";
 const CLIP_SIZE = 320;
@@ -93,10 +94,19 @@ async function restore() {
   rmSync(join(DIST, ".git"), { recursive: true });
 }
 
+// video/ renders the films into video/out. Without them there, the site keeps the ones it has.
+function writeVideos() {
+  const files = VIDEOS.flatMap((v) => ["mp4", "vtt", "webp"].map((kind) => `${v.file}.${kind}`)), rendered = join(HERE, "video/out");
+  mkdirSync(join(DIST, FOLDER), { recursive: true });
+  if (files.every((name) => existsSync(join(rendered, name)))) for (const name of files) copyFileSync(join(rendered, name), join(DIST, FOLDER, name));
+  if (haveVideos()) writeFileSync(join(DIST, FOLDER, "index.html"), videosPage());
+}
+
 function writeIndex() {
+  writeVideos();
   const missing = apps.filter((a) => !existsSync(join(DIST, a.slug, "index.html")));
   if (missing.length) throw new Error(`not built yet: ${missing.map((a) => a.slug).join(" ")}`);
-  for (const name of readdirSync(DIST, { withFileTypes: true })) if (name.isDirectory() && !apps.some((a) => a.slug === name.name)) rmSync(join(DIST, name.name), { recursive: true });
+  for (const name of readdirSync(DIST, { withFileTypes: true })) if (name.isDirectory() && name.name !== FOLDER && !apps.some((a) => a.slug === name.name)) rmSync(join(DIST, name.name), { recursive: true });
   writeFileSync(join(DIST, "index.html"), indexPage(site, (app) => {
     const page = readJson(join(DIST, app.slug, "page.json"));
     const files = readdirSync(join(DIST, app.slug)).filter((name) => /\.(html|zip)$/.test(name));

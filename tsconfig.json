@@ -1,1 +1,1 @@
-{ "compilerOptions": { "target": "ESNext", "module": "Preserve", "moduleResolution": "bundler", "allowImportingTsExtensions": true, "noEmit": true, "strict": true, "noUncheckedIndexedAccess": true, "types": ["bun"], "lib": ["ESNext", "DOM"] } }
+{ "compilerOptions": { "target": "ESNext", "module": "Preserve", "moduleResolution": "bundler", "allowImportingTsExtensions": true, "noEmit": true, "strict": true, "noUncheckedIndexedAccess": true, "types": ["bun"], "lib": ["ESNext", "DOM"] }, "exclude": ["video", ".apps", "dist"] }

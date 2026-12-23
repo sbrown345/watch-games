@@ -1,3 +1,4 @@
+import { FOLDER, haveVideos, VIDEOS } from "./videos-page.ts";
 import type { App, PageSettings, site as Site } from "./games.ts";
 
 const MEGABYTE = 1024 * 1024;
@@ -78,6 +79,8 @@ video { display: block; width: 100%; height: 100%; border-radius: 50%; object-fi
 .lead:hover .play { scale: 1.05 .94; }
 .lead:active .play { scale: 1.1 .84; }
 ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 40px 32px; }
+.films { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.films img { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; }
 .card { display: block; text-decoration: none; }
 .card strong { display: block; margin-top: 16px; font-size: 19px; font-weight: 500; line-height: 1.25; }
 .about { display: block; color: var(--quiet); font-size: 14.5px; line-height: 1.45; margin-top: 2px; }
@@ -117,6 +120,7 @@ footer h2 { font-size: 17px; margin: 24px 0 8px; color: var(--paper); }
   .lead .watch { order: -1; width: min(100%, 340px); margin-inline: auto; }
   h2 { margin-top: 56px; }
   ul { grid-template-columns: repeat(2, 1fr); gap: 32px 18px; }
+  .films { grid-template-columns: 1fr; }
 }
 </style>
 <header>
@@ -126,6 +130,10 @@ footer h2 { font-size: 17px; margin: 24px 0 8px; color: var(--paper); }
 <main>
 ${featured.map((a) => banner(a, read(a))).join("\n")}
 ${site.note ? `<aside><h2>${escape(site.note.title)}</h2><p>${linked(site.note.text)}</p></aside>` : ""}
+${haveVideos() ? `<section><h2>How they work</h2>
+<ul class="films">
+${VIDEOS.map((v) => `<li><a class="card" href="${FOLDER}/#${v.file}"><img src="${FOLDER}/${v.file}.webp" alt="" loading="lazy"><strong>${escape(v.title)}</strong><span class="about">${escape(v.about)}</span></a></li>`).join("\n")}
+</ul></section>` : ""}
 ${site.sections.map((s, i) => `<section><h2>${escape(i === 0 ? `More ${s.title.toLowerCase()}` : s.title)}</h2>
 <ul>
 ${s.apps.filter((a) => !featured.includes(a)).map((a) => card(a, read(a))).join("\n")}

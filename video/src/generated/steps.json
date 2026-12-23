@@ -1,0 +1,327 @@
+[
+{
+"ms": 8611,
+"kind": "run",
+"text": "Inspect the project folder and mj CLI"
+},
+{
+"ms": 13068,
+"kind": "run",
+"text": "Read mj references and feature playbook"
+},
+{
+"ms": 14072,
+"kind": "run",
+"text": "Scaffold the app with mj new"
+},
+{
+"ms": 30898,
+"kind": "say",
+"text": "The 51 mm fēnix 9 Pro is the model mj has measured timings for, so I'll target that one. The frame times then won't be borrowed guesses."
+},
+{
+"ms": 32187,
+"kind": "run",
+"text": "Retarget manifests to 51mm and show scaffold"
+},
+{
+"ms": 37759,
+"kind": "run",
+"text": "Search mj README and check art tools"
+},
+{
+"ms": 40299,
+"kind": "run",
+"text": "Check available art tools"
+},
+{
+"ms": 41439,
+"kind": "run",
+"text": "Search the mj README for input and drawing notes"
+},
+{
+"ms": 42786,
+"kind": "run",
+"text": "Check needed APIs exist in mj and on the watch"
+},
+{
+"ms": 208063,
+"kind": "write",
+"text": "art.py"
+},
+{
+"ms": 209773,
+"kind": "run",
+"text": "Render art and make contact sheets"
+},
+{
+"ms": 211021,
+"kind": "run",
+"text": "Render the sprites"
+},
+{
+"ms": 211496,
+"kind": "run",
+"text": "Make output folder"
+},
+{
+"ms": 212781,
+"kind": "run",
+"text": "Make a sprite contact sheet"
+},
+{
+"ms": 213600,
+"kind": "run",
+"text": "Stack background layers into one image"
+},
+{
+"ms": 221101,
+"kind": "run",
+"text": "Render contact sheets of the art"
+},
+{
+"ms": 221530,
+"kind": "look at",
+"text": "sprites.png"
+},
+{
+"ms": 221916,
+"kind": "look at",
+"text": "layers.png"
+},
+{
+"ms": 224731,
+"kind": "say",
+"text": "The art reads well. There's one small seam where the near skyline stops short of its loop width, and I'll fix that. Now the rules, the view and the tests."
+},
+{
+"ms": 226898,
+"kind": "run",
+"text": "Fix skyline seam, set API level and app names"
+},
+{
+"ms": 239734,
+"kind": "write",
+"text": "Bout.mc"
+},
+{
+"ms": 247482,
+"kind": "write",
+"text": "BoutTest.mc"
+},
+{
+"ms": 252794,
+"kind": "write",
+"text": "BrassBoutApp.mc"
+},
+{
+"ms": 260211,
+"kind": "write",
+"text": "Art.mc"
+},
+{
+"ms": 328594,
+"kind": "write",
+"text": "BrassBoutView.mc"
+},
+{
+"ms": 329018,
+"kind": "run",
+"text": "Build the debug app"
+},
+{
+"ms": 335680,
+"kind": "say",
+"text": "Builds. I'll rename the ambiguous `:draw` key, then run the unit tests and take the first look."
+},
+{
+"ms": 338563,
+"kind": "run",
+"text": "Build, unit test, and drive the game with screenshots"
+},
+{
+"ms": 365619,
+"kind": "say",
+"text": "The rules work: 0–1 after the miss, 3–1 after the perfect counter. Next, the pictures."
+},
+{
+"ms": 366004,
+"kind": "look at",
+"text": "sheet.png"
+},
+{
+"ms": 415809,
+"kind": "run",
+"text": "Patch, build both, then run screenshots and profiles in parallel"
+},
+{
+"ms": 416194,
+"kind": "look at",
+"text": "sheet.png"
+},
+{
+"ms": 427574,
+"kind": "write",
+"text": "check.sh"
+},
+{
+"ms": 428479,
+"kind": "run",
+"text": "Apply the fixes and run all checks in parallel"
+},
+{
+"ms": 430203,
+"kind": "run",
+"text": "Apply the view fixes"
+},
+{
+"ms": 430680,
+"kind": "run",
+"text": "Build and run all checks in parallel"
+},
+{
+"ms": 434455,
+"kind": "run",
+"text": "Remove untested script and build both versions"
+},
+{
+"ms": 443546,
+"kind": "run",
+"text": "Test a miss and its score"
+},
+{
+"ms": 445547,
+"kind": "run",
+"text": "Test a perfect counter and its score"
+},
+{
+"ms": 447413,
+"kind": "run",
+"text": "Test START restart mid-bout and after the bell"
+},
+{
+"ms": 448562,
+"kind": "run",
+"text": "Profile the perfect-counter effect by line"
+},
+{
+"ms": 449761,
+"kind": "run",
+"text": "Profile the perfect-counter effect by function"
+},
+{
+"ms": 450284,
+"kind": "run",
+"text": "Lint for watch-only problems"
+},
+{
+"ms": 565746,
+"kind": "look at",
+"text": "perfect.png"
+},
+{
+"ms": 566104,
+"kind": "look at",
+"text": "miss.png"
+},
+{
+"ms": 566488,
+"kind": "look at",
+"text": "restart.png"
+},
+{
+"ms": 598741,
+"kind": "run",
+"text": "Apply second round of fixes and rebuild"
+},
+{
+"ms": 605507,
+"kind": "run",
+"text": "Recheck the perfect counter and its screenshots"
+},
+{
+"ms": 606562,
+"kind": "run",
+"text": "Time the release build through a perfect counter using buttons"
+},
+{
+"ms": 607282,
+"kind": "run",
+"text": "Time the release build in ordinary fighting"
+},
+{
+"ms": 609338,
+"kind": "run",
+"text": "See what mj's JSON perf output holds"
+},
+{
+"ms": 642684,
+"kind": "say",
+"text": "Perfect-counter p95 dropped to 33.0 ms and ordinary fighting sits at 25.8 ms. Checking the pictures:"
+},
+{
+"ms": 643071,
+"kind": "look at",
+"text": "perfect.png"
+},
+{
+"ms": 656443,
+"kind": "run",
+"text": "Nudge hints and rebuild both versions"
+},
+{
+"ms": 662871,
+"kind": "run",
+"text": "Record a full bout with miss, counters and rematch"
+},
+{
+"ms": 665079,
+"kind": "run",
+"text": "Final check: miss, restart, perfect counter by touch"
+},
+{
+"ms": 666845,
+"kind": "run",
+"text": "Final check: buttons, bell and rematch"
+},
+{
+"ms": 667616,
+"kind": "run",
+"text": "Run unit tests and write the perf baselines"
+},
+{
+"ms": 668956,
+"kind": "run",
+"text": "Time the perfect counter against a 30 fps budget"
+},
+{
+"ms": 669769,
+"kind": "run",
+"text": "Time ordinary fighting against a 30 fps budget"
+},
+{
+"ms": 869884,
+"kind": "run",
+"text": "Tile frames from the recorded clip"
+},
+{
+"ms": 870268,
+"kind": "look at",
+"text": "checks.png"
+},
+{
+"ms": 872272,
+"kind": "look at",
+"text": "end.png"
+},
+{
+"ms": 872891,
+"kind": "run",
+"text": "Confirm the clip and release build exist"
+},
+{
+"ms": 881573,
+"kind": "say",
+"text": "Brass Bout is built and playable in mj, and both score checks pass. It hasn't run on a real watch yet."
+}
+]

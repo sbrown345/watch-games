@@ -53,6 +53,10 @@ To take a game off the site, delete its entry and run `bun run publish`.
 
 The site is public. Anyone can take the compiled app out of its page, with its pictures and sounds. Each game's app is a file beside its page, so the page opens at once and shows how far the app has loaded. Every page has monkeyjump's DevTools, made with `--debug --no-source`: the code stays out, and `build` refuses a page that holds any. File names, line numbers and local variable names can be seen in it. Ports of other people's games don't belong here.
 
+## The videos
+
+[video/](video/) makes the two films about monkeyjump on [the videos page](https://sbrown345.github.io/watch-games/videos/). `bun run render` there writes them, and the next `bun run update` or `bun run publish` here puts them on the site.
+
 ## What it needs
 
 - [Bun](https://bun.sh), [ffmpeg](https://ffmpeg.org) and Chromium or Chrome

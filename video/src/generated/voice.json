@@ -1,0 +1,482 @@
+{
+ "fast": [
+  {
+   "scene": "chest",
+   "id": "turn",
+   "text": "This chest turns as you drag it. But the watch has no 3D drawing calls.",
+   "seconds": 4.482,
+   "beats": [
+    0.02,
+    2.15
+   ],
+   "lead": 0,
+   "gap": 1.2
+  },
+  {
+   "scene": "chest",
+   "id": "real",
+   "text": "Here's the real one, in Blender. The watch never sees it. It gets two hundred and sixteen pictures, taken from all round.",
+   "seconds": 6.667,
+   "beats": [
+    0.03,
+    1.93,
+    3.57
+   ],
+   "lead": 0,
+   "gap": 1.2
+  },
+  {
+   "scene": "chest",
+   "id": "once",
+   "text": "Most fast watch graphics work like that. A computer does the slow work once. The watch does a little, every frame.",
+   "seconds": 6.592,
+   "beats": [
+    0.02,
+    2.5,
+    4.82
+   ],
+   "lead": 0,
+   "gap": 1.0
+  },
+  {
+   "scene": "budget",
+   "id": "thirty",
+   "text": "So how much is a little? At thirty frames a second, each frame gets thirty-three milliseconds.",
+   "seconds": 5.225,
+   "beats": [
+    0.02,
+    1.67
+   ],
+   "lead": 0,
+   "gap": 0.7
+  },
+  {
+   "scene": "budget",
+   "id": "floor",
+   "text": "The watch never goes faster than one frame every twenty-one point seven. Finish sooner, and it just waits.",
+   "seconds": 5.864,
+   "beats": [
+    0.02,
+    4.1
+   ],
+   "lead": 0,
+   "gap": 0.8
+  },
+  {
+   "scene": "budget",
+   "id": "left",
+   "text": "Clearing the screen and showing the picture takes about seven of those. For full speed, that leaves fourteen for everything else.",
+   "seconds": 6.792,
+   "beats": [
+    0.02,
+    3.84,
+    4.93
+   ],
+   "lead": 0,
+   "gap": 1.2
+  },
+  {
+   "scene": "frame",
+   "id": "busy",
+   "text": "Here's a busy frame from Sorry We Missed You, one drawing call at a time.",
+   "seconds": 3.879,
+   "beats": [
+    0.03,
+    2.4
+   ],
+   "lead": 0,
+   "gap": 4.5
+  },
+  {
+   "scene": "frame",
+   "id": "sum",
+   "text": "The big pictures cost the most. All the soldiers together cost less than the sky.",
+   "seconds": 4.419,
+   "beats": [
+    0.02,
+    2.01
+   ],
+   "lead": 0,
+   "gap": 1.6
+  },
+  {
+   "scene": "costs",
+   "id": "pixel",
+   "text": "Every call costs about a tenth of a millisecond, even for a single pixel. Filling the whole screen keeps your code for only twelve times as long.",
+   "seconds": 8.049,
+   "beats": [
+    0.02,
+    2.78,
+    4.76
+   ],
+   "lead": 0,
+   "gap": 1.0
+  },
+  {
+   "scene": "costs",
+   "id": "wide",
+   "text": "Shapes are drawn in rows, so wide is cheap and tall is costly. Stand this ellipse on its end, and it costs four times as much.",
+   "seconds": 7.025,
+   "beats": [
+    0.02,
+    3.77,
+    5.31
+   ],
+   "lead": 0,
+   "gap": 1.0
+  },
+  {
+   "scene": "costs",
+   "id": "text",
+   "text": "And text costs by the letter. These seven take nearly two milliseconds.",
+   "seconds": 4.093,
+   "beats": [
+    0.02,
+    2.04
+   ],
+   "lead": 0,
+   "gap": 1.2
+  },
+  {
+   "scene": "tricks",
+   "id": "buffer",
+   "text": "So, draw things once. Paint anything that stays still into a buffer, and copy the buffer every frame.",
+   "seconds": 5.447,
+   "beats": [
+    0.02,
+    1.75
+   ],
+   "lead": 0,
+   "gap": 1.4
+  },
+  {
+   "scene": "tricks",
+   "id": "crop",
+   "text": "Crop your sprites. The empty pixels round the edge cost the same as the ones you can see.",
+   "seconds": 4.557,
+   "beats": [
+    0.02,
+    1.37
+   ],
+   "lead": 0,
+   "gap": 1.2
+  },
+  {
+   "scene": "tricks",
+   "id": "palette",
+   "text": "Change colours, not pictures. A new palette takes twenty-six millionths of a second, whatever the size.",
+   "seconds": 5.645,
+   "beats": [
+    0.02,
+    2.08
+   ],
+   "lead": 0,
+   "gap": 1.6
+  },
+  {
+   "scene": "fix",
+   "id": "slow",
+   "text": "And measure, don't guess. This skyline draws every window, every frame. M J perf says it manages 14 frames a second.",
+   "seconds": 7.457,
+   "beats": [
+    0.02,
+    1.57,
+    4.51
+   ],
+   "lead": 0,
+   "gap": 1.0
+  },
+  {
+   "scene": "fix",
+   "id": "line",
+   "text": "M J prof names the line. It's the windows.",
+   "seconds": 2.895,
+   "beats": [
+    0.02,
+    1.92
+   ],
+   "lead": 0,
+   "gap": 1.4
+  },
+  {
+   "scene": "fix",
+   "id": "after",
+   "text": "Paint them into a buffer once, and the same picture runs at 46.",
+   "seconds": 3.69,
+   "beats": [
+    0.02,
+    1.66
+   ],
+   "lead": 0,
+   "gap": 3.0
+  },
+  {
+   "scene": "recap",
+   "id": "recap",
+   "text": "Fewer calls, fewer pixels, and slow work done early. The guide has every measurement, and twenty demos to copy.",
+   "seconds": 6.206,
+   "beats": [
+    0.04,
+    3.38
+   ],
+   "lead": 0,
+   "gap": 2.5
+  }
+ ],
+ "what": [
+  {
+   "scene": "open",
+   "id": "console",
+   "text": "This looks like a console game.",
+   "seconds": 1.76,
+   "beats": [
+    0.02
+   ],
+   "lead": 0.8,
+   "gap": 0.3
+  },
+  {
+   "scene": "open",
+   "id": "watch",
+   "text": "It's an app for a Garmin watch.",
+   "seconds": 1.724,
+   "beats": [
+    0.02
+   ],
+   "lead": 0,
+   "gap": 0.5
+  },
+  {
+   "scene": "open",
+   "id": "sim",
+   "text": "And this isn't the watch. It's monkeyjump, a simulator that runs the real app, and can show you everything it does.",
+   "seconds": 6.104,
+   "beats": [
+    0.02,
+    1.59,
+    2.67
+   ],
+   "lead": 0,
+   "gap": 0.35
+  },
+  {
+   "scene": "apart",
+   "id": "stop",
+   "text": "Stop it anywhere, and the frame comes apart. Sky. Level. Soldiers. Smoke. Score.",
+   "seconds": 4.79,
+   "beats": [
+    0.03,
+    2.38
+   ],
+   "lead": 0,
+   "gap": 1.4
+  },
+  {
+   "scene": "model",
+   "id": "model",
+   "text": "That wall started as a 3D model. The watch can't draw 3D, so it gets a flat picture that remembers which way every brick was facing.",
+   "seconds": 7.671,
+   "beats": [
+    0.02,
+    2.41,
+    4.1
+   ],
+   "lead": 0,
+   "gap": 1.2
+  },
+  {
+   "scene": "model",
+   "id": "light",
+   "text": "When something explodes, the game swaps the picture's colours, and the right side of every brick lights up. The picture itself never changes.",
+   "seconds": 7.637,
+   "beats": [
+    0.02,
+    1.44,
+    3.28,
+    5.81
+   ],
+   "lead": 0,
+   "gap": 5.0
+  },
+  {
+   "scene": "devtools",
+   "id": "debug",
+   "text": "You can look inside any app like this. Export it as a debug page, and it opens with its own DevTools.",
+   "seconds": 6.043,
+   "beats": [
+    0.02,
+    2.35,
+    4.11
+   ],
+   "lead": 0,
+   "gap": 0.3
+  },
+  {
+   "scene": "devtools",
+   "id": "draws",
+   "text": "Every drawing call is listed with what it costs. Point at something on the watch to find the line that drew it.",
+   "seconds": 5.618,
+   "beats": [
+    0.02,
+    2.88
+   ],
+   "lead": 0,
+   "gap": 1.0
+  },
+  {
+   "scene": "devtools",
+   "id": "layers",
+   "text": "Pull the layers apart.",
+   "seconds": 1.418,
+   "beats": [
+    0.02
+   ],
+   "lead": 0,
+   "gap": 2.6
+  },
+  {
+   "scene": "devtools",
+   "id": "slow",
+   "text": "Or find the frame that stuttered, and go back to it.",
+   "seconds": 2.454,
+   "beats": [
+    0.02
+   ],
+   "lead": 0,
+   "gap": 1.6
+  },
+  {
+   "scene": "accurate",
+   "id": "forty",
+   "text": "The speeds come from a real watch. In Garmin's simulator, Rift Runner ran at forty frames a second.",
+   "seconds": 5.782,
+   "beats": [
+    0.02,
+    2.21,
+    3.64
+   ],
+   "lead": 0,
+   "gap": 0.5
+  },
+  {
+   "scene": "accurate",
+   "id": "eleven",
+   "text": "On a wrist, it ran at eleven. Monkeyjump had said eleven point six.",
+   "seconds": 4.234,
+   "beats": [
+    0.02,
+    1.98
+   ],
+   "lead": 0,
+   "gap": 0.9
+  },
+  {
+   "scene": "many",
+   "id": "devices",
+   "text": "It has no window, so you can run lots at once. Here's one app on six watches.",
+   "seconds": 4.668,
+   "beats": [
+    0.02,
+    2.87
+   ],
+   "lead": 0,
+   "gap": 0.7
+  },
+  {
+   "scene": "many",
+   "id": "wall",
+   "text": "On a laptop chip, twenty-four simulators played twelve minutes of this game in thirty-two seconds.",
+   "seconds": 5.096,
+   "beats": [
+    0.02,
+    1.21
+   ],
+   "lead": 0,
+   "gap": 0.9
+  },
+  {
+   "scene": "many",
+   "id": "tests",
+   "text": "It runs your tests on every core. Then it plays by itself, 3,500 different ways, looking for a crash.",
+   "seconds": 6.806,
+   "beats": [
+    0.02,
+    2.24,
+    3.8
+   ],
+   "lead": 0,
+   "gap": 1.0
+  },
+  {
+   "scene": "agent",
+   "id": "prompt",
+   "text": "So a coding agent can check its own work. This one got a single prompt: make a boxing game, with two clockwork robots.",
+   "seconds": 6.74,
+   "beats": [
+    0.02,
+    2.64,
+    4.32
+   ],
+   "lead": 0,
+   "gap": 0.4
+  },
+  {
+   "scene": "agent",
+   "id": "loop",
+   "text": "It writes the code, plays the game, looks at the screen, and fixes what it sees.",
+   "seconds": 3.943,
+   "beats": [
+    0.02
+   ],
+   "lead": 0,
+   "gap": 3.0
+  },
+  {
+   "scene": "agent",
+   "id": "bout",
+   "text": "And this is what it made.",
+   "seconds": 1.525,
+   "beats": [
+    0.02
+   ],
+   "lead": 0,
+   "gap": 4.5
+  },
+  {
+   "scene": "share",
+   "id": "web",
+   "text": "One more command turns the app into a web page. Anyone can play it, without owning the watch.",
+   "seconds": 5.058,
+   "beats": [
+    0.02,
+    2.88
+   ],
+   "lead": 0,
+   "gap": 1.2
+  },
+  {
+   "scene": "share",
+   "id": "report",
+   "text": "If they find a bug, they can save a report. It holds every input, so your agent can go back to the very same frame.",
+   "seconds": 6.565,
+   "beats": [
+    0.02,
+    2.7
+   ],
+   "lead": 0,
+   "gap": 1.6
+  },
+  {
+   "scene": "end",
+   "id": "end",
+   "text": "That's monkeyjump. Play the games in your browser, then make one.",
+   "seconds": 3.396,
+   "beats": [
+    0.03,
+    1.33
+   ],
+   "lead": 0,
+   "gap": 2.5
+  }
+ ]
+}

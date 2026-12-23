@@ -1,0 +1,8 @@
+PASS  BoutTest.standingStillLosesAPoint                      34.9 ms watch
+PASS  BoutTest.promptCounterIsPerfect                        42.6 ms watch
+PASS  BoutTest.lateCounterIsClean                            49.0 ms watch
+PASS  BoutTest.earlyCounterDropsTheDuck                      35.8 ms watch
+PASS  BoutTest.counterJustBeforeThePunchPassesStillLands     38.6 ms watch
+PASS  BoutTest.boutLastsTwentySecondsAndRestarts            423.0 ms watch  (124270 bytecodes: 52% of the watchdog)
+
+PASSED (passed=6, failed=0, errors=0): 6 tests on 6 workers in 1.4 s (build 1.2 s)
