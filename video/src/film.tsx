@@ -1,30 +1,7 @@
-// A film is a script: each line is spoken in turn, and a scene lasts as long as its lines.
 import { createContext, type ComponentType, useContext } from "react";
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
-import voice from "./generated/voice.json";
-import { C, Text, rise } from "./look.tsx";
-
-export const FPS = 30;
-export type FilmName = keyof typeof voice;
-interface Line { at: number; end: number; beats: number[]; text: string }
-interface Part { name: string; chapter?: { title: string; under: string; card: number; number: number }; from: number; frames: number; seconds: number; lines: Record<string, Line> }
-
-export function parts(film: FilmName): Part[] {
-  const out: Part[] = [];
-  let clock = 0, number = 0;
-  for (const line of voice[film]) {
-    let part = out.at(-1);
-    clock += line.card;
-    if (part?.name !== line.scene) out.push(part = { name: line.scene, chapter: line.chapter ? { title: line.chapter, under: line.under, card: line.card, number: ++number } : undefined, from: Math.round(clock * FPS), frames: 0, seconds: 0, lines: {} });
-    const at = part.seconds + line.lead;
-    part.lines[line.id] = { at, end: at + line.seconds, beats: line.beats.map((b) => at + b), text: line.text };
-    part.seconds = at + line.seconds + line.gap;
-    clock += line.lead + line.seconds + line.gap;
-    part.frames = Math.round(clock * FPS) - part.from;
-  }
-  return out;
-}
-export const length = (film: FilmName) => { const last = parts(film).at(-1)!; return last.from + last.frames; };
+import { FPS, type FilmName, type Part, length, parts } from "./timing.ts";
+import { C, Face, Mixed, Text, mix, rise } from "./look.tsx";
 
 const Playing = createContext<Part | null>(null);
 /** Seconds into the scene, its length, and when each line and each pause in it falls. */
@@ -47,23 +24,32 @@ function Fade({ frames, joins, children }: { frames: number; joins?: SceneOf["jo
   return <AbsoluteFill style={{ opacity }}>{children}</AbsoluteFill>;
 }
 
-const IN = 0.35, OUT = 0.4;
-/** A chapter's title, on a sheet of colour that slides over the end of one scene and off the start of the next. */
+export const CARD_IN = 0.35;
+const OUT = 0.4, WIDE = 1920, TALL = 1080, WAVE = 46;
+/** One side of the sheet of slime, from the top to the bottom. */
+const side = (x: number, t: number, down: boolean) => Array.from({ length: 37 }, (_, i) => {
+  const y = ((down ? i : 36 - i) / 36) * TALL;
+  return `${(x + Math.sin(y / 74 + t * 5) * WAVE + Math.sin(y / 31 - t * 7) * WAVE * 0.35).toFixed(1)}px ${y}px`;
+});
+/** A chapter's title, on a slime that slides over the end of one scene and off the start of the next. */
 function Card({ title, under, number, of, seconds }: { title: string; under: string; number: number; of: number; seconds: number }) {
-  const t = useCurrentFrame() / FPS, left = 1 - rise(t, 0, IN), right = rise(t, seconds - OUT, OUT), words = rise(t, IN * 0.6, 0.35);
+  const t = useCurrentFrame() / FPS, past = WAVE * 1.4, head = mix(-past, WIDE + past, rise(t, 0, CARD_IN)), tail = mix(-past, WIDE + past, rise(t, seconds - OUT, OUT));
+  const words = rise(t, CARD_IN * 0.6, 0.35), blink = 1 - Math.min(1, Math.abs(t - 1.25) / 0.09), land = Math.max(0, t - CARD_IN), wobble = Math.exp(-land * 5) * Math.sin(land * 22) * 0.09;
   return (
-    <AbsoluteFill style={{ background: "linear-gradient(120deg, #0f8f83, #0b5f6b)", clipPath: `inset(0 ${left * 100}% 0 ${right * 100}%)` }}>
-      <Text x={160} y={350} size={34} weight={600} colour="#a7f3e8" show={words}>{`${number} of ${of}`}</Text>
-      <Text x={156} y={400} size={138} weight={800} colour="#fff" show={words}>{title}</Text>
-      <Text x={160} y={600} size={50} weight={400} colour="#d5fbf5" show={words}>{under}</Text>
+    <AbsoluteFill style={{ background: C.slime, clipPath: `polygon(${[...side(head, t, true), ...side(tail, t, false)].join(",")})` }}>
+      <svg viewBox="-14 -11.5 28 21.5" style={{ position: "absolute", left: 1230, top: 560, width: 760, overflow: "visible", transformOrigin: "50% 100%", transform: `rotate(-6deg) scale(${1 + wobble}, ${1 - wobble})` }}><Face shut={Math.max(0, blink)} /></svg>
+      <Text x={160} y={330} size={38} weight={800} colour={C.back} show={words} style={{ opacity: words * 0.7 }}>{`${number} of ${of}`}</Text>
+      <Text x={154} y={376} size={150} weight={800} colour={C.back} show={words}>{title}</Text>
+      <Text x={160} y={590} size={52} weight={800} colour={C.back} show={words} style={{ fontWeight: 500 }}>{under}</Text>
     </AbsoluteFill>
   );
 }
 
-export function Film({ film, scenes, music, from = 0 }: { film: FilmName; scenes: Record<string, SceneOf>; music: string; from?: number }) {
+/** `mixed` is a file with the whole film's sound in it, which a web page plays in place of the pieces. */
+export function Film({ film, scenes, music, from = 0, mixed }: { film: FilmName; scenes: Record<string, SceneOf>; music: string; from?: number; mixed?: string }) {
   const all = parts(film), total = length(film), f = useCurrentFrame();
   return (
-    <AbsoluteFill style={{ background: C.back }}>
+    <Mixed.Provider value={!!mixed}><AbsoluteFill style={{ background: C.back }}>
       {all.map((part) => {
         const found = scenes[part.name];
         if (!found) throw new Error(`no scene is called ${part.name}`);
@@ -71,7 +57,7 @@ export function Film({ film, scenes, music, from = 0 }: { film: FilmName; scenes
         return (
           <Sequence key={part.name} name={part.name} from={part.from} durationInFrames={part.frames}>
             <Playing.Provider value={part}><Fade frames={part.frames} joins={found.joins}><Scene /></Fade></Playing.Provider>
-            {Object.entries(part.lines).map(([id, line]) => (
+            {!mixed && Object.entries(part.lines).map(([id, line]) => (
               <Sequence key={id} name={id} from={Math.round(line.at * FPS)}><Audio src={staticFile(`voice/${film}/${id}.wav`)} volume={1.5} /></Sequence>
             ))}
           </Sequence>
@@ -79,12 +65,12 @@ export function Film({ film, scenes, music, from = 0 }: { film: FilmName; scenes
       })}
       {all.map(({ chapter, from: start }) => {
         if (!chapter) return null;
-        const seconds = IN + chapter.card + OUT;
-        return <Sequence key={chapter.title} name={chapter.title} from={start - Math.round((IN + chapter.card) * FPS)} durationInFrames={Math.round(seconds * FPS)}><Card {...chapter} of={all.filter((p) => p.chapter).length} seconds={seconds} /></Sequence>;
+        const seconds = CARD_IN + chapter.card + OUT;
+        return <Sequence key={chapter.title} name={chapter.title} from={start - Math.round((CARD_IN + chapter.card) * FPS)} durationInFrames={Math.round(seconds * FPS)}><Card {...chapter} of={all.filter((p) => p.chapter).length} seconds={seconds} /></Sequence>;
       })}
-      <Sequence from={Math.round(from * FPS)} name="music">
+      {mixed ? <Audio src={staticFile(mixed)} pauseWhenBuffering /> : <Sequence from={Math.round(from * FPS)} name="music">
         <Audio loop src={staticFile(`footage/${music}`)} volume={() => 0.1 * interpolate(f, [from * FPS, from * FPS + 60, total - 75, total - 5], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />
-      </Sequence>
-    </AbsoluteFill>
+      </Sequence>}
+    </AbsoluteFill></Mixed.Provider>
   );
 }

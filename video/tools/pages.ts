@@ -1,8 +1,9 @@
 // What a person does in the exported page: the debug page's tour, and the page on a phone with a bug report.
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { QUICK } from "../src/timing.ts";
 import { Film } from "./browser.ts";
-import { GENERATED, WORK, at, builtGame, mj, note } from "./kit.ts";
+import { GENERATED, WORK, at, builtGame, mj, note, run } from "./kit.ts";
 
 const button = (text: string) => `[...document.querySelectorAll("button")].find((b) => b.offsetParent && b.textContent.trim() === ${JSON.stringify(text)})`;
 const row = (text: string) => `[...document.querySelectorAll(".elements .node")].find((n) => n.textContent.includes(${JSON.stringify(text)}))`;
@@ -41,6 +42,7 @@ const TALLEST = `(() => {
 export async function devtools() {
   const url = await page("debug"), marks: Record<string, Record<string, number>> = {};
   await Promise.all(["open", "draws", "layers", "slowest"].map((part) => tour(url, part, marks)));
+  await run("ffmpeg", "-v", "error", "-y", "-i", at("dev-layers.mp4"), "-vf", `setpts=PTS/${QUICK},fps=30`, "-crf", "14", "-g", "15", at("dev-layers-quick.mp4"));
   writeFileSync(join(GENERATED, "devtools.json"), JSON.stringify(marks, null, 1) + "\n");
 }
 

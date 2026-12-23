@@ -55,7 +55,7 @@ The site is public. Anyone can take the compiled app out of its page, with its p
 
 ## The videos
 
-[video/](video/) makes the two films about monkeyjump on [the videos page](https://sbrown345.github.io/watch-games/videos/). `bun run render` there writes them, and the next `bun run update` or `bun run publish` here puts them on the site.
+[video/](video/) makes the two films about monkeyjump on [the videos page](https://sbrown345.github.io/watch-games/videos/). They aren't video files: the page draws them as they play. `bun run web` there builds them, and the next `bun run update` or `bun run publish` here puts them on the site.
 
 ## What it needs
 

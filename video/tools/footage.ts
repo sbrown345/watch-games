@@ -116,12 +116,13 @@ const shots: Record<string, () => Promise<unknown>> = {
     const model = join(MJ, "out/vitrine2/chest.blend"), orbit = join(MJ, "demos/vitrine2/art"), poses = join(GENERATED, "chest.json");
     if (!existsSync(model)) await run("blender", "-b", "--factory-startup", "--python", join(orbit, "props.py"), "--", "save", "chest");
     for (const [name, task] of [["chest", "turn"], ["chest-views", "views"]] as const) await run("blender", "-b", model, "--python", join(HERE, "blender/chest.py"), "--", orbit, poses, join(RENDER, name), task);
-    await run("ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=0x080c14:s=840x840:r=30", "-framerate", "30", "-i", join(RENDER, "chest/%05d.png"), "-filter_complex", "[0][1]overlay=shortest=1,scale=out_color_matrix=bt709,format=yuv420p", ...X264, at("chest3d.mp4"));
-    await run("magick", "montage", join(RENDER, "chest-views/*.png"), "-background", "none", "-geometry", "120x120+0+0", "-tile", "36x6", at("views.png"));
+    await run("ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=0x0f172a:s=840x840:r=30", "-framerate", "30", "-i", join(RENDER, "chest/%05d.png"), "-filter_complex", "[0][1]overlay=shortest=1,scale=out_color_matrix=bt709,format=yuv420p", ...X264, at("chest3d.mp4"));
+    await run("magick", "montage", join(RENDER, "chest-views/*.png"), "-background", "none", "-geometry", "120x120+0+0", "-tile", "36x6", "-quality", "86", at("views.webp"));
   },
   async clips() {
     for (const name of ["missed-you", "tilewind-3d", "starwake", "polarity", "rooklight", "astra", "vitrine2", "firebridge", "duat", "mirage2", "afterglow"]) cpSync(join(MJ, `assets/${name}.mp4`), at(`clip-${name}.mp4`));
     cpSync(join(APPS, "rift-runner/docs/flight.mp4"), at("clip-rift-runner.mp4"));
+    await run("ffmpeg", "-v", "error", "-y", "-i", at("clip-rift-runner.mp4"), "-vf", "fps=11,fps=30", "-an", ...X264, at("clip-rift-runner-11fps.mp4"));
     for (const name of ["music_title.ogg", "music_story.ogg", "music_scores.ogg"]) cpSync(join(GAME, "resources/audio", name), at(name));
   },
   devtools,

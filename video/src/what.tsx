@@ -7,7 +7,8 @@ import facts from "./generated/facts.json";
 import steps from "./generated/steps.json";
 import watches from "./generated/watches.json";
 import { type SceneOf, useScene } from "./film.tsx";
-import { At, Backdrop, C, Camera, Card, Clip, MONO, Mark, Picture, SANS, Still, Terminal, Text, Watch, during, mix, rise, smooth } from "./look.tsx";
+import { At, Backdrop, C, Camera, Card, Clip, MONO, Mark, Picture, SANS, Still, Terminal, Text, Turns, Watch, during, mix, rise, smooth } from "./look.tsx";
+import { QUICK } from "./timing.ts";
 import { FROZEN_AT, GROUPS, Group, Whole } from "./parcel.tsx";
 
 const MIDDLE = { x: 960, y: 540, size: 860 };
@@ -24,7 +25,7 @@ function Open() {
       <div style={{ position: "absolute", inset: 0, transform: `translateX(${-400 * aside}px) scale(${zoom * mix(1, 0.93, aside)})` }}>
         <Watch {...MIDDLE}><Clip src="pier.mp4" crisp volume={(f) => mix(0.4, 0.13, rise(f / 30, line("console").at - 0.3, 0.4))} cuts={[{ at: 0, from: FROZEN_AT - seconds }]} /></Watch>
       </div>
-      <Text x={1090} y={400} size={86} weight={800} show={name}><Mark size={86} /></Text>
+      <Text x={1090} y={400} size={86} weight={800} show={name}><Mark size={86} t={t - beat("sim", 1) - 0.5} /></Text>
       <Text x={1094} y={540} size={38} colour={C.dim} weight={400} show={rise(t, beat("sim", 2), 0.6) - rise(t, seconds - 1.4, 0.3)} width={680}>Runs the real app. Shows you everything it does.</Text>
     </>
   );
@@ -44,7 +45,7 @@ function Apart() {
               const lit = rise(t, named(i) - 0.05, 0.2) * (1 - rise(t, i === 4 ? seconds - 1.3 : named(i + 1) - 0.1, 0.3));
               return (
                 <div key={group.name} style={{ position: "absolute", inset: 0, transform: `translateZ(${(i - 1.9) * 430 * open}px)` }}>
-                  <div style={{ position: "absolute", inset: 0, borderRadius: "50%", overflow: "hidden", boxShadow: `0 0 0 ${2 + 5 * lit}px ${lit > 0.1 ? C.teal : "#5a6b85"}${open > 0.05 ? "" : "00"}` }}><Group index={i} /></div>
+                  <div style={{ position: "absolute", inset: 0, borderRadius: "50%", overflow: "hidden", boxShadow: `0 0 0 ${2 + 5 * lit}px ${lit > 0.1 ? C.slime : "#5a6b85"}${open > 0.05 ? "" : "00"}` }}><Group index={i} /></div>
                 </div>
               );
             })}
@@ -59,12 +60,13 @@ function Apart() {
   );
 }
 
+export const LIGHTS = Array.from({ length: 9 }, (_, i) => `relight/${i}.png`);
 function Panel({ index, title, about, show }: { index: 0 | 1 | 2; title: string; about: string; show: number }) {
   const { t, line } = useScene(), crop = [{ x: 0, w: 480 }, { x: 497, w: 338 }, { x: 852, w: 480 }][index]!, high = 216, scale = high / 340;
   const swing = t > line("light").at ? Math.floor((t - line("light").at) * 7) % 9 : 0;
   return (
-    <div style={{ opacity: show, transform: `translateY(${(1 - show) * 40}px)`, background: "#080c14e8", border: `1px solid ${C.edge}`, borderRadius: 16, padding: 14, boxShadow: "0 20px 60px #000a" }}>
-      <div style={{ width: crop.w * scale, height: high, overflow: "hidden", borderRadius: 6, position: "relative" }}><Picture crisp src={`relight/${swing}.png`} style={{ position: "absolute", left: -crop.x * scale, top: 0, width: 1332 * scale }} /></div>
+    <div style={{ opacity: show, transform: `translateY(${(1 - show) * 40}px)`, background: `${C.back}e8`, border: `1px solid ${C.edge}`, borderRadius: 16, padding: 14, boxShadow: "0 20px 60px #000a" }}>
+      <div style={{ width: crop.w * scale, height: high, overflow: "hidden", borderRadius: 6, position: "relative" }}><Turns crisp srcs={LIGHTS} now={swing} style={{ position: "absolute", left: -crop.x * scale, top: 0, width: 1332 * scale }} /></div>
       <div style={{ fontFamily: SANS, fontSize: 30, fontWeight: 600, color: C.text, marginTop: 12 }}>{title}</div>
       <div style={{ fontFamily: SANS, fontSize: 22, color: C.dim }}>{about}</div>
     </div>
@@ -80,7 +82,8 @@ function Model() {
       <Backdrop />
       <Watch {...MIDDLE} body={1 - rise(t, 0.1, 0.5) + rise(t, 19.1, 0.5)}><span /></Watch>
       <AbsoluteFill style={{ clipPath: `circle(${mix(430, 1130, open)}px at 960px 540px)` }}>
-        <Clip src="pier3d.mp4" />
+        {/* Without a graphics card, Chromium draws white round an opaque video that is cut to a shape. */}
+        <Clip src="pier3d.mp4" style={{ opacity: 0.999 }} />
         <At x={530} y={110} w={860} h={860} style={{ borderRadius: "50%", overflow: "hidden", opacity: t < 5 ? 1 - rise(t, 0.05, 0.7) : home }}>
           {t < 5 ? <Whole /> : <Clip src="pier.mp4" crisp volume={0.45} cuts={[{ at: 19.1, from: FROZEN_AT }]} />}
         </At>
@@ -121,18 +124,13 @@ function DevTools() {
           <Clip src="dev-open.mp4" cuts={[{ at: opened, from: 0, until: draws }]} />
           {t < opened && <Still src="dev-open.mp4" at={0} />}
           <Clip src="dev-draws.mp4" cuts={[{ at: draws, from: 0, rate: fast, until: layers }]} />
-          <Clip src="dev-layers.mp4" cuts={[{ at: layers, from: devtools.layers.build, rate: 3.2 }, { at: layers + 2.1, from: devtools.layers.built + 0.3, rate: 1.7, until: slow }]} />
+          <Clip src="dev-layers-quick.mp4" cuts={[{ at: layers, from: devtools.layers.build / QUICK, until: layers + 2.1 }]} />
+          <Clip src="dev-layers.mp4" cuts={[{ at: layers + 2.1, from: devtools.layers.built + 0.3, rate: 1.7, until: slow }]} />
           <Clip src="dev-slowest.mp4" cuts={[{ at: slow, from: 0.45, rate: 1.65 }]} />
         </Window>
       </Camera>
     </>
   );
-}
-
-/** Shows a clip as a slower screen would: each picture stays until the next is due. */
-function Rate({ src, fps, from }: { src: string; fps: number; from: number }) {
-  const { t } = useScene();
-  return <Still src={src} at={from + Math.floor(t * fps) / fps} />;
 }
 
 function Accurate() {
@@ -149,14 +147,14 @@ function Accurate() {
       <Backdrop tint="#3b1d5e" />
       <AbsoluteFill style={{ opacity: intro }}>
         <div style={{ position: "absolute", inset: "150px 110px 0", height: 640, overflow: "hidden", maskImage: "linear-gradient(transparent, #000 25%, #000 75%, transparent)", columns: 3, columnGap: 60, fontFamily: MONO, fontSize: 25, lineHeight: "46px", color: C.dim }}>
-          {costs.slice(0, 42).map(([name, us]) => <div key={name} style={{ display: "flex", justifyContent: "space-between", transform: `translateY(${-t * 22}px)` }}><span>{name}</span><span style={{ color: C.teal }}>{us} µs</span></div>)}
+          {costs.slice(0, 42).map(([name, us]) => <div key={name} style={{ display: "flex", justifyContent: "space-between", transform: `translateY(${-t * 22}px)` }}><span>{name}</span><span style={{ color: C.slime }}>{us} µs</span></div>)}
         </div>
       </AbsoluteFill>
       {side(mix(960, 500, aside), rise(t, beat("forty", 1) - 0.1, 0.5), "Garmin's simulator", "40", C.text, <Clip src="clip-rift-runner.mp4" cuts={[{ at: 0, from: 0.5 }]} />)}
-      {side(1420, rise(t, wrist, 0.5), "On a wrist", "11", C.bad, <Rate src="clip-rift-runner.mp4" fps={11} from={0.5} />)}
+      {side(1420, rise(t, wrist, 0.5), "On a wrist", "11", C.bad, <Clip src="clip-rift-runner-11fps.mp4" cuts={[{ at: 0, from: 0.5 }]} />)}
       <Text x={960} y={850} size={34} weight={400} align="center" show={intro}>Timings measured on a fēnix 9 Pro, firmware 8.26</Text>
-      <Text x={960} y={720} size={34} weight={400} colour={C.teal} align="center" show={rise(t, said, 0.4)}>monkeyjump predicted</Text>
-      <Text x={960} y={762} size={104} weight={800} colour={C.teal} align="center" show={rise(t, said + 0.1, 0.4)}>11.6<span style={{ fontSize: 42, color: C.dim, fontWeight: 400 }}> fps</span></Text>
+      <Text x={960} y={720} size={34} weight={400} colour={C.slime} align="center" show={rise(t, said, 0.4)}>monkeyjump predicted</Text>
+      <Text x={960} y={762} size={104} weight={800} colour={C.slime} align="center" show={rise(t, said + 0.1, 0.4)}>11.6<span style={{ fontSize: 42, color: C.dim, fontWeight: 400 }}> fps</span></Text>
       <Text x={960} y={975} size={24} weight={400} colour={C.dim} align="center" show={rise(t, said, 0.5)}>Rift Runner's first build. The same flight is shown here at each speed.</Text>
     </>
   );
@@ -182,18 +180,18 @@ function Many() {
       {t > wall - 0.1 && t < tests + 0.5 && <AbsoluteFill style={{ opacity: rise(t, wall, 0.4) * (1 - rise(t, tests, 0.4)) }}>
         <At x={0} y={60} w={1920} h={720}><Clip src="wall.mp4" cuts={[{ at: wall - 0.2, from: 0, rate: 1.4 }]} /></At>
         {[["24", "simulators"], [`${Math.round(12 * smooth((t - beat("wall", 1) - 0.8) / 2.2))} min`, "of play"], [`${Math.round(32 * smooth((t - beat("wall", 1) - 0.8) / 2.6))} s`, "on a 10-core M4"]].map(([big, small], i) => (
-          <div key={small}><Text x={390 + i * 570} y={815} size={104} weight={800} align="center" colour={i === 2 ? C.teal : C.text} show={rise(t, wall + 0.3 + i * 0.25, 0.4)}>{big}</Text><Text x={390 + i * 570} y={950} size={32} weight={400} align="center" colour={C.dim} show={rise(t, wall + 0.3 + i * 0.25, 0.4)}>{small}</Text></div>
+          <div key={small}><Text x={390 + i * 570} y={815} size={104} weight={800} align="center" colour={i === 2 ? C.slime : C.text} show={rise(t, wall + 0.3 + i * 0.25, 0.4)}>{big}</Text><Text x={390 + i * 570} y={950} size={32} weight={400} align="center" colour={C.dim} show={rise(t, wall + 0.3 + i * 0.25, 0.4)}>{small}</Text></div>
         ))}
       </AbsoluteFill>}
       {t > tests - 0.1 && <AbsoluteFill style={{ opacity: rise(t, tests, 0.4) * (1 - rise(t, seconds - 0.2, 0.2)) }}>
         <Terminal x={150} y={90} w={1620} h={400} t={t} size={26} title="Brass Bout" lines={[
           { text: "mj test .", at: tests + 0.1, type: true },
-          ...TESTS.map((text, i) => ({ text, at: tests + 0.55 + i * 0.07, colour: C.teal })),
+          ...TESTS.map((text, i) => ({ text, at: tests + 0.55 + i * 0.07, colour: C.slime })),
           { text: "6 tests on 6 workers in 1.4 s", at: tests + 1.1, colour: C.text, bold: true },
         ]} />
         <Terminal x={150} y={530} w={1620} h={440} t={t} size={27} show={rise(t, search - 0.1, 0.4)} title="Firebridge" lines={[
           { text: "mj verify demos/firebridge --secs 30", at: search, type: true },
-          ...facts.verify.map((text, i) => ({ text: wrap(text), at: search + 1.4 + i * 0.55, colour: i === facts.verify.length - 1 ? C.teal : C.text, bold: i === facts.verify.length - 1 })),
+          ...facts.verify.map((text, i) => ({ text: wrap(text), at: search + 1.4 + i * 0.55, colour: i === facts.verify.length - 1 ? C.slime : C.text, bold: i === facts.verify.length - 1 })),
         ]} />
       </AbsoluteFill>}
     </>
@@ -203,22 +201,22 @@ const TESTS = ["standingStillLosesAPoint", "promptCounterIsPerfect", "lateCounte
 const wrap = (text: string) => text.replace("no crash, broken invariant or leak found: ", "no crash, broken invariant or leak found\n        ").replace(/, 0 frozen.*warning/, "");
 
 const PROMPT = "Use the monkeyjump skill and mj new to build a 20-second Monkey C fighting game for a round fēnix 9 Pro. Draw two clockwork boxers on a rooftop. Give them brass fists, spring arms and a skyline that scrolls more slowly than the roof. Use original art.";
-const SEEN = [{ ms: 0, src: "" }, { ms: 221682, src: "agent-00221682-out_sprites.png" }, { ms: 361563, src: "agent-00361563-out_sheet.png" }, { ms: 456164, src: "agent-00456164-out_miss.png" }, { ms: 471492, src: "agent-00471492-out_perfect.png" }, { ms: 612300, src: "agent-00612300-out_perfect.png" }, { ms: 727141, src: "agent-00727141-out_checks.png" }];
+const SEEN = [{ ms: 221682, src: "agent-00221682-out_sprites.png" }, { ms: 361563, src: "agent-00361563-out_sheet.png" }, { ms: 456164, src: "agent-00456164-out_miss.png" }, { ms: 471492, src: "agent-00471492-out_perfect.png" }, { ms: 612300, src: "agent-00612300-out_perfect.png" }, { ms: 727141, src: "agent-00727141-out_checks.png" }];
 
 function Agent() {
   const { t, line, beat, seconds } = useScene(), loop = line("loop").at - 0.2, bout = line("bout").at - 0.15;
   const typed = Math.floor(interpolate(t, [beat("prompt", 1) - 1, loop - 0.5], [0, PROMPT.length], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
   const done = Math.min(1, Math.max(0, (t - loop) / (bout - loop - 0.4))) * (steps.length - 1), step = Math.floor(done);
-  const ms = mix(steps[step]!.ms, steps[Math.min(step + 1, steps.length - 1)]!.ms, done - step), seen = SEEN.findLast((s) => s.ms <= ms)!;
+  const ms = mix(steps[step]!.ms, steps[Math.min(step + 1, steps.length - 1)]!.ms, done - step), seen = SEEN.findLastIndex((s) => s.ms <= ms);
   const clock = `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, "0")}`;
-  const colour: Record<string, string> = { say: C.text, run: C.app, write: C.teal, "look at": C.screen };
+  const colour: Record<string, string> = { say: C.text, run: C.app, write: C.slime, "look at": C.screen };
   return (
     <>
       <Backdrop tint="#4a1f5c" />
       {t < loop + 0.4 && <Card x={300} y={270} w={1320} h={500} show={rise(t, 0.3, 0.5) * (1 - rise(t, loop, 0.35))}>
         <div style={{ padding: "44px 54px", fontFamily: SANS, fontSize: 41, lineHeight: 1.5, color: C.text }}>
           <div style={{ fontSize: 25, color: C.dim, marginBottom: 18 }}>One prompt, from monkeyjump's README</div>
-          {PROMPT.slice(0, typed)}<span style={{ background: C.teal }}>&nbsp;</span>
+          {PROMPT.slice(0, typed)}<span style={{ background: C.slime }}>&nbsp;</span>
         </div>
       </Card>}
       {t > loop && t < bout + 0.4 && <AbsoluteFill style={{ opacity: rise(t, loop + 0.1, 0.4) * (1 - rise(t, bout, 0.35)) }}>
@@ -234,7 +232,7 @@ function Agent() {
           <Text x={38} y={26} size={52} weight={800}>{clock}</Text><Text x={190} y={45} size={26} weight={400} colour={C.dim}>sped up. It took 14:41.</Text>
         </Card>
         <At x={970} y={90} w={870} h={900} style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-          {seen.src && <Picture src={seen.src} style={{ maxWidth: 870, maxHeight: 900, borderRadius: 18, boxShadow: "0 24px 70px #0009" }} />}
+          <Turns srcs={SEEN.map((s) => s.src)} now={seen} style={{ position: "absolute", maxWidth: 870, maxHeight: 900, borderRadius: 18, boxShadow: "0 24px 70px #0009" }} />
         </At>
       </AbsoluteFill>}
       {t > bout && <AbsoluteFill style={{ opacity: rise(t, bout, 0.4), transform: `scale(${mix(0.94, 1, rise(t, bout, 0.9))})` }}>
@@ -264,7 +262,7 @@ function Share() {
       {t > replay && <>
         <Terminal x={110} y={110} w={1010} h={330} t={t} size={32} show={rise(t, replay + 0.1, 0.4)} title="Your agent" lines={[
           { text: "mj replay report.zip", at: replay + 0.2, type: true },
-          ...said.map((text, i) => ({ text, at: replay + 1.2 + i * 0.7, colour: i ? C.teal : C.text, bold: !!i })),
+          ...said.map((text, i) => ({ text, at: replay + 1.2 + i * 0.7, colour: i ? C.slime : C.text, bold: !!i })),
         ]} />
         <div style={{ opacity: rise(t, replay + 1.2, 0.5) }}><Watch x={615} y={755} size={480}><Picture crisp src="replayed.png" style={{ width: "100%" }} /></Watch></div>
       </>}
@@ -293,8 +291,8 @@ function End() {
         const angle = (i / GAMES.length) * Math.PI * 2 - Math.PI / 2 + t * 0.045 + Math.PI / 8, on = rise(t, i * 0.06, 0.6), size = 262;
         return <div key={src} style={{ opacity: on }}><Watch x={960 + Math.cos(angle) * 735 * mix(1.3, 1, on)} y={540 + Math.sin(angle) * 372 * mix(1.3, 1, on)} size={size} body={0}><Clip src={src} cuts={[{ at: 0, from }]} style={{ height: src.includes("starwake") ? "111.6%" : "100%" }} /></Watch></div>;
       })}
-      <Text x={960} y={410} size={104} weight={800} align="center" show={rise(t, 0.2, 0.5)}><Mark size={104} /></Text>
-      <Text x={960} y={572} size={34} mono align="center" colour={C.teal} show={rise(t, 1.2, 0.5)}>sbrown345.github.io/watch-games</Text>
+      <Text x={960} y={410} size={104} weight={800} align="center" show={rise(t, 0.2, 0.5)}><Mark size={104} t={t - 0.6} /></Text>
+      <Text x={960} y={572} size={34} mono align="center" colour={C.slime} show={rise(t, 1.2, 0.5)}>sbrown345.github.io/watch-games</Text>
       <Text x={960} y={626} size={28} mono align="center" colour={C.dim} show={rise(t, 2.2, 0.5)}>github.com/sbrown345/monkeyjump</Text>
     </>
   );

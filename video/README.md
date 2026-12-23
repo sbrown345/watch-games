@@ -1,6 +1,6 @@
 # The videos
 
-Two short films about [monkeyjump](https://github.com/sbrown345/monkeyjump), made from code. Change a line of the script or a scene, render again, and the film is up to date.
+Two short films about [monkeyjump](https://github.com/sbrown345/monkeyjump), made from code. [The videos page](https://sbrown345.github.io/watch-games/videos/) draws them live with React, so there is no video to render: change a line of the script or a scene, build the page, and the film is up to date.
 
 | Film | What it shows |
 | --- | --- |
@@ -13,7 +13,8 @@ Two short films about [monkeyjump](https://github.com/sbrown345/monkeyjump), mad
 | --- | --- | --- |
 | The words, or the pauses | `script/what.json`, `script/fast.json` | `bun run voice` |
 | The pictures and text on the screen | `src/what.tsx`, `src/fast.tsx` | nothing |
-| The colours, type and frames round things | `src/look.tsx` | nothing |
+| The colours, type, slime and frames round things | `src/look.tsx` | nothing |
+| The player on the page | `src/web.tsx`, and its styles in `../videos-page.ts` | nothing |
 | The footage | `tools/footage.ts`, `tools/pages.ts` | `bun run footage <shot>` |
 | The 3D shots | `blender/` | `bun run footage pier3d chest3d` |
 
@@ -24,11 +25,21 @@ A `chapter` on a scene's first line puts a title card before it, with `under` as
 ```sh
 bun install
 bun run studio          # edit with a live preview
+bun run web             # out/web: the player, the sound and the footage made small
+```
+
+`bun run web --quiet` keeps the sound it made last time, for when only the pictures changed. Then, in the folder above, `bun site.ts index` and `bun run serve` show the page here, and `bun run publish` puts it on the site.
+
+The page plays each film's sound from one file, already mixed and evened out, and the footage without its sound. A browser speeds up footage badly, so a big clip that plays much faster than it was filmed gets a file of its own, like `dev-layers-quick.mp4`.
+
+### As a video file
+
+For a place that can't play a web page, such as a post on X:
+
+```sh
 bun run draft           # both films at half size, with contact sheets
 bun run render          # out/what.mp4 and out/fast.mp4, with subtitles and posters
 ```
-
-Render, then run `bun run update` or `bun run publish` in the folder above to put them on the site.
 
 ## A new version of monkeyjump
 

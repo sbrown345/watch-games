@@ -1,11 +1,12 @@
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import { join, resolve } from "node:path";
 import { $ } from "bun";
 import { type App, apps, CLONES, DIST, HERE, MJ, type PageSettings, pick, site } from "./games.ts";
 import { compile } from "./compile.ts";
-import { FONT, indexPage } from "./index-page.ts";
-import { FOLDER, haveVideos, VIDEOS, videosPage } from "./videos-page.ts";
+import { indexPage } from "./index-page.ts";
+import { FONT } from "./theme.ts";
+import { FOLDER, haveVideos, videosPage } from "./videos-page.ts";
 
 const PAGES_BRANCH = "gh-pages";
 const CLIP_SIZE = 320;
@@ -94,11 +95,13 @@ async function restore() {
   rmSync(join(DIST, ".git"), { recursive: true });
 }
 
-// video/ renders the films into video/out. Without them there, the site keeps the ones it has.
+// `bun run web` in video/ makes the films. Without them there, the site keeps the ones it has.
 function writeVideos() {
-  const files = VIDEOS.flatMap((v) => ["mp4", "vtt", "webp"].map((kind) => `${v.file}.${kind}`)), rendered = join(HERE, "video/out");
-  mkdirSync(join(DIST, FOLDER), { recursive: true });
-  if (files.every((name) => existsSync(join(rendered, name)))) for (const name of files) copyFileSync(join(rendered, name), join(DIST, FOLDER, name));
+  const made = join(HERE, "video/out/web");
+  if (existsSync(made)) {
+    rmSync(join(DIST, FOLDER), { recursive: true, force: true });
+    cpSync(made, join(DIST, FOLDER), { recursive: true });
+  }
   if (haveVideos()) writeFileSync(join(DIST, FOLDER, "index.html"), videosPage());
 }
 
