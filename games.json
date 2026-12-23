@@ -103,7 +103,9 @@
             "title": "Atelier Astra",
             "about": "Walk through a sunken cathedral, a golden sanctuary and a moonlit pagoda, and change the weather as you go.",
             "background": "#0d1026", "accent": "#e5b3ff",
-            "controls": { "up": "Light the floor", "down": "Next world", "start": "Change the light", "back": "Leave", "touch": "Tap to walk. Swipe up or down to move the camera" }
+            "controls": { "up": "Light the floor", "down": "Next world", "start": "Change the light", "back": "Leave", "swipe up": "Next camera", "swipe down": "Previous camera", "touch": "**Swipe up or down to move the camera.**\nTap where you want to walk." },
+            "highlight": ["swipe up", "swipe down", "touch"],
+            "keys": { "w": "swipe up", "s": "swipe down" }
           }
         },
         {

@@ -40,7 +40,7 @@ Add an entry to a section of [games.json](games.json), then run `bun run update 
 | `slug` | The folder in the site's address |
 | `from` | `github:owner/repo`, with a path after it if the app isn't at the top, or `demo:name` for one of monkeyjump's demos |
 | `clip` | The moving preview. `script` plays the game with monkeyjump's script steps and films it. `video` uses a film you have (`app:` is the game's folder, `mj:` is monkeyjump's). `from` and `seconds` cut it, and `still` picks the picture shown before it plays, from 0 to 1 |
-| `page` | Title, description, colours, button labels, keyboard keys (`keys`) and button icons (files in the game's folder). Leave it out if the game has a `web.json` |
+| `page` | Title, description, colours, button labels, the controls to point out (`highlight`), keyboard keys (`keys`) and button icons (files in the game's folder). Leave it out if the game has a `web.json` |
 | `prepare` | A shell command to run in the game's folder before building |
 | `top` | Gives it a banner at the top of the page instead of a card: the label, subtitle and description it has there. Banners follow the order of the file |
 | `credit` | A line for the credits at the foot of the page |
