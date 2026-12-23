@@ -155,8 +155,8 @@ function Accurate() {
       {side(mix(960, 500, aside), rise(t, beat("forty", 1) - 0.1, 0.5), "Garmin's simulator", "40", C.text, <Clip src="clip-rift-runner.mp4" cuts={[{ at: 0, from: 0.5 }]} />)}
       {side(1420, rise(t, wrist, 0.5), "On a wrist", "11", C.bad, <Rate src="clip-rift-runner.mp4" fps={11} from={0.5} />)}
       <Text x={960} y={850} size={34} weight={400} align="center" show={intro}>Timings measured on a fēnix 9 Pro, firmware 8.26</Text>
-      <Text x={960} y={335} size={30} colour={C.teal} align="center" show={rise(t, said, 0.4)}>monkeyjump predicted</Text>
-      <Text x={960} y={370} size={112} weight={800} colour={C.teal} align="center" show={rise(t, said + 0.1, 0.4)}>11.6</Text>
+      <Text x={960} y={720} size={34} weight={400} colour={C.teal} align="center" show={rise(t, said, 0.4)}>monkeyjump predicted</Text>
+      <Text x={960} y={762} size={104} weight={800} colour={C.teal} align="center" show={rise(t, said + 0.1, 0.4)}>11.6<span style={{ fontSize: 42, color: C.dim, fontWeight: 400 }}> fps</span></Text>
       <Text x={960} y={975} size={24} weight={400} colour={C.dim} align="center" show={rise(t, said, 0.5)}>Rift Runner's first build. The same flight is shown here at each speed.</Text>
     </>
   );
