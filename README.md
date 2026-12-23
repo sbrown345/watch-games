@@ -61,7 +61,6 @@ The site is public. Anyone can take the compiled app out of its page, with its p
 
 - [Bun](https://bun.sh), [ffmpeg](https://ffmpeg.org) and Chromium or Chrome
 - the [Connect IQ SDK](https://developer.garmin.com/connect-iq/sdk/) and the fēnix 9 Pro device files
-- read access to the games' repos
 
 Run `bun .apps/monkeyjump/src/cli.ts doctor` in a game's folder if a build fails for no clear reason.
 
