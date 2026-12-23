@@ -7,7 +7,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { APPS, GAME, GENERATED, HERE, MJ, SKYLINE, WORK, at, builtGame, facts, mj, note, run } from "./kit.ts";
-import { devtools, phone, report } from "./pages.ts";
+import { devtools, phone } from "./pages.ts";
 
 const RENDER = join(HERE, "out/render");
 const X264 = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-crf", "13", "-g", "15"];
@@ -16,16 +16,22 @@ const PIER = "wait 5s; press down;";
 const FREEZE_S = 23.62; // two explosions, a drone and a still camera
 const WATCHES = ["fenix9pro51mm", "fenix843mm", "venu3s", "vivoactive6", "fenix7x", "venux1"];
 
+const upToTheFreeze = async (name: string) => ["record", await builtGame(), at(`${name}.mp4`), `${PIER} wait 18900ms`, "--from", "21s", "--frames", "9000", "--fps", "30", "--layers", at(name)];
+
 const shots: Record<string, () => Promise<unknown>> = {
   async pier() {
     await mj("record", await builtGame(), at("pier.mp4"), `${PIER} wait 62s`, "--from", "12s", "--frames", "9000", "--fps", "30");
   },
   // The frames before the freeze, in layers. `picture` is the frozen one.
   async layers() {
-    await mj("record", await builtGame(), at("layers.mp4"), `${PIER} wait 18900ms`, "--from", "21s", "--frames", "9000", "--fps", "30", "--layers", at("layers"), "--values", "view.flow.world.camX,view.flow.world.mShake");
+    await mj(...await upToTheFreeze("layers"));
     const { images } = JSON.parse(readFileSync(at("layers/layers.json"), "utf8")) as { images: { watchMs: number }[] };
     note({ freeze: images.findIndex((image) => image.watchMs > FREEZE_S * 1000) - 1 });
     cpSync(at("layers/layers.json"), join(GENERATED, "layers.json"));
+  },
+  // The same frames for Blender: whole sprites, and each blast apart from its glow.
+  async cast() {
+    await mj(...await upToTheFreeze("cast"), "--margin", "160", "--by", "line", "--values", "view.flow.world.camX,view.flow.world.mShake");
   },
   async draws() {
     await mj("record", await builtGame(), at("draws.mp4"), `${PIER} wait 18700ms`, "--from", `${FREEZE_S}s`, "--frames", "9000", "--fps", "30", "--layers", at("draws"), "--by", "draw");
@@ -103,7 +109,7 @@ const shots: Record<string, () => Promise<unknown>> = {
   async pier3d() {
     const model = join(GAME, "out/raw/pier.blend"), pictures = join(RENDER, "pier");
     if (!existsSync(model)) throw new Error("make the pier's model first: blender -b --factory-startup --python art/levels/pier.py in the game's folder");
-    await run("blender", "-b", model, "--python", join(HERE, "blender/pier.py"), "--", at("layers"), String(facts().freeze), pictures);
+    await run("blender", "-b", model, "--python", join(HERE, "blender/pier.py"), "--", at("cast"), String(facts().freeze), pictures);
     await run("ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "gradients=s=1920x1080:c0=0x101a3c:c1=0x33406e:x0=0:y0=0:x1=0:y1=800:r=30:speed=0.00001", "-framerate", "30", "-i", join(pictures, "%05d.png"), "-filter_complex", "[0][1]overlay=shortest=1,scale=out_color_matrix=bt709,format=yuv420p", ...X264, at("pier3d.mp4"));
   },
   async chest3d() {
@@ -119,7 +125,6 @@ const shots: Record<string, () => Promise<unknown>> = {
     for (const name of ["music_title.ogg", "music_story.ogg", "music_scores.ogg"]) cpSync(join(GAME, "resources/audio", name), at(name));
   },
   devtools,
-  report,
   phone,
 };
 

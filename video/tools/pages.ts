@@ -1,4 +1,4 @@
-// What a person does in the exported page: the debug page's tour, a bug report, and the page on a phone.
+// What a person does in the exported page: the debug page's tour, and the page on a phone with a bug report.
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { Film } from "./browser.ts";
@@ -9,8 +9,10 @@ const row = (text: string) => `[...document.querySelectorAll(".elements .node")]
 const onWatch = (x: number, y: number) => `(() => { const c = [...document.querySelectorAll("canvas")].filter((c) => c.offsetParent).sort((a, b) => b.clientWidth - a.clientWidth)[0], r = c.getBoundingClientRect(); return { getBoundingClientRect: () => ({ x: r.x + r.width * ${x}, y: r.y + r.height * ${y}, width: 0, height: 0 }) }; })()`;
 const DESK = { width: 1440, height: 810, scale: 2 };
 
-/** `debug` holds the source, `testers` has DevTools without it, and `players` has neither. */
-const FLAGS = { debug: ["--debug"], testers: ["--build", "--release", "--debug", "--no-source"], players: ["--build", "--release"] };
+const PHONE = { width: 390, height: 844 };
+
+/** `debug` has DevTools and holds the source. `players` has neither. */
+const FLAGS = { debug: ["--debug"], players: ["--build", "--release"] };
 async function page(kind: keyof typeof FLAGS) {
   const out = join(WORK, `${kind}.html`);
   await mj("web", join(await builtGame(), "../.."), out, ...FLAGS[kind]);
@@ -110,36 +112,39 @@ async function tour(url: string, wanted: string, marks: Record<string, Record<st
   await film.close();
 }
 
-export async function report() {
-  const film = await Film.open(await page("testers"), DESK), downloads = join(WORK, "report");
+/** Somebody plays the page on a phone, reports a problem, and `mj replay` goes back to where they were. */
+export async function phone() {
+  const downloads = join(WORK, "report"), taps: { at: number; x: number; y: number }[] = [];
   rmSync(downloads, { recursive: true, force: true });
   mkdirSync(downloads, { recursive: true });
+  const film = await Film.open(await page("players"), { ...PHONE, scale: 2, touch: true });
   await film.send("Browser.setDownloadBehavior", { behavior: "allow", downloadPath: downloads });
-  await demo(film, 14);
-  await film.click("document.getElementById('debug')", 0.1);
-  await film.play(2);
-  await film.key("F8", "F8", 119);
-  await film.click(button("Recorder"), 0.1);
-  await film.show(true);
-  film.start(at("report.mp4"));
-  await film.play(0.5);
-  await film.click("document.querySelector('.recording textarea')", 0.5);
+  const tap = async (id: string) => {
+    await film.move(`document.querySelector(${JSON.stringify(id)})`, 0.1);
+    taps.push({ at: film.frames / 30, ...film.pointer });
+    await film.play(0.15);
+    await film.press(); await film.play(0.06); await film.release();
+  };
+  await demo(film, 24);
+  film.start(at("phone.mp4"));
+  await film.play(9);
+  film.mark("menu");
+  await tap("#menu");
+  await film.play(0.7);
+  await tap("#problem");
+  await film.play(0.6);
   await film.type("The smoke should clear sooner", 1.6);
-  await film.click(button("Save a report"), 0.6);
-  await film.play(1.4);
+  await film.play(0.3);
+  await tap("#report div button:last-child");
+  for (let i = 0; i < 100 && await film.run("document.querySelector('#report').open"); i++) await Bun.sleep(50);
+  film.mark("saved");
+  await film.keep();
+  await film.play(1);
   await film.stop();
   let zip: string | undefined;
   for (let i = 0; i < 60 && !zip; i++) { await Bun.sleep(250); zip = readdirSync(downloads).find((f) => f.endsWith(".zip")); }
   await film.close();
   if (!zip) throw new Error("the page saved no report");
-  note({ replay: (await mj("replay", join(downloads, zip), "--draws")).split("\n").filter(Boolean) });
-}
-
-export async function phone() {
-  const film = await Film.open(await page("players"), { width: 390, height: 844, scale: 2, touch: true });
-  await demo(film, 24);
-  film.start(at("phone.mp4"));
-  await film.play(9);
-  await film.stop();
-  await film.close();
+  const said = await mj("replay", join(downloads, zip), `shot ${at("replayed.png")}`);
+  note({ phone: { ...film.marks, taps }, replay: said.split("\n").filter((l) => /^(replayed|the screen matched)/.test(l)) });
 }

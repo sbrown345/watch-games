@@ -34,6 +34,7 @@ export class Film {
   private profile = mkdtempSync(join(tmpdir(), "film-"));
   private encoder: ReturnType<typeof Bun.spawn> | null = null;
   private at = { x: 0, y: 0 };
+  get pointer() { return this.at; }
   private held = false;
   frames = 0;
   /** When each named moment happened, in seconds of film. */
@@ -82,7 +83,8 @@ export class Film {
     }
   }
 
-  private async keep() {
+  /** Films the page as it is, without letting its clock move. */
+  async keep() {
     const { data } = await this.send("Page.captureScreenshot", { format: "jpeg", quality: 97, optimizeForSpeed: true });
     const pipe = this.encoder!.stdin as import("bun").FileSink;
     pipe.write(Buffer.from(data, "base64"));

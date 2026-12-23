@@ -4,7 +4,7 @@ Two short films about [monkeyjump](https://github.com/sbrown345/monkeyjump), mad
 
 | Film | What it shows |
 | --- | --- |
-| `what` | What monkeyjump does: a frame taken apart, the 3D model behind it, DevTools, real timings, many watches at once, an agent building a game, the web page |
+| `what` | What monkeyjump does: a frame taken apart, the 3D model behind it, DevTools, real timings, many watches at once, an agent building a game, the web page and its bug reports |
 | `fast` | How to draw fast: the time a frame has, what each call costs, three tricks and a fix from 14 to 46 fps |
 
 ## Change something
@@ -39,6 +39,8 @@ MJ=~/monkeyjump APPS=~/apps bun run footage
 ```
 
 `MJ` is a monkeyjump checkout, and `APPS` holds clones of `sorry-we-missed-you` and `rift-runner`. The filming also writes the numbers the films quote, such as the frame rates and the paths `mj verify` tried, to `src/generated`. Run `bun run voice` afterwards, because the script reads some of them out.
+
+The pier's 3D shot stands on the `cast` shot, so film `cast` before `pier3d`. It needs a monkeyjump with `mj record --layers --margin`, and `phone` one whose pages have **Report a problem**.
 
 Three things aren't filmed again:
 

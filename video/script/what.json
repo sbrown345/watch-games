@@ -17,8 +17,7 @@
   {"scene": "agent", "id": "prompt", "chapter": "An agent makes a game", "under": "From one prompt", "text": "So a coding agent can check its own work. This one got a single prompt: make a boxing game, with two clockwork robots.", "gap": 0.4},
   {"scene": "agent", "id": "loop", "text": "It writes the code, plays the game, looks at the screen, and fixes what it sees.", "gap": 3.0},
   {"scene": "agent", "id": "bout", "text": "And this is what it made.", "gap": 4.5},
-  {"scene": "share", "id": "web", "chapter": "Share it", "under": "No watch needed", "text": "One more command turns the app into a web page. Anyone can play it, without owning the watch.", "gap": 1.2},
-  {"scene": "share", "id": "bugs", "text": "For bug reports, add the debug tools, and leave out your source.", "gap": 1.2},
-  {"scene": "share", "id": "report", "text": "When a tester finds a bug, they save a report. It holds every input, so your agent can go back to the very same frame.", "gap": 1.6},
+  {"scene": "share", "id": "web", "chapter": "Share it", "under": "No watch needed", "text": "One more command turns the app into a web page. Anyone can play it, without owning the watch.", "gap": 1.6},
+  {"scene": "share", "id": "report", "text": "If something goes wrong, they tap Report a problem, and send you the file. It holds every input, so your agent can go back to the very same frame.", "gap": 2.2},
   {"scene": "end", "id": "end", "text": "That's monkeyjump. Play the games in your browser, then make one.", "say": "That's monkey jump. Play the games in your browser, then make one.", "gap": 2.5}
 ]

@@ -3,7 +3,7 @@
 blender -b LEVEL.blend --python blender/pier.py -- LAYERS_DIR PICTURE OUT_DIR [first last step samples]
 
 LEVEL.blend is Sorry We Missed You's out/raw/pier.blend. LAYERS_DIR comes from `mj record --layers`
-with --values for camX and mShake. The first frame has the game's own view, so the film can fade
+with --margin, --by line, and --values for camX and mShake. The first frame has the game's own view, so the film can fade
 from the watch's picture into this one.
 """
 import json
@@ -22,6 +22,7 @@ PX_PER_M, GROUND_PX, SCREEN, GAME_PITCH = 48, 348, 466, math.radians(14)  # art/
 WATCH_PX = 860  # how wide the watch's screen is in the film's 1920 x 1080 picture
 
 index = json.loads((layers / "layers.json").read_text())
+margin = index["margin"]
 shown = index["images"][picture]
 # The game draws first and then moves its camera, so a frame was drawn where the frame before it ended up.
 before = next(i for i in reversed(index["images"][:picture]) if i["frame"] != shown["frame"])["values"]
@@ -50,9 +51,10 @@ def card(layer, y):
     link.new(clear.outputs[0], mix.inputs[1])
     link.new(glow.outputs[0], mix.inputs[2])
     link.new(mix.outputs[0], end.inputs["Surface"])
-    x0, x1 = cam_x / PX_PER_M, (cam_x + SCREEN) / PX_PER_M
+    x0, x1 = (cam_x - margin) / PX_PER_M, (cam_x + SCREEN + margin) / PX_PER_M
+    bottom, top = height(SCREEN + margin, y), height(-margin, y)
     mesh = bpy.data.meshes.new(layer["name"])
-    mesh.from_pydata([(x0, y, height(SCREEN, y)), (x1, y, height(SCREEN, y)), (x1, y, height(0, y)), (x0, y, height(0, y))], [], [(0, 1, 2, 3)])
+    mesh.from_pydata([(x0, y, bottom), (x1, y, bottom), (x1, y, top), (x0, y, top)], [], [(0, 1, 2, 3)])
     uv = mesh.uv_layers.new()
     for i, at in enumerate([(0, 0), (1, 0), (1, 1), (0, 1)]):
         uv.data[i].uv = at
@@ -63,9 +65,13 @@ def card(layer, y):
 
 
 CAST = ("Foes.", "Items.", "Hero.", "Shots.", "Fx.")
-cast = [layer for layer in index["layers"] if layer["images"][picture] and layer["name"].startswith(CAST)]
+GLOW = "drawBitmap((place >> 12 & 0xFFFF) - camX - half"  # added light: on a card it would carry the wall behind it, and a lamp does it here
+fx = (Path(bpy.data.filepath).parents[2] / "source/Fx.mc").read_text().splitlines()
+glow_line = next(i for i, text in enumerate(fx, 1) if GLOW in text)
+cast = [layer for layer in index["layers"] if layer["images"][picture] and layer["name"].startswith(CAST) and layer["source"] != [f"Fx.mc:{glow_line}"]]
+drawn_by = list(dict.fromkeys(layer["name"].rsplit(".", 1)[0] for layer in cast))
 for i, layer in enumerate(cast):
-    card(layer, -0.1 - 0.12 * i)
+    card(layer, -0.1 - 0.14 * drawn_by.index(layer["name"].rsplit(".", 1)[0]) - 0.002 * i)
 
 
 def lamp(name, colour, watts, radius):
@@ -77,7 +83,7 @@ def lamp(name, colour, watts, radius):
 
 
 FIRE = (1.0, 0.42, 0.12)
-box = next(layer["images"][picture]["box"] for layer in cast if layer["name"].startswith("Fx.drawBooms"))
+box = next(layer["images"][picture]["box"] for layer in cast if layer["name"].startswith("Fx.drawBooms."))
 blast = lamp("blast", FIRE, 420, 0.25)
 blast.location = ((cam_x + box[0] + box[2] / 2) / PX_PER_M, -0.9, height(box[1] + box[3] / 2, -0.9))
 torch = lamp("torch", FIRE, 0, 0.16)
@@ -152,7 +158,7 @@ for kind in ("OPTIX", "CUDA", "METAL", "HIP"):
 scene.cycles.samples, scene.cycles.use_denoising = samples, True
 if scene.cycles.device == "GPU" and prefs.compute_device_type == "OPTIX":
     scene.cycles.denoiser = "OPTIX"
-scene.cycles.transparent_max_bounces = 24
+scene.cycles.transparent_max_bounces = 48
 scene.render.use_persistent_data = True
 scene.render.film_transparent = True
 scene.render.resolution_x, scene.render.resolution_y, scene.render.resolution_percentage = 1920, 1080, 100

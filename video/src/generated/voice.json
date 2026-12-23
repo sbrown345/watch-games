@@ -560,36 +560,23 @@
     2.88
    ],
    "lead": 0,
-   "gap": 1.2,
+   "gap": 1.6,
    "card": 1.5,
    "chapter": "Share it",
    "under": "No watch needed"
   },
   {
    "scene": "share",
-   "id": "bugs",
-   "text": "For bug reports, add the debug tools, and leave out your source.",
-   "seconds": 3.186,
-   "beats": [
-    0.02
-   ],
-   "lead": 0,
-   "gap": 1.2,
-   "card": 0,
-   "chapter": "",
-   "under": ""
-  },
-  {
-   "scene": "share",
    "id": "report",
-   "text": "When a tester finds a bug, they save a report. It holds every input, so your agent can go back to the very same frame.",
-   "seconds": 6.584,
+   "text": "If something goes wrong, they tap Report a problem, and send you the file. It holds every input, so your agent can go back to the very same frame.",
+   "seconds": 7.971,
    "beats": [
     0.02,
-    2.78
+    1.31,
+    4.2
    ],
    "lead": 0,
-   "gap": 1.6,
+   "gap": 2.2,
    "card": 0,
    "chapter": "",
    "under": ""

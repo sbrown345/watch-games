@@ -246,34 +246,38 @@ function Agent() {
   );
 }
 
+const PHONE = { x: 1279, y: 74, w: 416, h: 932, zoom: 932 / 844 };
+
 function Share() {
-  const { t, line, beat } = useScene(), bugs = line("bugs").at - 0.15, report = line("report").at - 0.15, replay = beat("report", 1) + 0.2;
-  const said = facts.replay.filter((l) => /^(replayed|the screen matched)/.test(l)).map((l) => l.replace(" on the report's own build: ", "\n").replace(/, on \w+$/, ""));
+  const { t, line, beat } = useScene(), report = line("report").at - 0.1, { phone } = facts, done = report + phone.saved - phone.menu, replay = done + 0.3;
+  const said = facts.replay.map((l) => l.replace(" on the report's own build: ", "\n").replace(/, on \w+$/, ""));
   return (
     <>
       <Backdrop />
-      {t < bugs + 0.4 && <AbsoluteFill style={{ opacity: 1 - rise(t, bugs, 0.35) }}>
+      {t < replay + 0.4 && <AbsoluteFill style={{ opacity: 1 - rise(t, replay, 0.35) }}>
         <Terminal x={110} y={330} w={1010} h={165} t={t} size={34} title="Any Garmin app" lines={[{ text: "mj web . game.html --build --release", at: 0.3, type: true }]} />
-        <Text x={114} y={560} size={60} weight={800} show={rise(t, beat("web", 1), 0.5)}>One file. Any browser.</Text>
-        <Text x={114} y={646} size={34} weight={400} colour={C.dim} show={rise(t, beat("web", 1) + 0.5, 0.5)}>Touch, keyboard and sound.</Text>
-        <At x={1265} y={60 + 900 * (1 - rise(t, 1.1, 0.8))} w={444} h={960} style={{ borderRadius: 62, background: "#05070b", boxShadow: "0 0 0 3px #46536a, 0 40px 100px #000c", padding: 14, boxSizing: "border-box" }}>
-          <div style={{ borderRadius: 50, overflow: "hidden", width: 416, height: 932 }}><Clip src="phone.mp4" style={{ objectFit: "cover", objectPosition: "50% 0" }} /></div>
-        </At>
+        <Text x={114} y={560} size={60} weight={800} show={during(t, beat("web", 1), report + 0.2, 0.4)}>One file. Any browser.</Text>
+        <Text x={114} y={646} size={34} weight={400} colour={C.dim} show={during(t, beat("web", 1) + 0.5, report + 0.2, 0.4)}>Touch, keyboard and sound.</Text>
+        <Text x={114} y={560} size={60} weight={800} show={rise(t, report + 0.4, 0.5)}>Every page can report a bug.</Text>
+        <Text x={114} y={646} size={34} weight={400} colour={C.dim} show={rise(t, report + 1, 0.5)}>Nothing is sent until the player sends the file.</Text>
       </AbsoluteFill>}
-      {t > bugs && t < report + 0.4 && <AbsoluteFill style={{ opacity: rise(t, bugs + 0.1, 0.35) * (1 - rise(t, report, 0.35)) }}>
-        <Terminal x={160} y={300} w={1600} h={200} t={t} size={42} title="Any Garmin app" lines={[{ text: "mj web . game.html --build --release --debug --no-source", at: bugs - 0.8, type: true }]} />
-        {[["--debug", "Adds DevTools and bug reports"], ["--no-source", "Leaves your source code out"]].map(([flag, does], i) => (
-          <div key={flag}><Text x={190 + i * 800} y={580} size={52} mono colour={C.teal} show={rise(t, bugs + 1 + i * 0.9, 0.4)}>{flag}</Text><Text x={190 + i * 800} y={660} size={38} weight={400} show={rise(t, bugs + 1 + i * 0.9, 0.4)}>{does}</Text></div>
-        ))}
-      </AbsoluteFill>}
-      {t > report && <AbsoluteFill style={{ opacity: rise(t, report, 0.4) }}>
-        <Camera t={t} shots={[{ at: 0, x: 0.55, y: 0.3, zoom: 1.35 }, { at: replay, x: 0.6, y: 0.18, zoom: 1.35 }]}><Window><Clip src="report.mp4" cuts={[{ at: report, from: 0.4, rate: 1.5, until: replay + 0.9 }]} />{t > replay + 0.8 && <Still src="report.mp4" at={4.6} />}</Window></Camera>
-        <AbsoluteFill style={{ background: "#000", opacity: 0.45 * rise(t, replay, 0.4) }} />
-        <Terminal x={300} y={560} w={1320} h={350} t={t} size={32} show={rise(t, replay, 0.45)} title="Your agent" lines={[
-          { text: "mj replay report.zip --draws", at: replay + 0.2, type: true },
-          ...said.map((text, i) => ({ text, at: replay + 1.3 + i * 0.8, colour: i ? C.teal : C.text, bold: !!i })),
+      {t > replay && <>
+        <Terminal x={110} y={110} w={1010} h={330} t={t} size={32} show={rise(t, replay + 0.1, 0.4)} title="Your agent" lines={[
+          { text: "mj replay report.zip", at: replay + 0.2, type: true },
+          ...said.map((text, i) => ({ text, at: replay + 1.2 + i * 0.7, colour: i ? C.teal : C.text, bold: !!i })),
         ]} />
-      </AbsoluteFill>}
+        <div style={{ opacity: rise(t, replay + 1.2, 0.5) }}><Watch x={615} y={755} size={480}><Picture crisp src="replayed.png" style={{ width: "100%" }} /></Watch></div>
+      </>}
+      <At x={PHONE.x - 14} y={PHONE.y - 14 + 900 * (1 - rise(t, 1.1, 0.8))} w={PHONE.w + 28} h={PHONE.h + 28} style={{ borderRadius: 62, background: "#05070b", boxShadow: "0 0 0 3px #46536a, 0 40px 100px #000c", padding: 14, boxSizing: "border-box" }}>
+        <div style={{ position: "relative", borderRadius: 50, overflow: "hidden", width: PHONE.w, height: PHONE.h }}>
+          <Clip src="phone.mp4" style={{ objectFit: "cover", objectPosition: "50% 0" }} cuts={[{ at: 0, from: Math.max(0, phone.menu - report) }, { at: report, from: phone.menu, until: done }]} />
+          {t >= done && <Still src="phone.mp4" at={phone.saved} style={{ objectFit: "cover", objectPosition: "50% 0" }} />}
+          {phone.taps.map((tap) => {
+            const since = t - report - tap.at + phone.menu, size = 60 + 60 * rise(since, 0.15, 0.4);
+            return <div key={tap.at} style={{ position: "absolute", left: PHONE.w / 2 + (tap.x - 195) * PHONE.zoom - size / 2, top: tap.y * PHONE.zoom - size / 2, width: size, height: size, borderRadius: "50%", background: "#fff", opacity: since > -0.1 ? 0.55 * (1 - rise(since, 0.15, 0.4)) : 0 }} />;
+          })}
+        </div>
+      </At>
     </>
   );
 }
