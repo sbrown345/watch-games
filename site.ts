@@ -1,9 +1,9 @@
-import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import { join, resolve } from "node:path";
 import { $ } from "bun";
 import { type App, apps, CLONES, DIST, HERE, MJ, type PageSettings, pick, site } from "./games.ts";
-import { indexPage } from "./index-page.ts";
+import { FONT, indexPage } from "./index-page.ts";
 
 const PAGES_BRANCH = "gh-pages";
 const CLIP_SIZE = 320;
@@ -100,6 +100,7 @@ function writeIndex() {
     const files = readdirSync(join(DIST, app.slug)).filter((name) => /\.(html|zip)$/.test(name));
     return { ...page, bytes: files.reduce((sum, name) => sum + statSync(join(DIST, app.slug, name)).size, 0) };
   }));
+  copyFileSync(join(HERE, "node_modules/@fontsource-variable/fredoka/files/fredoka-latin-wght-normal.woff2"), join(DIST, FONT));
   writeFileSync(join(DIST, ".nojekyll"), "");
 }
 
