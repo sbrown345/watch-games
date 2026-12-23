@@ -3,6 +3,7 @@ import { availableParallelism } from "node:os";
 import { join, resolve } from "node:path";
 import { $ } from "bun";
 import { type App, apps, CLONES, DIST, HERE, MJ, type PageSettings, pick, site } from "./games.ts";
+import { compile } from "./compile.ts";
 import { FONT, indexPage } from "./index-page.ts";
 
 const PAGES_BRANCH = "gh-pages";
@@ -50,13 +51,13 @@ async function settingsOf(app: App, dir: string): Promise<PageSettings> {
   return { ...page, links };
 }
 
-async function film(app: App, dir: string, out: string) {
+async function film(app: App, dir: string, prg: string, out: string) {
   const { script, video, from = 0, seconds = 60, crop } = app.clip;
   let source = video ? await locate(video, dir) : "", start = from;
   if (script) {
     source = join(out, "recording.mp4");
     start = 0;
-    await $`bun ${MJ}/src/cli.ts record ${dir} ${source} ${script} --build --release --from ${from}s --frames ${Math.ceil(seconds * 60)} --fps 30`.quiet();
+    await $`bun ${MJ}/src/cli.ts record ${prg} ${source} ${script} --from ${from}s --frames ${Math.ceil(seconds * 60)} --fps 30`.quiet();
   }
   const cut = crop ? `crop=${crop}:${crop}:0:0,` : "";
   await $`ffmpeg -v error -y -ss ${start} -t ${seconds} -i ${source} -an -vf ${`${cut}scale=${CLIP_SIZE}:${CLIP_SIZE}:flags=lanczos,fps=20`} -c:v libx264 -crf 27 -preset slow -pix_fmt yuv420p -movflags +faststart ${join(out, "clip.mp4")}`.quiet();
@@ -71,15 +72,16 @@ async function build(app: App) {
   if (!existsSync(dir)) throw new Error(`there is no ${dir}`);
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
-  if (app.prepare) await $`sh -c ${app.prepare}`.cwd(dir).env({ ...process.env, MJ }).quiet();
+  const { prg, reused } = await compile(app, dir);
   const settings = join(out, "page.json");
   writeFileSync(settings, JSON.stringify(await settingsOf(app, dir)));
-  const page = await $`bun ${MJ}/src/cli.ts web ${dir} ${join(out, "index.html")} --build --release --split --debug --no-source --page ${settings} --url ${`${site.site}${app.slug}/`} --json`.quiet().json() as { sourceFiles: number };
+  const page = await $`bun ${MJ}/src/cli.ts web ${prg} ${join(out, "index.html")} --split --debug --no-source --page ${settings} --url ${`${site.site}${app.slug}/`} --json`.quiet().json() as { sourceFiles: number };
   if (page.sourceFiles !== 0) throw new Error("the page holds source code, and the site is public");
-  await film(app, dir, out);
+  await film(app, dir, prg, out);
   const live = join(DIST, app.slug);
   rmSync(live, { recursive: true, force: true });
   renameSync(out, live);
+  return reused;
 }
 
 async function restore() {
@@ -113,8 +115,8 @@ async function buildAll(slugs: string[]) {
     for (let app = queue.shift(); app; app = queue.shift()) {
       const begun = Date.now();
       try {
-        await build(app);
-        console.log(`${app.slug}: ${((Date.now() - begun) / 1000).toFixed(0)} s`);
+        const reused = await build(app);
+        console.log(`${app.slug}: ${((Date.now() - begun) / 1000).toFixed(0)} s${reused ? ", already compiled" : ""}`);
       } catch (e) {
         failed.push(app.slug);
         console.error(`${app.slug} FAILED: ${e instanceof $.ShellError ? e.stderr.toString() || e.stdout.toString() : e}`);

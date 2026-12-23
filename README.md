@@ -16,7 +16,7 @@ bun run update rooklight duat  # only these
 
 `update` fetches the newest commit of each game, builds it, films its preview, opens every page it built in a browser and publishes. If a build fails or a page is broken, nothing is published. A game that isn't named keeps the page it has.
 
-Atelier Astra takes several minutes to build. Name the games you changed and you skip it.
+A game is compiled again only when its code, Garmin's SDK or monkeyjump's build code has changed, so a new look for the pages takes a minute or two. Atelier Astra takes about 20 minutes to compile. To compile everything again, delete `.apps/.built`.
 
 ## Add a game
 
