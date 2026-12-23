@@ -9,10 +9,11 @@ const row = (text: string) => `[...document.querySelectorAll(".elements .node")]
 const onWatch = (x: number, y: number) => `(() => { const c = [...document.querySelectorAll("canvas")].filter((c) => c.offsetParent).sort((a, b) => b.clientWidth - a.clientWidth)[0], r = c.getBoundingClientRect(); return { getBoundingClientRect: () => ({ x: r.x + r.width * ${x}, y: r.y + r.height * ${y}, width: 0, height: 0 }) }; })()`;
 const DESK = { width: 1440, height: 810, scale: 2 };
 
-async function page(debug: boolean) {
-  const out = join(WORK, debug ? "debug.html" : "page.html");
-  await builtGame();
-  await mj("web", join(await builtGame(), "../.."), out, ...(debug ? ["--debug"] : []));
+/** `debug` holds the source, `testers` has DevTools without it, and `players` has neither. */
+const FLAGS = { debug: ["--debug"], testers: ["--build", "--release", "--debug", "--no-source"], players: ["--build", "--release"] };
+async function page(kind: keyof typeof FLAGS) {
+  const out = join(WORK, `${kind}.html`);
+  await mj("web", join(await builtGame(), "../.."), out, ...FLAGS[kind]);
   return `file://${out}`;
 }
 
@@ -36,7 +37,7 @@ const TALLEST = `(() => {
 
 /** The debug page's tour in four parts. Each has a browser of its own, which goes through the parts before it unfilmed. */
 export async function devtools() {
-  const url = await page(true), marks: Record<string, Record<string, number>> = {};
+  const url = await page("debug"), marks: Record<string, Record<string, number>> = {};
   await Promise.all(["open", "draws", "layers", "slowest"].map((part) => tour(url, part, marks)));
   writeFileSync(join(GENERATED, "devtools.json"), JSON.stringify(marks, null, 1) + "\n");
 }
@@ -110,7 +111,7 @@ async function tour(url: string, wanted: string, marks: Record<string, Record<st
 }
 
 export async function report() {
-  const film = await Film.open(await page(true), DESK), downloads = join(WORK, "report");
+  const film = await Film.open(await page("testers"), DESK), downloads = join(WORK, "report");
   rmSync(downloads, { recursive: true, force: true });
   mkdirSync(downloads, { recursive: true });
   await film.send("Browser.setDownloadBehavior", { behavior: "allow", downloadPath: downloads });
@@ -123,7 +124,7 @@ export async function report() {
   film.start(at("report.mp4"));
   await film.play(0.5);
   await film.click("document.querySelector('.recording textarea')", 0.5);
-  await film.type("The smoke hides the drone", 1.6);
+  await film.type("The smoke should clear sooner", 1.6);
   await film.click(button("Save a report"), 0.6);
   await film.play(1.4);
   await film.stop();
@@ -135,7 +136,7 @@ export async function report() {
 }
 
 export async function phone() {
-  const film = await Film.open(await page(false), { width: 390, height: 844, scale: 2, touch: true });
+  const film = await Film.open(await page("players"), { width: 390, height: 844, scale: 2, touch: true });
   await demo(film, 24);
   film.start(at("phone.mp4"));
   await film.play(9);

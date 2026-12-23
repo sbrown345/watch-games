@@ -19,6 +19,8 @@ Two short films about [monkeyjump](https://github.com/sbrown345/monkeyjump), mad
 
 A scene lasts as long as its lines, and things on the screen wait for the words (`line("sum").at`, `beat("stop", 1)`), so a new sentence moves everything after it.
 
+A `chapter` on a scene's first line puts a title card before it, with `under` as the smaller line. The cards number themselves.
+
 ```sh
 bun install
 bun run studio          # edit with a live preview

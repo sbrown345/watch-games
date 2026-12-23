@@ -18,6 +18,7 @@ import soundfile as sf
 
 VOICE, SPEED = "bf_emma", 1.0
 LOUDNESS = 0.09  # RMS of the spoken part
+CARD = 1.5  # seconds a chapter's title holds the film up
 HERE = Path(__file__).resolve().parents[1]
 MODEL = Path(os.environ.get("KOKORO", Path.home() / ".cache/kokoro"))
 FROM = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
@@ -80,8 +81,8 @@ for script in sorted((HERE / "script").glob("*.json")):
             mark.write_text(stamp)
             print("spoke", script.stem, line["id"])
         info = sf.info(file)
-        timings[script.stem].append({"scene": line["scene"], "id": line["id"], "text": fill(line["text"]), "seconds": round(info.duration, 3), "beats": beats(file), "lead": line.get("lead", 0), "gap": line.get("gap", 0.3)})
+        timings[script.stem].append({"scene": line["scene"], "id": line["id"], "text": fill(line["text"]), "seconds": round(info.duration, 3), "beats": beats(file), "lead": line.get("lead", 0), "gap": line.get("gap", 0.3), "card": CARD if "chapter" in line else 0, "chapter": line.get("chapter", ""), "under": line.get("under", "")})
 (HERE / "src/generated").mkdir(parents=True, exist_ok=True)
 (HERE / "src/generated/voice.json").write_text(json.dumps(timings, indent=1) + "\n")
 for name, lines in timings.items():
-    print(name, round(sum(l["lead"] + l["seconds"] + l["gap"] for l in lines), 1), "s")
+    print(name, round(sum(l["card"] + l["lead"] + l["seconds"] + l["gap"] for l in lines), 1), "s")

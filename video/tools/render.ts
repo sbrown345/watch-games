@@ -28,6 +28,7 @@ function subtitles(name: Name) {
   let at = 0;
   const cues = voice[name].flatMap((line) => {
     const sentences = line.text.match(/[^.?!]+[.?!]+(?:\d+)?[^.?!\s]*/g)?.map((s) => s.trim()) ?? [line.text], all = sentences.join("").length;
+    at += line.card;
     let from = at + line.lead;
     const cut = sentences.map((text) => { const to = from + (line.seconds * text.length) / all, cue = `${stamp(from)} --> ${stamp(to)}\n${text}`; from = to; return cue; });
     at += line.lead + line.seconds + line.gap;

@@ -100,12 +100,13 @@ const Window = ({ show = 1, children }: { show?: number; children: ReactNode }) 
 );
 
 function DevTools() {
-  const { t, line, beat } = useScene(), up = beat("debug", 1), draws = line("draws").at - 0.1, layers = line("layers").at - 0.15, slow = line("slow").at - 0.1;
+  const { t, line, beat } = useScene(), up = beat("debug", 2) - 0.35, draws = line("draws").at - 0.1, layers = line("layers").at - 0.15, slow = line("slow").at - 0.1;
   const opened = beat("debug", 2) + 0.1 - devtools.open.open, fast = 1.35, found = draws + devtools.draws.found / fast;
   return (
     <>
       <Backdrop />
-      <Terminal x={260} y={400} w={1400} h={230} t={t} size={46} show={1 - rise(t, up + 0.2, 0.4)} title="Any Garmin app" lines={[{ text: "mj web . game.html --build --debug", at: 0.1, type: true }]} />
+      <Terminal x={260} y={400} w={1400} h={230} t={t} size={46} show={1 - rise(t, up + 0.2, 0.4)} title="Any Garmin app" lines={[{ text: "mj web . game.html --build --debug", at: beat("debug", 1) - 1.8, type: true }]} />
+      <Text x={264} y={670} size={40} colour={C.screen} show={rise(t, beat("debug", 1) + 0.7, 0.4) - rise(t, up + 0.1, 0.3)}>This page holds your source code. To share it, add --no-source.</Text>
       <Camera t={t} over={0.75} shots={[
         { at: 0, x: 0.5, y: 0.5, zoom: 1 },
         { at: draws + 0.1, x: 0.36, y: 0.25, zoom: 1.75 },
@@ -246,18 +247,24 @@ function Agent() {
 }
 
 function Share() {
-  const { t, line, beat } = useScene(), report = line("report").at - 0.15, replay = beat("report", 1) + 0.2;
-  const said = facts.replay.filter((l) => /^(replayed|the screen matched)/.test(l)).map((l) => l.replace(" on the report's own build: ", "\n").replace(", on MissedYouView", ""));
+  const { t, line, beat } = useScene(), bugs = line("bugs").at - 0.15, report = line("report").at - 0.15, replay = beat("report", 1) + 0.2;
+  const said = facts.replay.filter((l) => /^(replayed|the screen matched)/.test(l)).map((l) => l.replace(" on the report's own build: ", "\n").replace(/, on \w+$/, ""));
   return (
     <>
       <Backdrop />
-      {t < report + 0.4 && <AbsoluteFill style={{ opacity: 1 - rise(t, report, 0.35) }}>
-        <Terminal x={110} y={330} w={1010} h={165} t={t} size={34} title="Any Garmin app" lines={[{ text: "mj web . game.html --build", at: 0.3, type: true }]} />
+      {t < bugs + 0.4 && <AbsoluteFill style={{ opacity: 1 - rise(t, bugs, 0.35) }}>
+        <Terminal x={110} y={330} w={1010} h={165} t={t} size={34} title="Any Garmin app" lines={[{ text: "mj web . game.html --build --release", at: 0.3, type: true }]} />
         <Text x={114} y={560} size={60} weight={800} show={rise(t, beat("web", 1), 0.5)}>One file. Any browser.</Text>
         <Text x={114} y={646} size={34} weight={400} colour={C.dim} show={rise(t, beat("web", 1) + 0.5, 0.5)}>Touch, keyboard and sound.</Text>
         <At x={1265} y={60 + 900 * (1 - rise(t, 1.1, 0.8))} w={444} h={960} style={{ borderRadius: 62, background: "#05070b", boxShadow: "0 0 0 3px #46536a, 0 40px 100px #000c", padding: 14, boxSizing: "border-box" }}>
           <div style={{ borderRadius: 50, overflow: "hidden", width: 416, height: 932 }}><Clip src="phone.mp4" style={{ objectFit: "cover", objectPosition: "50% 0" }} /></div>
         </At>
+      </AbsoluteFill>}
+      {t > bugs && t < report + 0.4 && <AbsoluteFill style={{ opacity: rise(t, bugs + 0.1, 0.35) * (1 - rise(t, report, 0.35)) }}>
+        <Terminal x={160} y={300} w={1600} h={200} t={t} size={42} title="Any Garmin app" lines={[{ text: "mj web . game.html --build --release --debug --no-source", at: bugs - 0.8, type: true }]} />
+        {[["--debug", "Adds DevTools and bug reports"], ["--no-source", "Leaves your source code out"]].map(([flag, does], i) => (
+          <div key={flag}><Text x={190 + i * 800} y={580} size={52} mono colour={C.teal} show={rise(t, bugs + 1 + i * 0.9, 0.4)}>{flag}</Text><Text x={190 + i * 800} y={660} size={38} weight={400} show={rise(t, bugs + 1 + i * 0.9, 0.4)}>{does}</Text></div>
+        ))}
       </AbsoluteFill>}
       {t > report && <AbsoluteFill style={{ opacity: rise(t, report, 0.4) }}>
         <Camera t={t} shots={[{ at: 0, x: 0.55, y: 0.3, zoom: 1.35 }, { at: replay, x: 0.6, y: 0.18, zoom: 1.35 }]}><Window><Clip src="report.mp4" cuts={[{ at: report, from: 0.4, rate: 1.5, until: replay + 0.9 }]} />{t > replay + 0.8 && <Still src="report.mp4" at={4.6} />}</Window></Camera>

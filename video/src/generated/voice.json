@@ -10,7 +10,10 @@
     2.15
    ],
    "lead": 0,
-   "gap": 1.2
+   "gap": 1.2,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   },
   {
    "scene": "chest",
@@ -23,7 +26,10 @@
     3.57
    ],
    "lead": 0,
-   "gap": 1.2
+   "gap": 1.2,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   },
   {
    "scene": "chest",
@@ -36,7 +42,10 @@
     4.82
    ],
    "lead": 0,
-   "gap": 1.0
+   "gap": 1.0,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   },
   {
    "scene": "budget",
@@ -48,7 +57,10 @@
     1.67
    ],
    "lead": 0,
-   "gap": 0.7
+   "gap": 0.7,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   },
   {
    "scene": "budget",
@@ -60,7 +72,10 @@
     4.1
    ],
    "lead": 0,
-   "gap": 0.8
+   "gap": 0.8,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   },
   {
    "scene": "budget",
@@ -73,7 +88,10 @@
     4.93
    ],
    "lead": 0,
-   "gap": 1.2
+   "gap": 1.2,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   },
   {
    "scene": "frame",
@@ -85,7 +103,10 @@
     2.4
    ],
    "lead": 0,
-   "gap": 4.5
+   "gap": 4.5,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   },
   {
    "scene": "frame",
@@ -97,7 +118,10 @@
     2.01
    ],
    "lead": 0,
-   "gap": 1.6
+   "gap": 1.6,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   },
   {
    "scene": "costs",
@@ -110,7 +134,10 @@
     4.76
    ],
    "lead": 0,
-   "gap": 1.0
+   "gap": 1.0,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   },
   {
    "scene": "costs",
@@ -123,7 +150,10 @@
     5.31
    ],
    "lead": 0,
-   "gap": 1.0
+   "gap": 1.0,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   },
   {
    "scene": "costs",
@@ -135,7 +165,10 @@
     2.04
    ],
    "lead": 0,
-   "gap": 1.2
+   "gap": 1.2,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   },
   {
    "scene": "tricks",
@@ -147,7 +180,10 @@
     1.75
    ],
    "lead": 0,
-   "gap": 1.4
+   "gap": 1.4,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   },
   {
    "scene": "tricks",
@@ -159,7 +195,10 @@
     1.37
    ],
    "lead": 0,
-   "gap": 1.2
+   "gap": 1.2,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   },
   {
    "scene": "tricks",
@@ -171,7 +210,10 @@
     2.08
    ],
    "lead": 0,
-   "gap": 1.6
+   "gap": 1.6,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   },
   {
    "scene": "fix",
@@ -184,7 +226,10 @@
     4.51
    ],
    "lead": 0,
-   "gap": 1.0
+   "gap": 1.0,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   },
   {
    "scene": "fix",
@@ -196,7 +241,10 @@
     1.92
    ],
    "lead": 0,
-   "gap": 1.4
+   "gap": 1.4,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   },
   {
    "scene": "fix",
@@ -208,7 +256,10 @@
     1.66
    ],
    "lead": 0,
-   "gap": 3.0
+   "gap": 3.0,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   },
   {
    "scene": "recap",
@@ -220,7 +271,10 @@
     3.38
    ],
    "lead": 0,
-   "gap": 2.5
+   "gap": 2.5,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   }
  ],
  "what": [
@@ -233,7 +287,10 @@
     0.02
    ],
    "lead": 0.8,
-   "gap": 0.3
+   "gap": 0.3,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   },
   {
    "scene": "open",
@@ -244,7 +301,10 @@
     0.02
    ],
    "lead": 0,
-   "gap": 0.5
+   "gap": 0.5,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   },
   {
    "scene": "open",
@@ -257,7 +317,10 @@
     2.67
    ],
    "lead": 0,
-   "gap": 0.35
+   "gap": 0.35,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   },
   {
    "scene": "apart",
@@ -269,7 +332,10 @@
     2.38
    ],
    "lead": 0,
-   "gap": 1.4
+   "gap": 1.4,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   },
   {
    "scene": "model",
@@ -282,7 +348,10 @@
     4.1
    ],
    "lead": 0,
-   "gap": 1.2
+   "gap": 1.2,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   },
   {
    "scene": "model",
@@ -296,20 +365,26 @@
     5.81
    ],
    "lead": 0,
-   "gap": 5.0
+   "gap": 5.0,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   },
   {
    "scene": "devtools",
    "id": "debug",
-   "text": "You can look inside any app like this. Export it as a debug page, and it opens with its own DevTools.",
-   "seconds": 6.043,
+   "text": "You can look inside any app like this. Export a debug page, with your source code in it, and it opens with its own DevTools.",
+   "seconds": 6.979,
    "beats": [
     0.02,
     2.35,
-    4.11
+    5.06
    ],
    "lead": 0,
-   "gap": 0.3
+   "gap": 0.3,
+   "card": 1.5,
+   "chapter": "Look inside any app",
+   "under": "The debug page"
   },
   {
    "scene": "devtools",
@@ -321,7 +396,10 @@
     2.88
    ],
    "lead": 0,
-   "gap": 1.0
+   "gap": 1.0,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   },
   {
    "scene": "devtools",
@@ -332,7 +410,10 @@
     0.02
    ],
    "lead": 0,
-   "gap": 2.6
+   "gap": 2.6,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   },
   {
    "scene": "devtools",
@@ -343,7 +424,10 @@
     0.02
    ],
    "lead": 0,
-   "gap": 1.6
+   "gap": 1.6,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   },
   {
    "scene": "accurate",
@@ -356,7 +440,10 @@
     3.64
    ],
    "lead": 0,
-   "gap": 0.5
+   "gap": 0.5,
+   "card": 1.5,
+   "chapter": "Real watch speeds",
+   "under": "Timed on a f\u0113nix 9 Pro"
   },
   {
    "scene": "accurate",
@@ -368,7 +455,10 @@
     1.98
    ],
    "lead": 0,
-   "gap": 0.9
+   "gap": 0.9,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   },
   {
    "scene": "many",
@@ -380,7 +470,10 @@
     2.87
    ],
    "lead": 0,
-   "gap": 0.7
+   "gap": 0.7,
+   "card": 1.5,
+   "chapter": "Run lots at once",
+   "under": "Watches, games and tests"
   },
   {
    "scene": "many",
@@ -392,7 +485,10 @@
     1.21
    ],
    "lead": 0,
-   "gap": 0.9
+   "gap": 0.9,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   },
   {
    "scene": "many",
@@ -405,7 +501,10 @@
     3.8
    ],
    "lead": 0,
-   "gap": 1.0
+   "gap": 1.0,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   },
   {
    "scene": "agent",
@@ -418,7 +517,10 @@
     4.32
    ],
    "lead": 0,
-   "gap": 0.4
+   "gap": 0.4,
+   "card": 1.5,
+   "chapter": "An agent makes a game",
+   "under": "From one prompt"
   },
   {
    "scene": "agent",
@@ -429,7 +531,10 @@
     0.02
    ],
    "lead": 0,
-   "gap": 3.0
+   "gap": 3.0,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   },
   {
    "scene": "agent",
@@ -440,7 +545,10 @@
     0.02
    ],
    "lead": 0,
-   "gap": 4.5
+   "gap": 4.5,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   },
   {
    "scene": "share",
@@ -452,19 +560,39 @@
     2.88
    ],
    "lead": 0,
-   "gap": 1.2
+   "gap": 1.2,
+   "card": 1.5,
+   "chapter": "Share it",
+   "under": "No watch needed"
+  },
+  {
+   "scene": "share",
+   "id": "bugs",
+   "text": "For bug reports, add the debug tools, and leave out your source.",
+   "seconds": 3.186,
+   "beats": [
+    0.02
+   ],
+   "lead": 0,
+   "gap": 1.2,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   },
   {
    "scene": "share",
    "id": "report",
-   "text": "If they find a bug, they can save a report. It holds every input, so your agent can go back to the very same frame.",
-   "seconds": 6.565,
+   "text": "When a tester finds a bug, they save a report. It holds every input, so your agent can go back to the very same frame.",
+   "seconds": 6.584,
    "beats": [
     0.02,
-    2.7
+    2.78
    ],
    "lead": 0,
-   "gap": 1.6
+   "gap": 1.6,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   },
   {
    "scene": "end",
@@ -476,7 +604,10 @@
     1.33
    ],
    "lead": 0,
-   "gap": 2.5
+   "gap": 2.5,
+   "card": 0,
+   "chapter": "",
+   "under": ""
   }
  ]
 }
