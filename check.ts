@@ -88,7 +88,7 @@ const DRAWS = `(async () => {
   }
   return "the screen stays blank";
 })()`.replace("MANY", String(MANY_COLOURS));
-const LISTS = `new Promise((r) => setTimeout(r, 2000)).then(() => document.querySelectorAll(".lead, .card").length === ${pick([]).length} && [...document.querySelectorAll("video")].some((v) => v.currentTime > 0) || "the list is short, or no preview plays")`;
+const LISTS = `new Promise((r) => setTimeout(r, 2000)).then(() => document.querySelectorAll(".lead, ul:not(.films) .card").length === ${pick([]).length} && [...document.querySelectorAll("video")].some((v) => v.currentTime > 0) || "the list is short, or no preview plays")`;
 
 const jobs = [...(slugs.length ? [] : [{ slug: "", look: LISTS }]), ...pick(slugs).map((a) => ({ slug: `${a.slug}/`, look: DRAWS }))];
 let failed = 0;
