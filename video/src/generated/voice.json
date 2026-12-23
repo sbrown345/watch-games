@@ -452,11 +452,11 @@
   {
    "scene": "accurate",
    "id": "eleven",
-   "text": "On a wrist, it ran at eleven. Monkeyjump had said eleven point six.",
-   "seconds": 4.234,
+   "text": "On a wrist, it ran at eleven. Monkeyjump predicted eleven point six.",
+   "seconds": 4.319,
    "beats": [
     0.02,
-    1.98
+    1.96
    ],
    "lead": 0,
    "gap": 0.9,

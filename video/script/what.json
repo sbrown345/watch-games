@@ -10,7 +10,7 @@
   {"scene": "devtools", "id": "layers", "text": "Pull the layers apart.", "gap": 2.6},
   {"scene": "devtools", "id": "slow", "text": "Or find the frame that stuttered, and go back to it.", "gap": 1.6},
   {"scene": "accurate", "id": "forty", "chapter": "Real watch speeds", "under": "Timed on a fēnix 9 Pro", "text": "The speeds come from a real watch. In Garmin's simulator, Rift Runner ran at forty frames a second.", "gap": 0.5},
-  {"scene": "accurate", "id": "eleven", "text": "On a wrist, it ran at eleven. Monkeyjump had said eleven point six.", "say": "On a wrist, it ran at eleven. Monkey jump had said eleven point six.", "gap": 0.9},
+  {"scene": "accurate", "id": "eleven", "text": "On a wrist, it ran at eleven. Monkeyjump predicted eleven point six.", "say": "On a wrist, it ran at eleven. Monkey jump predicted eleven point six.", "gap": 0.9},
   {"scene": "many", "id": "devices", "chapter": "Run lots at once", "under": "Watches, games and tests", "text": "It has no window, so you can run lots at once. Here's one app on six watches.", "gap": 0.7},
   {"scene": "many", "id": "wall", "text": "On a laptop chip, twenty-four simulators played twelve minutes of this game in thirty-two seconds.", "gap": 0.9},
   {"scene": "many", "id": "tests", "text": "It runs your tests on every core. Then it plays by itself, ${ways} different ways, looking for a crash.", "gap": 1.0},
