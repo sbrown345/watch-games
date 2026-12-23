@@ -38,6 +38,13 @@ async function locate(where: string, app = HERE): Promise<string> {
   return join(await clone(owner, repo), ...rest);
 }
 
+function sourceOf(from: string): string {
+  const [, kind, path = ""] = /^(demo|github):(.*)$/.exec(from) ?? [];
+  if (!kind) throw new Error(`no public source is known for ${from}`);
+  const [owner, repo, ...rest] = kind === "demo" ? ["sbrown345", "monkeyjump", "demos", path] : path.split("/");
+  return `https://github.com/${owner}/${repo}${rest.length ? `/tree/main/${rest.join("/")}` : ""}`;
+}
+
 async function settingsOf(app: App, dir: string): Promise<PageSettings> {
   const own = join(dir, "web.json");
   // The app's own DevTools tabs are source code, which --no-source leaves out.
@@ -48,7 +55,7 @@ async function settingsOf(app: App, dir: string): Promise<PageSettings> {
     const { pictureUrl } = await import(join(MJ, "src/web/settings.ts"));
     page.icons = Object.fromEntries(Object.entries(page.icons as Record<string, string>).map(([input, picture]) => [input, pictureUrl(own, picture)]));
   }
-  const links = [{ text: "More watch games", url: site.site }];
+  const links = [{ text: "Source", url: sourceOf(app.from) }, { text: "More games", url: site.site }];
   if (app.credit) links.push({ text: "Credits", url: `${site.site}#credits` });
   return { ...page, links };
 }
