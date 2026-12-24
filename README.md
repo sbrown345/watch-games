@@ -2,9 +2,9 @@
 
 **[sbrown345.github.io/watch-games](https://sbrown345.github.io/watch-games/)**
 
-Games, small worlds and watch faces made for a Garmin fēnix 9 Pro, playable in a browser. Each page holds the real watch app and runs it with [monkeyjump](https://github.com/sbrown345/monkeyjump), a simulator of the watch.
+Games, tech demos and watch faces made for a Garmin fēnix 9 Pro, playable in a browser. Each page holds the real watch app and runs it with [monkeyjump](https://github.com/sbrown345/monkeyjump), a simulator of the watch.
 
-[![The page, with Sorry We Missed You at the top and more games below](docs/page.jpg)](https://sbrown345.github.io/watch-games/)
+[![The top of the page, with Sorry We Missed You and its slop-o-meter](docs/page.jpg)](https://sbrown345.github.io/watch-games/)
 
 ## Update the site
 
@@ -20,12 +20,13 @@ A game is compiled again only when its code, Garmin's SDK or monkeyjump's build 
 
 ## Add a game
 
-Add an entry to a section of [games.json](games.json), then run `bun run update <slug>`. The first game in the file is the big one at the top.
+Add an entry to `apps` in a section of [games.json](games.json), then run `bun run update <slug>`. The first game in the file is the big one at the top.
 
 ```json
 {
   "slug": "trail-timer",
   "from": "github:sbrown345/trail-timer",
+  "slop": { "score": 6, "why": "It counts up. On a good day it also stops." },
   "clip": { "script": "wait 2s; press enter; wait 8s", "from": 2, "seconds": 8 },
   "page": {
     "title": "Trail Timer",
@@ -39,13 +40,19 @@ Add an entry to a section of [games.json](games.json), then run `bun run update 
 | --- | --- |
 | `slug` | The folder in the site's address |
 | `from` | `github:owner/repo`, with a path after it if the app isn't at the top, or `demo:name` for one of monkeyjump's demos |
+| `purpose` | What a tech demo proves or teaches, in one short line. Its card shows this instead of its description |
+| `slop` | The slop-o-meter. `score` goes from 0 (polished) to 10 (pure slop) and is your own overall verdict. `why` is one short, true line about it |
 | `clip` | The moving preview. `script` plays the game with monkeyjump's script steps and films it. `video` uses a film you have (`app:` is the game's folder, `mj:` is monkeyjump's). `from` and `seconds` cut it, and `still` picks the picture shown before it plays, from 0 to 1 |
 | `page` | Title, description, colours, button labels, the controls to point out (`highlight`), keyboard keys (`keys`) and button icons (files in the game's folder). Leave it out if the game has a `web.json` |
 | `prepare` | A shell command to run in the game's folder before building |
 | `top` | Gives it a banner at the top of the page instead of a card: the label, subtitle and description it has there. Banners follow the order of the file |
 | `credit` | A line for the credits at the foot of the page |
 
-The note about controls under the banners is `note` in the same file.
+A section's `kind` says what its apps are: `Game`, `Game / tech demo`, `Tech demo` or `Watch face`. The two tech demo kinds put a mark on each card, and each app in them needs a `purpose`. Start its `about` with "Tech demo: " or "Game / tech demo: " too, so that its own page says what it is. The cards leave those words out. A section's `groups` split it under smaller headings.
+
+A missing `purpose`, or a `slop` without a line or a score from 0 to 10, fails `bun run check` and stops `publish`.
+
+In the same file, `meter` explains the slop-o-meter at the top of the page and `note` is the note about controls under the banners.
 
 To take a game off the site, delete its entry and run `bun run publish`.
 

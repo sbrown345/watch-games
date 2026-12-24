@@ -1,10 +1,11 @@
 import { FONT, NIGHT, SLIME, slime, tabIcon } from "./theme.ts";
 import { FOLDER, haveVideos, VIDEOS } from "./videos-page.ts";
-import type { App, PageSettings, site as Site } from "./games.ts";
+import { type App, appsIn, isDemo, type PageSettings, type Section, type site as Site } from "./games.ts";
 
 const MEGABYTE = 1024 * 1024;
 const WORTH_WARNING_MB = 12;
 const trail = [["6%", 34, 3.5], ["15%", 18, 4.5], ["28%", 7, 5.5]].map(([x, y, r], i) => `<circle class="trail" style="--at: ${(i + 1) * 0.12}s" cx="${x}" cy="${y}" r="${r}"/>`).join("");
+const DIAL = 40;
 type Card = PageSettings & { bytes: number };
 
 const escape = (text: string) => text.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -12,23 +13,43 @@ const linked = (text: string) => escape(text).replace(/\[([^\]]+)\]\(((?:https:|
 
 const watch = (app: App) => `<span class="watch"><video muted loop playsinline preload="none" poster="${app.slug}/still.webp" data-src="${app.slug}/clip.mp4" aria-hidden="true" tabindex="-1"></video></span>`;
 
-function card(app: App, { title, about, accent = SLIME, bytes }: Card): string {
-  const mb = Math.round(bytes / MEGABYTE);
-  return `<li><a class="card" href="${app.slug}/" style="--accent:${accent}">${watch(app)}<strong>${escape(title)}</strong><span class="about">${escape(about)}</span>${mb >= WORTH_WARNING_MB ? `<small>${mb} MB to load</small>` : ""}</a></li>`;
+function meter({ score, why }: App["slop"]): string {
+  const turn = Math.PI * (1 - score / 10), at = (r: number) => `${(DIAL * Math.cos(turn) * r).toFixed(2)} ${(-DIAL * Math.sin(turn) * r).toFixed(2)}`;
+  const arc = (end: string) => `M${-DIAL} 0A${DIAL} ${DIAL} 0 0 1 ${end}`;
+  return `<span class="meter"><svg viewBox="-46 -46 92 52" role="img" aria-label="Slop-o-meter: ${score} out of 10."><path d="${arc(`${DIAL} 0`)}"/>${score > 0 ? `<path class="slop" d="${arc(at(1))}"/>` : ""}<path class="needle" d="M0 0L${at(0.72)}"/><circle r="5"/></svg><b aria-hidden="true">${score}<i>/10 slop</i></b><span class="why">${escape(why)}</span></span>`;
+}
+
+const purposeOf = (app: App) => app.purpose ? `<span class="purpose"><b>Purpose:</b> ${escape(app.purpose)}</span>` : "";
+
+// A demo's own page has to say what it is. Here the mark on the card does.
+const unmarked = (about: string) => about.replace(/^(?:game \/ )?tech demo: (.)/i, (_, first: string) => first.toUpperCase());
+
+function card(app: App, kind: string, { title, about, accent = SLIME, bytes }: Card): string {
+  const mb = Math.round(bytes / MEGABYTE), described = kind !== "Tech demo" || !app.purpose;
+  return `<li><a class="card" href="${app.slug}/" style="--accent:${accent}">${watch(app)}<span class="name">${isDemo(kind) ? `<span class="mark">${escape(kind)}</span> ` : ""}<strong>${escape(title)}</strong></span> <span class="about">${described ? `<span>${escape(unmarked(about))}</span>` : ""}${purposeOf(app)}${mb >= WORTH_WARNING_MB ? ` <small>${mb} MB to load</small>` : ""}</span> ${meter(app.slop)}</a></li>`;
 }
 
 function banner(app: App, { title, about, accent = SLIME }: Card): string {
   const { top } = app;
   return `<a class="lead" href="${app.slug}/" style="--accent:${accent}">
-<span>${top ? `<span class="label">${escape(top.label)}</span>` : ""}<h2>${escape(title)}</h2>${top ? `<span class="subtitle">${escape(top.subtitle)}</span>` : ""}<p>${escape(top?.about ?? about)}</p><span class="play">Play</span></span>
+<span>${top ? `<span class="label">${escape(top.label)}</span>` : ""}<h2>${escape(title)}</h2>${top ? `<span class="subtitle">${escape(top.subtitle)}</span>` : ""}<p>${escape(top?.about ?? unmarked(about))}${purposeOf(app)}</p><span class="play">Play</span>${meter(app.slop)}</span>
 ${watch(app)}
 </a>`;
 }
 
+function section({ title, kind, about, groups }: Section, featured: App[], read: (app: App) => Card): string {
+  return `<section><h2>${escape(title)}</h2>
+${about ? `<p class="intro">${escape(about)}</p>` : ""}
+${groups.map((g) => `${g.title ? `<h3>${escape(g.title)}</h3>` : ""}
+<ul class="apps">
+${g.apps.filter((a) => !featured.includes(a)).map((a) => card(a, kind, read(a))).join("\n")}
+</ul>`).join("\n")}</section>`;
+}
+
 export function indexPage(site: typeof Site, read: (app: App) => Card): string {
-  const first = site.sections[0]!.apps[0]!;
-  const featured = site.sections.flatMap((s) => s.apps).filter((a) => a === first || a.top);
-  const credits = site.sections.flatMap((s) => s.apps).flatMap((a) => a.credit ?? []);
+  const apps = site.sections.flatMap(appsIn), first = apps[0]!;
+  const featured = apps.filter((a) => a === first || a.top);
+  const credits = apps.flatMap((a) => a.credit ?? []);
   return `<!DOCTYPE html>
 <html lang="en">
 <meta charset="utf-8">
@@ -52,13 +73,15 @@ body { margin: 0; background: var(--ink); color: var(--paper); font: 16px/1.5 sy
 main, header, footer { width: min(1180px, 100% - 40px); margin-inline: auto; }
 a { color: inherit; }
 header { padding-top: 52px; }
-h1, h2, .play, .label, .subtitle, .card strong { font-family: var(--round); }
+h1, h2, h3, .play, .label, .subtitle, .mark, .meter b, .card strong { font-family: var(--round); }
 h1 { position: relative; width: fit-content; font-size: clamp(46px, 7vw, 64px); font-weight: 600; line-height: 1; margin: 0; padding: 46px 84px 0 0; color: var(--accent); }
 .hop { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .trail { fill: var(--accent); }
 .slime { position: absolute; right: 0; bottom: 8px; width: 72px; overflow: visible; transform-origin: 50% 100%; }
 header p { margin: 12px 0 0; color: var(--quiet); max-width: 60ch; }
 h2 { font-size: 27px; font-weight: 600; margin: 72px 0 24px; }
+h3 { font-size: 20px; font-weight: 500; margin: 48px 0 20px; color: var(--soft); }
+.intro { margin: -16px 0 24px; color: var(--quiet); max-width: 60ch; }
 .watch { display: block; aspect-ratio: 1; border-radius: 50%; background: #000; padding: 3.2%; box-shadow: inset 0 0 0 1px var(--line), inset 0 0 0 6px var(--raised), 0 18px 40px -22px #000; transition: box-shadow .2s; }
 video { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 .lead { display: grid; grid-template-columns: 1fr minmax(0, 460px); gap: 56px; align-items: center; margin-top: 40px; text-decoration: none; }
@@ -68,14 +91,33 @@ video { display: block; width: 100%; height: 100%; border-radius: 50%; object-fi
 .label { display: block; margin-bottom: 14px; color: var(--accent); font-size: 17px; font-weight: 600; }
 .subtitle { display: block; margin: -6px 0 18px; font-size: clamp(22px, 2.6vw, 30px); font-weight: 500; line-height: 1.2; }
 .lead p { font-size: 19px; color: var(--soft); max-width: 38ch; margin: 0 0 28px; }
-.play { display: inline-block; background: var(--accent); color: var(--ink); font-size: 19px; font-weight: 600; padding: 11px 30px; border-radius: 999px; transition: scale .25s cubic-bezier(.3, 2.2, .5, 1); }
-.lead:hover .play { scale: 1.05 .94; }
-.lead:active .play { scale: 1.1 .84; }
+.play { display: inline-block; background: var(--accent); color: var(--ink); font-size: 19px; font-weight: 600; padding: 11px 30px; border-radius: 999px; }
 ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 40px 32px; }
 .films { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 .films img { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; }
+.apps { row-gap: 0; margin-bottom: -44px; }
+.apps li, .apps .card { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+.apps li { margin-bottom: 44px; }
 .card { display: block; text-decoration: none; }
+.name { margin-top: 16px; }
+.mark { display: inline-block; margin-bottom: 6px; padding: 1px 10px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-size: 13px; font-weight: 500; }
+.purpose { display: block; }
+span + .purpose, .lead .purpose { margin-top: 8px; }
+.purpose b { font-weight: 600; color: var(--soft); }
+.meter { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-content: start; align-items: end; margin-top: 14px; }
+.meter svg { width: 68px; }
+.meter path { fill: none; stroke: var(--line); stroke-width: 10; stroke-linecap: round; }
+.meter .slop { stroke: ${SLIME}; }
+.meter .needle { stroke: var(--paper); stroke-width: 4; }
+.meter circle { fill: var(--paper); }
+.meter b { font-size: 24px; font-weight: 600; line-height: 1; }
+.meter i { color: var(--quiet); font-size: 14px; font-style: normal; font-weight: 500; }
+.why { grid-column: 1 / -1; color: var(--soft); font-size: 14px; line-height: 1.4; }
+.lead .meter { grid-template-columns: auto auto 1fr; gap: 14px; align-items: center; margin-top: 28px; max-width: 460px; }
+.lead .meter svg { width: 92px; }
+.lead .why { grid-column: auto; font-size: 15px; }
 .card strong { display: block; margin-top: 16px; font-size: 19px; font-weight: 500; line-height: 1.25; }
+.name strong { margin-top: 0; }
 .about { display: block; color: var(--quiet); font-size: 14.5px; line-height: 1.45; margin-top: 2px; }
 .card small { color: var(--quiet); font-size: 13px; display: block; margin-top: 4px; }
 a:hover .watch, a:focus-visible .watch { box-shadow: inset 0 0 0 6px var(--accent), 0 18px 44px -18px var(--accent); }
@@ -88,6 +130,9 @@ footer { margin-top: 88px; padding: 28px 0 56px; border-top: 1px solid var(--lin
 footer p { max-width: 80ch; margin: 0 0 12px; }
 footer h2 { font-size: 17px; margin: 24px 0 8px; color: var(--paper); }
 @media (prefers-reduced-motion: no-preference) {
+  .play { transition: scale .25s cubic-bezier(.3, 2.2, .5, 1); }
+  .lead:hover .play { scale: 1.05 .94; }
+  .lead:active .play { scale: 1.1 .84; }
   .slime { animation: hop 1.1s both; }
   .trail { animation: trail .25s both; animation-delay: var(--at); }
   h1:hover .slime { animation: boing .7s both; }
@@ -119,6 +164,7 @@ footer h2 { font-size: 17px; margin: 24px 0 8px; color: var(--paper); }
 <header>
 <h1>${escape(site.title)}<svg class="hop" aria-hidden="true">${trail}</svg><svg class="slime" viewBox="-14 -11.5 28 21.5" aria-hidden="true">${slime}</svg></h1>
 <p>${escape(site.about)}</p>
+<p>${escape(site.meter)}</p>
 </header>
 <main>
 ${featured.map((a) => banner(a, read(a))).join("\n")}
@@ -127,10 +173,7 @@ ${haveVideos() ? `<section><h2>How they work</h2>
 <ul class="films">
 ${VIDEOS.map((v) => `<li><a class="card" href="${FOLDER}/#${v.file}"><img src="${FOLDER}/${v.file}.webp" alt="" loading="lazy"><strong>${escape(v.title)}</strong><span class="about">${escape(v.about)}</span></a></li>`).join("\n")}
 </ul></section>` : ""}
-${site.sections.map((s, i) => `<section><h2>${escape(i === 0 ? `More ${s.title.toLowerCase()}` : s.title)}</h2>
-<ul>
-${s.apps.filter((a) => !featured.includes(a)).map((a) => card(a, read(a))).join("\n")}
-</ul></section>`).join("\n")}
+${site.sections.map((s, i) => section(i === 0 ? { ...s, title: `More ${s.title.toLowerCase()}` } : s, featured, read)).join("\n")}
 </main>
 <footer>
 <p>These are the real watch apps, running in <a href="https://github.com/sbrown345/monkeyjump">monkeyjump</a>, a simulator of the fēnix 9 Pro. They play at the speed it estimates for the watch.</p>

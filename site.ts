@@ -2,7 +2,7 @@ import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync,
 import { availableParallelism } from "node:os";
 import { join, resolve } from "node:path";
 import { $ } from "bun";
-import { type App, apps, CLONES, DIST, HERE, MJ, type PageSettings, pick, site } from "./games.ts";
+import { type App, apps, CLONES, DIST, faults, HERE, MJ, type PageSettings, pick, site } from "./games.ts";
 import { compile } from "./compile.ts";
 import { indexPage } from "./index-page.ts";
 import { FONT } from "./theme.ts";
@@ -157,6 +157,8 @@ function serve(port: number) {
 }
 
 async function publish() {
+  const wrong = faults();
+  if (wrong.length) throw new Error(`nothing was published. In games.json, ${wrong.join(", ")}`);
   await restore();
   writeIndex();
   const origin = (await $`git remote get-url origin`.cwd(HERE).text()).trim();

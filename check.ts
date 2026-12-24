@@ -1,7 +1,7 @@
 import { mkdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { DIST, HERE, pick, site } from "./games.ts";
+import { DIST, faults, HERE, pick, site } from "./games.ts";
 
 const TABS = 5;
 const PLAY_MS = 6000;
@@ -88,10 +88,14 @@ const DRAWS = `(async () => {
   }
   return "the screen stays blank";
 })()`.replace("MANY", String(MANY_COLOURS));
-const LISTS = `new Promise((r) => setTimeout(r, 2000)).then(() => document.querySelectorAll(".lead, ul:not(.films) .card").length === ${pick([]).length} && [...document.querySelectorAll("video")].some((v) => v.currentTime > 0) || "the list is short, or no preview plays")`;
+const LISTS = `new Promise((r) => setTimeout(r, 2000)).then(() => document.querySelectorAll(".lead, .apps .card").length === ${pick([]).length} && document.querySelectorAll(".meter").length === ${pick([]).length} && [...document.querySelectorAll("video")].some((v) => v.currentTime > 0) || "the list is short, a slop-o-meter is missing, or no preview plays")`;
 
 const jobs = [...(slugs.length ? [] : [{ slug: "", look: LISTS }]), ...pick(slugs).map((a) => ({ slug: `${a.slug}/`, look: DRAWS }))];
 let failed = 0;
+for (const fault of faults()) {
+  failed++;
+  console.log(`games.json WRONG: ${fault}`);
+}
 await Promise.all(Array.from({ length: TABS }, async () => {
   for (let job = jobs.shift(); job; job = jobs.shift()) {
     const name = job.slug.replace("/", "") || "index", wrong = await open(base + job.slug, name, job.look);

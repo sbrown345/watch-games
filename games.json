@@ -1,6 +1,7 @@
 {
   "title": "Watch Games",
-  "about": "Games, small worlds and watch faces I made for a Garmin watch. They all play here, no watch needed.",
+  "about": "Games, tech demos and watch faces I made for a Garmin watch. They all play here, no watch needed.",
+  "meter": "Everything here wears a slop-o-meter, from 0 (polished) to 10 (pure slop). It's my own overall verdict: mostly how much human attention the thing got, but also how it looks, plays and holds together.",
   "note": {
     "title": "The big caveat: controls",
     "text": "I haven't figured out a good way to control a game on a watch yet. There are five buttons, and a small screen that your finger covers when you touch it. Point and click seems to work best so far, as in [The Drowned Meridian](drowned-meridian/)."
@@ -9,215 +10,331 @@
   "sections": [
     {
       "title": "Games",
-      "apps": [
+      "kind": "Game",
+      "groups": [
         {
-          "slug": "sorry-we-missed-you",
-          "top": { "label": "Featured game", "subtitle": "He Was In All Day", "about": "A run-and-gun about one parcel, a dressing gown and a very polite machine." }, "from": "github:sbrown345/sorry-we-missed-you",
-          "clip": { "video": "mj:assets/missed-you.mp4", "seconds": 9.8 },
-          "credit": "The meow in Sorry We Missed You is [a real cat](https://opengameart.org/content/meow), recorded by IgnasD (CC0)."
-        },
-        {
-          "slug": "starwake", "from": "github:sbrown345/starwake/demos/starwake",
-          "clip": { "video": "github:sbrown345/starwake/media/pursuit-and-race.mp4", "from": 17.5, "seconds": 9, "crop": 466 },
-          "page": {
-            "title": "Starwake Grand Prix",
-            "about": "A hover racer. Flick into a drift, countersteer to earn boost, and race five rivals through tunnels, loops and jumps.",
-            "background": "#120a24", "accent": "#ffcf33",
-            "controls": { "left": "Steer left", "right": "Steer right", "up": "Accelerate", "down": "Brake", "start": "Boost", "back": "Spin", "hold up": "Menu", "touch": "Flick sideways to drift, then hold the other side" }
-          }
-        },
-        {
-          "slug": "you-hid-it-well", "from": "github:sbrown345/you-hid-it-well",
-          "clip": { "video": "app:media/places.mp4" },
-          "credit": "You Hid It Well grew out of the premise of Dolores Cannon's book The Search for Hidden, Sacred Knowledge. Its people, places and story are new, and it isn't affiliated with or endorsed by the author's estate or publisher."
-        },
-        {
-          "slug": "polarity", "from": "github:sbrown345/polarity", "prepare": "bun install && bun tools/build.ts",
-          "clip": { "video": "app:media/fight.mp4", "from": 0.5, "seconds": 8 },
-          "page": {
-            "title": "Polarity",
-            "about": "A one-on-one fighter. Hana and Kaiden fight through six chapters, from Giza to the Inner Light. It starts muted, so tap the speaker.",
-            "background": "#170b26", "accent": "#5fe3c8",
-            "controls": {
-              "up": "Forward", "down": "Guard", "start": "Jab", "back": "Pause", "left": "Hop", "right": "Heavy",
-              "swipe right": "Dash", "swipe up": "Rise or pull", "swipe left": "Beam", "swipe down": "Super",
-              "touch": "Swipe right to dash, left for a beam, up for a rising strike (Kaiden pulls), down for a super. Jab while walking forward to kick"
+          "apps": [
+            {
+              "slug": "sorry-we-missed-you",
+              "slop": { "score": 2, "why": "Five missions and a boss called Terms & Conditions. Somebody sweated the small print." },
+              "top": { "label": "Featured game", "subtitle": "He Was In All Day", "about": "A run-and-gun about one parcel, a dressing gown and a very polite machine." }, "from": "github:sbrown345/sorry-we-missed-you",
+              "clip": { "video": "mj:assets/missed-you.mp4", "seconds": 9.8 },
+              "credit": "The meow in Sorry We Missed You is [a real cat](https://opengameart.org/content/meow), recorded by IgnasD (CC0)."
             },
-            "keys": {
-              "d": "up", "right arrow": "up", "a": "down", "s": "down", "left arrow": "down", "w": "tap left",
-              "j": "start", "k": "tap right", "l": "swipe left", "u": "swipe right", "i": "swipe up", "o": "swipe down"
+            {
+              "slug": "starwake", "from": "github:sbrown345/starwake/demos/starwake",
+              "slop": { "score": 2, "why": "A computer raced 24,576 tracks to choose the league. Twelve made the cut." },
+              "clip": { "video": "github:sbrown345/starwake/media/pursuit-and-race.mp4", "from": 17.5, "seconds": 9, "crop": 466 },
+              "page": {
+                "title": "Starwake Grand Prix",
+                "about": "A hover racer. Flick into a drift, countersteer to earn boost, and race five rivals through tunnels, loops and jumps.",
+                "background": "#120a24", "accent": "#ffcf33",
+                "controls": { "left": "Steer left", "right": "Steer right", "up": "Accelerate", "down": "Brake", "start": "Boost", "back": "Spin", "hold up": "Menu", "touch": "Flick sideways to drift, then hold the other side" }
+              }
+            },
+            {
+              "slug": "you-hid-it-well", "from": "github:sbrown345/you-hid-it-well",
+              "slop": { "score": 3, "why": "Three past lives, two endings and a cat who knows the way. A lot of care for a game about lost property." },
+              "clip": { "video": "app:media/places.mp4" },
+              "credit": "You Hid It Well grew out of the premise of Dolores Cannon's book The Search for Hidden, Sacred Knowledge. Its people, places and story are new, and it isn't affiliated with or endorsed by the author's estate or publisher."
+            },
+            {
+              "slug": "polarity", "from": "github:sbrown345/polarity", "prepare": "bun install && bun tools/build.ts",
+              "slop": { "score": 5, "why": "Six chapters, an opening film, and a narrator who is a computer reading aloud." },
+              "clip": { "video": "app:media/fight.mp4", "from": 0.5, "seconds": 8 },
+              "page": {
+                "title": "Polarity",
+                "about": "A one-on-one fighter. Hana and Kaiden fight through six chapters, from Giza to the Inner Light. It starts muted, so tap the speaker.",
+                "background": "#170b26", "accent": "#5fe3c8",
+                "controls": {
+                  "up": "Forward", "down": "Guard", "start": "Jab", "back": "Pause", "left": "Hop", "right": "Heavy",
+                  "swipe right": "Dash", "swipe up": "Rise or pull", "swipe left": "Beam", "swipe down": "Super",
+                  "touch": "Swipe right to dash, left for a beam, up for a rising strike (Kaiden pulls), down for a super. Jab while walking forward to kick"
+                },
+                "keys": {
+                  "d": "up", "right arrow": "up", "a": "down", "s": "down", "left arrow": "down", "w": "tap left",
+                  "j": "start", "k": "tap right", "l": "swipe left", "u": "swipe right", "i": "swipe up", "o": "swipe down"
+                }
+              },
+              "credit": "Polarity: the film's narration uses Piper's LibriTTS-R voice, trained on [LibriTTS-R](https://www.openslr.org/141/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The announcer was made with [Chatterbox](https://github.com/resemble-ai/chatterbox) by Resemble AI. The music plays S. Christian Collins's [GeneralUser GS](https://github.com/mrbumpy409/GeneralUser-GS). Its story is a loose paraphrase of ideas from the Ra Contact, and isn't affiliated with or endorsed by L/L Research."
+            },
+            {
+              "slug": "rooklight", "from": "github:sbrown345/rooklight",
+              "slop": { "score": 7, "why": "The camera swoops like Hollywood. The chess brain can miss the longer combinations." },
+              "clip": { "video": "mj:assets/rooklight.mp4" },
+              "page": {
+                "title": "Rooklight",
+                "about": "Chess by lamplight, against the watch or a friend. The camera flies down for the big moments.",
+                "background": "#0a1716", "accent": "#e2b45c",
+                "controls": { "start": "Choose, or circle the board", "up": "High view", "down": "Low view", "back": "Pause", "touch": "Tap a piece, then a square" }
+              }
+            },
+            {
+              "slug": "rift-runner", "from": "github:sbrown345/rift-runner",
+              "slop": { "score": 3, "why": "Sliding a finger cost it 8 milliseconds, so sliding had to go. It's that fussy." },
+              "clip": { "video": "app:docs/flight.mp4", "from": 0.3, "seconds": 8 },
+              "page": {
+                "title": "Rift Runner",
+                "about": "Fly down a canyon at sunset. Collect the crystals and miss the red spires. Three hits and you're wrecked.",
+                "background": "#120a33", "accent": "#4fe0e6",
+                "controls": { "left": "Steer left", "right": "Steer right", "up": "Step left", "down": "Step right", "start": "Boost", "back": "Pause", "hold up": "Options" }
+              }
             }
-          },
-          "credit": "Polarity: the film's narration uses Piper's LibriTTS-R voice, trained on [LibriTTS-R](https://www.openslr.org/141/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The announcer was made with [Chatterbox](https://github.com/resemble-ai/chatterbox) by Resemble AI. The music plays S. Christian Collins's [GeneralUser GS](https://github.com/mrbumpy409/GeneralUser-GS). Its story is a loose paraphrase of ideas from the Ra Contact, and isn't affiliated with or endorsed by L/L Research."
-        },
-        {
-          "slug": "rooklight", "from": "github:sbrown345/rooklight",
-          "clip": { "video": "mj:assets/rooklight.mp4" },
-          "page": {
-            "title": "Rooklight",
-            "about": "Chess by lamplight, against the watch or a friend. The camera flies down for the big moments.",
-            "background": "#0a1716", "accent": "#e2b45c",
-            "controls": { "start": "Choose, or circle the board", "up": "High view", "down": "Low view", "back": "Pause", "touch": "Tap a piece, then a square" }
-          }
-        },
-        {
-          "slug": "drowned-meridian", "from": "github:sbrown345/drowned-meridian", "prepare": "bun install && bun tools/build.ts",
-          "clip": { "video": "app:media/harbour.mp4", "from": 3, "seconds": 9 },
-          "page": {
-            "title": "The Drowned Meridian",
-            "about": "A point-and-click adventure. The Azores, 1937: a telegraphist-diver, and a ghost signal in her dead grandfather's code.",
-            "background": "#101826", "accent": "#e8b56a",
-            "controls": { "up": "Show what you can use", "down": "Scrapbook", "start": "Satchel", "back": "Pause", "touch": "Tap the floor to walk, or a thing to look at it" }
-          }
-        },
-        {
-          "slug": "rift-runner", "from": "github:sbrown345/rift-runner",
-          "clip": { "video": "app:docs/flight.mp4", "from": 0.3, "seconds": 8 },
-          "page": {
-            "title": "Rift Runner",
-            "about": "Fly down a canyon at sunset. Collect the crystals and miss the red spires. Three hits and you're wrecked.",
-            "background": "#120a33", "accent": "#4fe0e6",
-            "controls": { "left": "Steer left", "right": "Steer right", "up": "Step left", "down": "Step right", "start": "Boost", "back": "Pause", "hold up": "Options" }
-          }
-        },
-        { "slug": "firebridge", "from": "demo:firebridge", "clip": { "video": "mj:assets/firebridge.mp4" } },
-        { "slug": "duat", "from": "demo:duat", "clip": { "video": "mj:assets/duat.mp4", "seconds": 8 } },
-        {
-          "slug": "raycrawl", "from": "demo:raycrawl", "clip": { "script": "wait 7s", "from": 1, "seconds": 3.5 },
-          "page": {
-            "title": "RayCrawl",
-            "about": "The corridor that Duat grew from. It walks itself until you take over.",
-            "background": "#14110d", "accent": "#d9a066",
-            "controls": { "up": "Walk forward", "down": "Walk back", "start": "Turn right", "back": "Turn left", "hold up": "Watch the demo" }
-          }
-        },
-        { "slug": "tictactoe", "from": "demo:tictactoe", "clip": { "script": "wait 1s; press enter; wait 3s", "seconds": 4, "still": 0.9 } }
-      ]
-    },
-    {
-      "title": "Worlds to walk around",
-      "apps": [
-        {
-          "slug": "tilewind-3d", "from": "demo:tilewind-3d",
-          "top": { "label": "Featured world", "subtitle": "Mind the Pigs", "about": "A small 3D town to walk and fly around. Deliver five letters before dawn. One is for the pigs, so follow the bells." },
-          "clip": { "video": "mj:assets/tilewind-3d-pigs.mp4", "from": 1, "seconds": 8.6, "still": 0.62 }
-        },
-        {
-          "slug": "atelier-astra", "from": "demo:atelier-astra", "clip": { "video": "mj:assets/astra.mp4", "from": 1, "seconds": 9 },
-          "page": {
-            "title": "Atelier Astra",
-            "about": "Walk through a sunken cathedral, a golden sanctuary and a moonlit pagoda, and change the weather as you go.",
-            "background": "#0d1026", "accent": "#e5b3ff",
-            "controls": { "up": "Light the floor", "down": "Next world", "start": "Change the light", "back": "Leave", "swipe up": "Next camera", "swipe down": "Previous camera", "touch": "**Swipe up or down to move the camera.**\nTap where you want to walk." },
-            "highlight": ["swipe up", "swipe down", "touch"],
-            "keys": { "w": "swipe up", "s": "swipe down" }
-          }
-        },
-        {
-          "slug": "oddyssey", "from": "github:sbrown345/oddyssey/watch", "clip": { "video": "github:sbrown345/oddyssey/media/oddyssey.mp4", "from": 2, "seconds": 9 },
-          "page": {
-            "title": "Oddyssey",
-            "about": "Walk the island where Odysseus washed ashore, from the river mouth to the twin harbours.",
-            "background": "#15252b", "accent": "#e9c46a",
-            "controls": { "up": "Look all round", "start": "Straighten the view", "back": "Close", "touch": "Tap to walk. Swipe sideways to turn" }
-          }
-        },
-        {
-          "slug": "sunreef", "from": "github:sbrown345/sunreef", "clip": { "video": "app:media/sunreef.mp4", "from": 1, "seconds": 9 },
-          "page": {
-            "title": "Sunreef",
-            "about": "A tiny block island. Pat the animals, dig down to the cavern, and build your way back up.",
-            "background": "#0c2730", "accent": "#ffd45e",
-            "controls": { "up": "Walk forward", "down": "Walk back", "start": "Build", "touch": "Tap the middle to step. Drag sideways to look round" }
-          }
-        },
-        { "slug": "tilewind", "from": "demo:tilewind", "clip": { "script": "wait 16s", "from": 5, "seconds": 9 } },
-        { "slug": "bellwake", "from": "demo:bellwake", "clip": { "script": "wait 450ms; tap 233 210; wait 1630ms; press enter; wait 800ms; tap 233 180; wait 1760ms; press enter; wait 920ms; swipe left; wait 850ms; swipe left; wait 1s", "from": 0.3, "seconds": 8 } },
-        {
-          "slug": "tilewind-town", "from": "demo:tilewind-town", "clip": { "script": "wait 16s", "from": 5, "seconds": 9 },
-          "page": {
-            "title": "Tilewind Town",
-            "about": "A village with no paths to follow. Wander anywhere and find 19 stars.",
-            "background": "#141a26", "accent": "#ffb35c",
-            "controls": { "up": "Turn left", "down": "Turn right", "start": "Walk or stop", "back": "Leave", "touch": "Hold high to walk that way. Tap the sky to skip three hours" }
-          }
+          ]
         }
       ]
     },
     {
-      "title": "Graphics experiments",
-      "apps": [
-        { "slug": "vitrine2", "from": "demo:vitrine2", "clip": { "video": "mj:assets/vitrine2.mp4", "from": 6, "seconds": 6 } },
+      "title": "Games that show off an engine",
+      "kind": "Game / tech demo",
+      "about": "Proper games, but I also made each one to prove that the engine under it works.",
+      "groups": [
         {
-          "slug": "afterglow", "from": "demo:afterglow", "clip": { "video": "mj:assets/afterglow.mp4", "seconds": 12 },
-          "page": {
-            "title": "Afterglow",
-            "about": "A black hole, a jellyfish, a shape-shifting knot and a tunnel of light.",
-            "background": "#0b0a1a", "accent": "#ff8b4a",
-            "controls": { "up": "Previous scene", "down": "Next scene", "start": "Make it react", "back": "Leave", "touch": "Tap to feed the black hole a star, launch jellyfish, reshape the knot or steer down the tunnel" }
-          }
-        },
-        { "slug": "mirage2", "from": "demo:mirage2", "clip": { "video": "mj:assets/mirage2.mp4", "seconds": 12 } },
-        { "slug": "sunflower", "from": "demo:sunflower", "clip": { "script": "wait 10s", "from": 2, "seconds": 7 } },
-        {
-          "slug": "mirage", "from": "demo:mirage", "clip": { "script": "wait 4s; press enter; wait 3s; press down; wait 5s", "from": 2, "seconds": 9 },
-          "page": {
-            "title": "Mirage",
-            "about": "A seaplane over islands, a rainy Paris alley, an airship above the clouds and a chapel in a snow globe.",
-            "background": "#171420", "accent": "#ffb457",
-            "controls": { "up": "Previous scene", "down": "Next scene", "start": "Special move", "back": "Leave", "left": "Steer left", "right": "Steer right", "touch": "Tap the middle for the special move: boost, open the bag, land the airship or cast a spell" }
-          }
-        },
-        {
-          "slug": "atelier-lab", "from": "demo:atelier-lab", "clip": { "video": "mj:assets/atelier-lab.mp4", "seconds": 10 },
-          "page": {
-            "title": "Atelier Lab",
-            "about": "Two studies: a pagoda with real depth, and oil paint that catches a moving lamp.",
-            "background": "#161022", "accent": "#ffb03b",
-            "controls": { "up": "Steer right, or zoom in", "down": "Steer left, or show strokes", "start": "Switch picture", "back": "Leave", "touch": "Tap a side to steer, or slide the gold line" }
-          }
-        },
-        {
-          "slug": "astra-camera", "from": "demo:astra-camera", "clip": { "script": "wait 2s; press enter; wait 200ms; press enter; wait 200ms; tap 95 310; wait 9s", "from": 3, "seconds": 8 },
-          "page": {
-            "title": "Astra Camera",
-            "about": "Fly a camera round the cathedral from Atelier Astra while the explorer walks.",
-            "background": "#0d1026", "accent": "#d9a4ff",
-            "controls": { "up": "Closer", "down": "Further back", "start": "Change camera", "back": "Leave", "touch": "Tap to walk. Drag to move the camera" }
-          }
-        },
-        {
-          "slug": "lantern-camera", "from": "demo:lantern-camera", "clip": { "script": "wait 3s; press up; wait 1s; press up; wait 1s; press up; wait 1s; press up; wait 1s; press up; wait 1s; swipe left; wait 2s", "from": 2, "seconds": 8 },
-          "page": {
-            "title": "Lantern Camera",
-            "about": "A lantern hall and a vault. Find the key and open the gate.",
-            "background": "#15100c", "accent": "#ffb648",
-            "controls": { "up": "Walk forward", "down": "Walk back", "start": "Use what's beside you", "touch": "Tap to walk there. Swipe to turn" }
-          }
-        },
-        { "slug": "vitrine", "from": "demo:vitrine", "clip": { "video": "mj:assets/vitrine.mp4" } }
+          "apps": [
+            {
+              "slug": "duat", "from": "demo:duat",
+              "purpose": "Prove that RayCrawl's way of drawing 3D walls can carry a whole first-person game.",
+              "slop": { "score": 7, "why": "Keys, secret walls and three kinds of demon, all drawn by code. No artist was harmed, or asked." },
+              "clip": { "video": "mj:assets/duat.mp4", "seconds": 8 }
+            },
+            {
+              "slug": "oddyssey", "from": "github:sbrown345/oddyssey/watch", "clip": { "video": "github:sbrown345/oddyssey/media/oddyssey.mp4", "from": 2, "seconds": 9 },
+              "purpose": "Prove that a watch can draw a whole hilly 3D island and walk you across it smoothly.",
+              "slop": { "score": 6, "why": "The Greek island came first. A reason to cross it came later." },
+              "page": {
+                "title": "Oddyssey",
+                "about": "Game / tech demo: walk the island where Odysseus washed ashore, from the river mouth to the twin harbours.",
+                "background": "#15252b", "accent": "#e9c46a",
+                "controls": { "up": "Look all round", "start": "Straighten the view", "back": "Close", "touch": "Tap to walk. Swipe sideways to turn" }
+              }
+            },
+            {
+              "slug": "drowned-meridian", "from": "github:sbrown345/drowned-meridian", "prepare": "bun install && bun tools/build.ts",
+              "purpose": "Prove that a small adventure engine on a watch can run a whole point-and-click game from data.",
+              "slop": { "score": 5, "why": "Every clue rests on a real, half-forgotten source. The paintings rest on an image generator." },
+              "clip": { "video": "app:media/harbour.mp4", "from": 3, "seconds": 9 },
+              "page": {
+                "title": "The Drowned Meridian",
+                "about": "Game / tech demo: a point-and-click adventure. The Azores, 1937: a telegraphist-diver, and a ghost signal in her dead grandfather's code.",
+                "background": "#101826", "accent": "#e8b56a",
+                "controls": { "up": "Show what you can use", "down": "Scrapbook", "start": "Satchel", "back": "Pause", "touch": "Tap the floor to walk, or a thing to look at it" }
+              }
+            }
+          ]
+        }
       ]
     },
     {
-      "title": "Watch faces and glances",
-      "apps": [
+      "title": "Tech demos",
+      "kind": "Tech demo",
+      "about": "These aren't trying to be games. Each one is here to prove or teach one thing about the watch.",
+      "groups": [
         {
-          "slug": "heliopolis", "from": "github:sbrown345/heliopolis", "clip": { "video": "app:docs/city.mp4", "seconds": 14 },
-          "page": {
-            "title": "Heliopolis",
-            "about": "A golden city above the hands. Its windows go dark as the battery drains.",
-            "background": "#0b0a08", "accent": "#e0b354"
-          }
+          "title": "Worlds to walk around",
+          "apps": [
+            {
+              "slug": "tilewind-3d", "from": "demo:tilewind-3d",
+              "purpose": "Prove that the watch can draw a solid 3D town just by stretching pictures, since it has no 3D calls.",
+              "slop": { "score": 4, "why": "The walls stay straight and the pigs wear bells. Somebody cared about the pigs." },
+              "top": { "label": "Featured tech demo", "subtitle": "Mind the Pigs", "about": "A small 3D town to walk and fly around. Deliver five letters before dawn. One is for the pigs, so follow the bells." },
+              "clip": { "video": "mj:assets/tilewind-3d-pigs.mp4", "from": 1, "seconds": 8.6, "still": 0.62 }
+            },
+            {
+              "slug": "tilewind", "from": "demo:tilewind",
+              "purpose": "Prove that the watch can show a 3D valley from one library of small tiles, with no 3D drawing.",
+              "slop": { "score": 4, "why": "The valley is made of 14,843 tiny tiles. I did not lay them by hand." },
+              "clip": { "script": "wait 16s", "from": 5, "seconds": 9 }
+            },
+            {
+              "slug": "tilewind-town", "from": "demo:tilewind-town", "clip": { "script": "wait 16s", "from": 5, "seconds": 9 },
+              "purpose": "Prove that bent 360° panoramas let you walk anywhere and look any way.",
+              "slop": { "score": 5, "why": "Stand too close and the edges tear. Showing you that is half the point, honest." },
+              "page": {
+                "title": "Tilewind Town",
+                "about": "Tech demo: a village with no paths to follow. Wander anywhere and find 19 stars.",
+                "background": "#141a26", "accent": "#ffb35c",
+                "controls": { "up": "Turn left", "down": "Turn right", "start": "Walk or stop", "back": "Leave", "touch": "Hold high to walk that way. Tap the sky to skip three hours" }
+              }
+            },
+            {
+              "slug": "sunreef", "from": "github:sbrown345/sunreef", "clip": { "video": "app:media/sunreef.mp4", "from": 1, "seconds": 9 },
+              "purpose": "Prove that a block world you can dig, build and walk through can run on the watch.",
+              "slop": { "score": 8, "why": "Three pats earn a sheep a flower crown. The controls are still an experiment." },
+              "page": {
+                "title": "Sunreef",
+                "about": "Tech demo: a tiny block island. Pat the animals, dig down to the cavern, and build your way back up.",
+                "background": "#0c2730", "accent": "#ffd45e",
+                "controls": { "up": "Walk forward", "down": "Walk back", "start": "Build", "touch": "Tap the middle to step. Drag sideways to look round" }
+              }
+            },
+            {
+              "slug": "bellwake", "from": "demo:bellwake",
+              "purpose": "Prove that a few layers of flat pictures can make a scene you walk through and turn all the way round.",
+              "slop": { "score": 7, "why": "The orchard is flat pictures standing very still. The fox hasn't noticed." },
+              "clip": { "script": "wait 450ms; tap 233 210; wait 1630ms; press enter; wait 800ms; tap 233 180; wait 1760ms; press enter; wait 920ms; swipe left; wait 850ms; swipe left; wait 1s", "from": 0.3, "seconds": 8 }
+            },
+            {
+              "slug": "atelier-astra", "from": "demo:atelier-astra", "clip": { "video": "mj:assets/astra.mp4", "from": 1, "seconds": 9 },
+              "purpose": "Prove that a detailed 3D scene made in Blender can stay alive on a watch while you walk through it.",
+              "slop": { "score": 7, "why": "Blender did the scenery before you got here. You get to walk about and change the weather." },
+              "page": {
+                "title": "Atelier Astra",
+                "about": "Tech demo: walk through a sunken cathedral, a golden sanctuary and a moonlit pagoda, and change the weather as you go.",
+                "background": "#0d1026", "accent": "#e5b3ff",
+                "controls": { "up": "Light the floor", "down": "Next world", "start": "Change the light", "back": "Leave", "swipe up": "Next camera", "swipe down": "Previous camera", "touch": "**Swipe up or down to move the camera.**\nTap where you want to walk." },
+                "highlight": ["swipe up", "swipe down", "touch"],
+                "keys": { "w": "swipe up", "s": "swipe down" }
+              }
+            },
+            {
+              "slug": "astra-camera", "from": "demo:astra-camera", "clip": { "script": "wait 2s; press enter; wait 200ms; press enter; wait 200ms; tap 95 310; wait 9s", "from": 3, "seconds": 8 },
+              "purpose": "Prove that a stack of flat pictures can act like a 3D room with a camera you place yourself.",
+              "slop": { "score": 7, "why": "Leftover cathedral from Atelier Astra, served with a camera." },
+              "page": {
+                "title": "Astra Camera",
+                "about": "Tech demo: fly a camera round the cathedral from Atelier Astra while the explorer walks.",
+                "background": "#0d1026", "accent": "#d9a4ff",
+                "controls": { "up": "Closer", "down": "Further back", "start": "Change camera", "back": "Leave", "touch": "Tap to walk. Drag to move the camera" }
+              }
+            },
+            {
+              "slug": "lantern-camera", "from": "demo:lantern-camera", "clip": { "script": "wait 3s; press up; wait 1s; press up; wait 1s; press up; wait 1s; press up; wait 1s; press up; wait 1s; swipe left; wait 2s", "from": 2, "seconds": 8 },
+              "purpose": "Show how to draw a 3D room that takes several frames without the app stalling.",
+              "slop": { "score": 7, "why": "Two rooms, one key, one gate. That's the whole plot." },
+              "page": {
+                "title": "Lantern Camera",
+                "about": "Tech demo: a lantern hall and a vault. Find the key and open the gate.",
+                "background": "#15100c", "accent": "#ffb648",
+                "controls": { "up": "Walk forward", "down": "Walk back", "start": "Use what's beside you", "touch": "Tap to walk there. Swipe to turn" }
+              }
+            },
+            {
+              "slug": "raycrawl", "from": "demo:raycrawl", "clip": { "script": "wait 7s", "from": 1, "seconds": 3.5 },
+              "purpose": "Find out how fast a first-person view drawn in columns can run on the watch.",
+              "slop": { "score": 7, "why": "It's a speed test with walls. It even walks itself." },
+              "page": {
+                "title": "RayCrawl",
+                "about": "Tech demo: the corridor that Duat grew from. It walks itself until you take over.",
+                "background": "#14110d", "accent": "#d9a066",
+                "controls": { "up": "Walk forward", "down": "Walk back", "start": "Turn right", "back": "Turn left", "hold up": "Watch the demo" }
+              }
+            }
+          ]
         },
         {
-          "slug": "station", "from": "demo:station", "clip": { "script": "wait 6s", "seconds": 6 },
-          "page": {
-            "title": "Station",
-            "about": "A railway clock with gilt hands and a red disc for the seconds.",
-            "background": "#17120f", "accent": "#e5484d"
-          }
+          "title": "Graphics experiments",
+          "apps": [
+            {
+              "slug": "vitrine2", "from": "demo:vitrine2",
+              "purpose": "Prove that ready-made pictures from Blender can stand in for detailed 3D objects on a watch.",
+              "slop": { "score": 4, "why": "Each treasure sat for 216 portraits. You won't find its bad side." },
+              "clip": { "video": "mj:assets/vitrine2.mp4", "from": 6, "seconds": 6 }
+            },
+            {
+              "slug": "afterglow", "from": "demo:afterglow", "clip": { "video": "mj:assets/afterglow.mp4", "seconds": 12 },
+              "purpose": "Prove that a black hole, a jellyfish, a shape-changing knot and a tunnel of light can each run smoothly on a watch.",
+              "slop": { "score": 8, "why": "Four spectacular scenes. Nothing connects them except showing off." },
+              "page": {
+                "title": "Afterglow",
+                "about": "Tech demo: a black hole, a jellyfish, a shape-shifting knot and a tunnel of light.",
+                "background": "#0b0a1a", "accent": "#ff8b4a",
+                "controls": { "up": "Previous scene", "down": "Next scene", "start": "Make it react", "back": "Leave", "touch": "Tap to feed the black hole a star, launch jellyfish, reshape the knot or steer down the tunnel" }
+              }
+            },
+            {
+              "slug": "mirage2", "from": "demo:mirage2",
+              "purpose": "Prove that a fēnix 9 Pro can run six old console graphics tricks.",
+              "slop": { "score": 6, "why": "Six old console tricks and no game. One of them is a clockwork dragon, so I let it off." },
+              "clip": { "video": "mj:assets/mirage2.mp4", "seconds": 12 }
+            },
+            {
+              "slug": "sunflower", "from": "demo:sunflower",
+              "purpose": "Teach how to light a still picture so that its surface looks raised.",
+              "slop": { "score": 9, "why": "One painting, one lamp. Code did the painting and the lamp does the rest." },
+              "clip": { "script": "wait 10s", "from": 2, "seconds": 7 }
+            },
+            {
+              "slug": "mirage", "from": "demo:mirage", "clip": { "script": "wait 4s; press enter; wait 3s; press down; wait 5s", "from": 2, "seconds": 9 },
+              "purpose": "Show that painted pictures, bent and layered by the watch, can make four kinds of game scene.",
+              "slop": { "score": 5, "why": "A seaplane, a detective, an airship and a snow globe walk into a demo. An image generator painted them all." },
+              "page": {
+                "title": "Mirage",
+                "about": "Tech demo: a seaplane over islands, a rainy Paris alley, an airship above the clouds and a chapel in a snow globe.",
+                "background": "#171420", "accent": "#ffb457",
+                "controls": { "up": "Previous scene", "down": "Next scene", "start": "Special move", "back": "Leave", "left": "Steer left", "right": "Steer right", "touch": "Tap the middle for the special move: boost, open the bag, land the airship or cast a spell" }
+              }
+            },
+            {
+              "slug": "atelier-lab", "from": "demo:atelier-lab", "clip": { "video": "mj:assets/atelier-lab.mp4", "seconds": 10 },
+              "purpose": "Teach two ways to bring a finished picture to life: layers that slide, and paint that catches the light.",
+              "slop": { "score": 7, "why": "Two old pictures from Atelier Astra, taught to sway and to shine." },
+              "page": {
+                "title": "Atelier Lab",
+                "about": "Tech demo: two studies, a pagoda with real depth and oil paint that catches a moving lamp.",
+                "background": "#161022", "accent": "#ffb03b",
+                "controls": { "up": "Steer right, or zoom in", "down": "Steer left, or show strokes", "start": "Switch picture", "back": "Leave", "touch": "Tap a side to steer, or slide the gold line" }
+              }
+            },
+            {
+              "slug": "vitrine", "from": "demo:vitrine",
+              "purpose": "Prove that a watch can draw textured 3D models live, face by face, with correct perspective.",
+              "slop": { "score": 4, "why": "The treasure chest opens. The other seven models were free, and just spin." },
+              "clip": { "video": "mj:assets/vitrine.mp4" }
+            }
+          ]
         },
-        { "slug": "steps", "from": "demo:steps", "clip": { "script": "wait 3s", "seconds": 3 } }
+        {
+          "title": "Sound, radio, glances and a watch face",
+          "apps": [
+            {
+              "slug": "firebridge", "from": "demo:firebridge",
+              "purpose": "Prove that a sprite-heavy run-and-gun with sound files can run on the watch.",
+              "slop": { "score": 7, "why": "You can't win and you can't lose. The tank blows up and the run just carries on." },
+              "clip": { "video": "mj:assets/firebridge.mp4" }
+            },
+            {
+              "slug": "tictactoe", "from": "demo:tictactoe",
+              "purpose": "Prove that two watches can play one game together over ANT radio.",
+              "slop": { "score": 9, "why": "A game for two watches that has never met two real watches." },
+              "clip": { "script": "wait 1s; press enter; wait 3s", "seconds": 4, "still": 0.9 }
+            },
+            {
+              "slug": "steps", "from": "demo:steps",
+              "purpose": "Prove that glances work.",
+              "slop": { "score": 10, "why": "It shows your steps. That's it, that's the app." },
+              "clip": { "script": "wait 3s", "seconds": 3 }
+            },
+            {
+              "slug": "station", "from": "demo:station", "clip": { "script": "wait 6s", "seconds": 6 },
+              "purpose": "Show how to build an analog watch face that is safe to leave on an AMOLED screen.",
+              "slop": { "score": 8, "why": "It tells the time. The clever bit happens while it's asleep." },
+              "page": {
+                "title": "Station",
+                "about": "Tech demo: a railway clock with gilt hands and a red disc for the seconds.",
+                "background": "#17120f", "accent": "#e5484d"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Watch faces",
+      "kind": "Watch face",
+      "groups": [
+        {
+          "apps": [
+            {
+              "slug": "heliopolis", "from": "github:sbrown345/heliopolis", "clip": { "video": "app:docs/city.mp4", "seconds": 14 },
+              "slop": { "score": 6, "why": "Light runs up a pyramid and lightning flashes above the city. Subtle it isn't." },
+              "page": {
+                "title": "Heliopolis",
+                "about": "A golden city above the hands. Its windows go dark as the battery drains.",
+                "background": "#0b0a08", "accent": "#e0b354"
+              }
+            }
+          ]
+        }
       ]
     }
   ]
