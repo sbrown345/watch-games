@@ -10,7 +10,8 @@ import { FONT } from "./theme.ts";
 import { FOLDER, haveVideos, videosPage } from "./videos-page.ts";
 
 const PAGES_BRANCH = "gh-pages";
-const CLIP_SIZE = 320;
+const CLIP_SIZE = 466;
+const CLIP_FPS = 30;
 
 const readJson = (file: string) => JSON.parse(readFileSync(file, "utf8"));
 
@@ -75,9 +76,9 @@ async function film(app: App, dir: string, prg: string, out: string) {
     await $`bun ${MJ}/src/cli.ts record ${prg} ${source} ${script} --from ${from}s --frames ${Math.ceil(seconds * 60)} --fps 30`.quiet();
   }
   const cut = crop ? `crop=${crop}:${crop}:0:0,` : "";
-  await $`ffmpeg -v error -y -ss ${start} -t ${seconds} -i ${source} -an -vf ${`${cut}scale=${CLIP_SIZE}:${CLIP_SIZE}:flags=lanczos,fps=20`} -c:v libx264 -crf 27 -preset slow -pix_fmt yuv420p -movflags +faststart ${join(out, "clip.mp4")}`.quiet();
+  await $`ffmpeg -v error -y -ss ${start} -t ${seconds} -i ${source} -an -vf ${`${cut}scale=${CLIP_SIZE}:${CLIP_SIZE}:flags=lanczos`} -fpsmax ${CLIP_FPS} -c:v libx264 -crf 20 -preset slow -pix_fmt yuv420p -movflags +faststart ${join(out, "clip.mp4")}`.quiet();
   const still = Math.min(seconds, Number((await $`ffprobe -v error -show_entries format=duration -of csv=p=0 ${join(out, "clip.mp4")}`.text()).trim())) * (app.clip.still ?? 0.5);
-  await $`ffmpeg -v error -y -ss ${still} -i ${join(out, "clip.mp4")} -frames:v 1 -quality 80 ${join(out, "still.webp")}`.quiet();
+  await $`ffmpeg -v error -y -ss ${still} -i ${join(out, "clip.mp4")} -frames:v 1 -quality 90 ${join(out, "still.webp")}`.quiet();
   await $`ffmpeg -v error -y -ss ${start + still} -i ${source} -vf ${`${cut}scale=466:466`} -frames:v 1 ${join(out, "index.png")}`.quiet();
   if (script) rmSync(source);
 }

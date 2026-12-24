@@ -18,7 +18,7 @@
               "slug": "sorry-we-missed-you",
               "slop": { "score": 2, "why": "Five missions and a boss called Terms & Conditions. Somebody sweated the small print." },
               "top": { "label": "Featured game", "subtitle": "He Was In All Day", "about": "A run-and-gun about one parcel, a dressing gown and a very polite machine." }, "from": "github:sbrown345/sorry-we-missed-you",
-              "clip": { "video": "mj:assets/missed-you.mp4", "seconds": 9.8 },
+              "clip": { "video": "mj:assets/missed-you.mp4" },
               "credit": "The meow in Sorry We Missed You is [a real cat](https://opengameart.org/content/meow), recorded by IgnasD (CC0)."
             },
             {
