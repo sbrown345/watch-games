@@ -164,7 +164,7 @@ footer h2 { font-size: 17px; margin: 24px 0 8px; color: var(--paper); }
 <header>
 <h1>${escape(site.title)}<svg class="hop" aria-hidden="true">${trail}</svg><svg class="slime" viewBox="-14 -11.5 28 21.5" aria-hidden="true">${slime}</svg></h1>
 <p>${escape(site.about)}</p>
-<p>${escape(site.meter)}</p>
+<p>${escape(site.meter).replace(/\*([^*]+)\*/g, "<em>$1</em>")}</p>
 </header>
 <main>
 ${featured.map((a) => banner(a, read(a))).join("\n")}

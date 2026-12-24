@@ -1,7 +1,7 @@
 {
   "title": "Watch Games",
   "about": "Games, tech demos and watch faces I made for a Garmin watch. They all play here, no watch needed.",
-  "meter": "Everything here wears a slop-o-meter, from 0 (polished) to 10 (pure slop). It's my own overall verdict: mostly how much human attention the thing got, but also how it looks, plays and holds together.",
+  "meter": "Everything here wears a slop-o-meter, from 0 (*relatively* polished) to 10 (pure slop). It's my own overall verdict: mostly how much human attention the thing got, but also how it looks, plays and holds together.",
   "note": {
     "title": "The big caveat: controls",
     "text": "I haven't figured out a good way to control a game on a watch yet. There are five buttons, and a small screen that your finger covers when you touch it. Point and click seems to work best so far, as in [The Drowned Meridian](drowned-meridian/)."
