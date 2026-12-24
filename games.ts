@@ -17,6 +17,7 @@ export interface PageSettings {
   accent?: string;
   icons?: Record<string, string>;
   links?: { text: string; url: string }[];
+  devtools?: string;
 }
 
 export interface App {

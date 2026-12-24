@@ -5,6 +5,7 @@ import { $ } from "bun";
 import { type App, apps, CLONES, DIST, faults, HERE, MJ, type PageSettings, pick, site } from "./games.ts";
 import { compile } from "./compile.ts";
 import { indexPage } from "./index-page.ts";
+import { addNames, checkPage, isPublic, repoOf } from "./source.ts";
 import { FONT } from "./theme.ts";
 import { FOLDER, haveVideos, videosPage } from "./videos-page.ts";
 
@@ -39,16 +40,17 @@ async function locate(where: string, app = HERE): Promise<string> {
 }
 
 function sourceOf(from: string): string {
-  const [, kind, path = ""] = /^(demo|github):(.*)$/.exec(from) ?? [];
-  if (!kind) throw new Error(`no public source is known for ${from}`);
-  const [owner, repo, ...rest] = kind === "demo" ? ["sbrown345", "monkeyjump", "demos", path] : path.split("/");
+  const [owner, repo, ...rest] = repoOf(from);
   return `https://github.com/${owner}/${repo}${rest.length ? `/tree/main/${rest.join("/")}` : ""}`;
 }
 
-async function settingsOf(app: App, dir: string): Promise<PageSettings> {
+async function settingsOf(app: App, dir: string, out: string, open: boolean): Promise<PageSettings> {
   const own = join(dir, "web.json");
-  // The app's own DevTools tabs are source code, which --no-source leaves out.
-  const { devtools: _, ...page } = { ...(existsSync(own) && readJson(own)), ...app.page };
+  const { devtools, ...page } = { ...(existsSync(own) && readJson(own)), ...app.page };
+  if (devtools && open) {
+    copyFileSync(join(dir, devtools), join(out, "devtools.js"));
+    page.devtools = "devtools.js";
+  }
   if (!page.title || !page.about) throw new Error(`${app.slug} needs a title and an about, in its web.json or in games.json`);
   if (page.icons) {
     // The page's settings are written somewhere else, so its pictures go along in them.
@@ -82,10 +84,17 @@ async function build(app: App) {
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
   const { prg, reused } = await compile(app, dir);
-  const settings = join(out, "page.json");
-  writeFileSync(settings, JSON.stringify(await settingsOf(app, dir)));
-  const page = await $`bun ${MJ}/src/cli.ts web ${prg} ${join(out, "index.html")} --split --debug --no-source --page ${settings} --url ${`${site.site}${app.slug}/`} --json`.quiet().json() as { sourceFiles: number };
-  if (page.sourceFiles !== 0) throw new Error("the page holds source code, and the site is public");
+  const open = await isPublic(app), settings = join(out, "page.json"), html = join(out, "index.html");
+  writeFileSync(settings, JSON.stringify(await settingsOf(app, dir, out, open)));
+  // Given the folder, mj also builds the game's tests, and takes the newest release build in it.
+  const named = open ? await addNames(prg) : null, from = named ? [dir, "--release"] : [prg, "--no-source"];
+  try {
+    const page = await $`bun ${MJ}/src/cli.ts web ${from} ${html} --split --debug --page ${settings} --url ${`${site.site}${app.slug}/`} --json`.quiet().json() as { sourceFiles: number; beside: string[] };
+    if (open !== page.sourceFiles > 0) throw new Error(open ? "the page has no source code, though its repo is public" : "the page holds source code, and its repo isn't public");
+    if (open) await checkPage(app, dir, html, page.beside[0]!);
+  } finally {
+    if (named) for (const file of [named, `${named}.debug.xml`]) rmSync(file);
+  }
   await film(app, dir, prg, out);
   const live = join(DIST, app.slug);
   rmSync(live, { recursive: true, force: true });
