@@ -18,6 +18,7 @@ export interface PageSettings {
   icons?: Record<string, string>;
   links?: { text: string; url: string }[];
   devtools?: string;
+  cursor?: string;
 }
 
 export interface App {

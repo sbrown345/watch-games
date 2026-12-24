@@ -60,7 +60,7 @@ To take a game off the site, delete its entry and run `bun run publish`.
 
 The site is public. Anyone can take the compiled app out of its page, with its pictures and sounds. Each game's app is a file beside its page, so the page opens at once and shows how far the app has loaded. Ports of other people's games don't belong here. Every page has monkeyjump's DevTools.
 
-- **If the game's repo is public**, DevTools also shows its code, tests and lint findings, and the game's own tabs (`"devtools"` in its `web.json`). `build` refuses a page with source that isn't in the repo, or with a path on your computer. The app is the release build, so it plays as it does on the watch. A game with `(:test)` functions downloads at about twice the size, because its tests are a second copy of the app.
+- **If the game's repo is public**, DevTools also shows its code and lint findings, and the game's own tabs (`"devtools"` in its `web.json`). `build` refuses a page with source that isn't in the repo, or with a path on your computer. The app is the release build, so it plays as it does on the watch. Its `(:test)` functions can be read but not run there, because they would double the download.
 - **If the repo is private**, the page is made with `--no-source`, and `build` refuses it if it holds any code. File names, line numbers and local variable names can still be seen in it.
 
 `build` asks GitHub each time whether a repo is public. Take a game's page down, or build it again, if you make its repo private.

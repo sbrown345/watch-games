@@ -1,6 +1,6 @@
 import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
-import { join, resolve } from "node:path";
+import { basename, join, resolve } from "node:path";
 import { $ } from "bun";
 import { type App, apps, CLONES, DIST, faults, HERE, MJ, type PageSettings, pick, site } from "./games.ts";
 import { compile } from "./compile.ts";
@@ -57,6 +57,10 @@ async function settingsOf(app: App, dir: string, out: string, open: boolean): Pr
     const { pictureUrl } = await import(join(MJ, "src/web/settings.ts"));
     page.icons = Object.fromEntries(Object.entries(page.icons as Record<string, string>).map(([input, picture]) => [input, pictureUrl(own, picture)]));
   }
+  if (page.cursor) {
+    copyFileSync(join(dir, page.cursor), join(out, basename(page.cursor)));
+    page.cursor = basename(page.cursor);
+  }
   const links = [{ text: "Source", url: sourceOf(app.from) }, { text: "More games", url: site.site }];
   if (app.credit) links.push({ text: "Credits", url: `${site.site}#credits` });
   return { ...page, links };
@@ -86,8 +90,8 @@ async function build(app: App) {
   const { prg, reused } = await compile(app, dir);
   const open = await isPublic(app), settings = join(out, "page.json"), html = join(out, "index.html");
   writeFileSync(settings, JSON.stringify(await settingsOf(app, dir, out, open)));
-  // Given the folder, mj also builds the game's tests, and takes the newest release build in it.
-  const named = open ? await addNames(prg) : null, from = named ? [dir, "--release"] : [prg, "--no-source"];
+  // Not the folder: mj would add the game's tests, a second copy of the app for every player to download.
+  const named = open ? await addNames(prg) : null, from = named ? [named] : [prg, "--no-source"];
   try {
     const page = await $`bun ${MJ}/src/cli.ts web ${from} ${html} --split --debug --page ${settings} --url ${`${site.site}${app.slug}/`} --json`.quiet().json() as { sourceFiles: number; beside: string[] };
     if (open !== page.sourceFiles > 0) throw new Error(open ? "the page has no source code, though its repo is public" : "the page holds source code, and its repo isn't public");
