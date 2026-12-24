@@ -40,7 +40,7 @@ Add an entry to `apps` in a section of [games.json](games.json), then run `bun r
 | --- | --- |
 | `slug` | The folder in the site's address |
 | `from` | `github:owner/repo`, with a path after it if the app isn't at the top, or `demo:name` for one of monkeyjump's demos |
-| `purpose` | What a tech demo proves or teaches, in one short line. Its card shows this instead of its description |
+| `purpose` | What a tech demo proves or teaches, in one short line. The card of a `Tech demo` shows this instead of its description, and the card of a `Game / tech demo` shows both |
 | `slop` | The slop-o-meter. `score` goes from 0 (polished) to 10 (pure slop) and is your own overall verdict. `why` is one short, true line about it |
 | `clip` | The moving preview. `script` plays the game with monkeyjump's script steps and films it. `video` uses a film you have (`app:` is the game's folder, `mj:` is monkeyjump's). `from` and `seconds` cut it, and `still` picks the picture shown before it plays, from 0 to 1 |
 | `page` | Title, description, colours, button labels, the controls to point out (`highlight`), keyboard keys (`keys`) and button icons (files in the game's folder). Leave it out if the game has a `web.json` |
