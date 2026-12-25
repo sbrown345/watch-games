@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the watch games work</title>
+<meta name="description" content="Two short films about monkeyjump, the simulator these watch games run in.">
+<meta property="og:title" content="What monkeyjump does">
+<meta property="og:description" content="The simulator these games run in: a frame taken apart, the 3D model behind it, and an agent building a game.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sbrown345.github.io/watch-games/videos/">
+<meta property="og:image" content="https://sbrown345.github.io/watch-games/videos/what.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230f172a%22%2F%3E%3Cg%20transform%3D%22translate(16%2016.5)%20rotate(8)%22%3E%3Cpath%20d%3D%22M-14%205C-14%20-7%20-8%20-11.5%200%20-11.5S14%20-7%2014%205C14%2011.5%20-14%2011.5%20-14%205Z%22%20fill%3D%22%23a6e22e%22%2F%3E%3Ccircle%20cx%3D%22-4.5%22%20cy%3D%22-1.5%22%20r%3D%224.2%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%22-1.5%22%20r%3D%224.2%22%20fill%3D%22%23fff%22%2F%3E%3Cg%20class%3D%22pupils%22%20fill%3D%22%230f172a%22%3E%3Ccircle%20cx%3D%22-3.5%22%20cy%3D%22-1%22%20r%3D%222.3%22%2F%3E%3Ccircle%20cx%3D%227%22%20cy%3D%22-1%22%20r%3D%222.3%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M-2.5%204.5Q1%208%204.5%204.5%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="preload" href="../fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Fredoka; src: url(../fredoka.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
+:root { color-scheme: dark; --slime: #a6e22e; --quiet: #97a5bd; --raised: #18223a; --line: #2b3854; --round: Fredoka, ui-rounded, system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0f172a; color: #eef2f8; font: 17px/1.55 system-ui, sans-serif; }
+main { width: min(1080px, 100% - 40px); margin: 36px auto 80px; }
+a { color: var(--slime); }
+.back { display: inline-flex; gap: 10px; align-items: center; font-family: var(--round); font-weight: 500; text-decoration: none; }
+.back svg { width: 30px; }
+section { margin-top: 56px; }
+h1 { font: 600 34px/1.15 var(--round); color: var(--slime); margin: 0 0 6px; }
+p { margin: 0 0 18px; color: var(--quiet); max-width: 70ch; }
+.film { aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #0a101f; }
+.film > img { display: block; width: 100%; height: 100%; }
+.film:has(nav) { aspect-ratio: auto; border-radius: 0; background: none; }
+.player { border-radius: 18px; overflow: hidden; }
+.words { padding-bottom: 44px; transition: padding-bottom .2s; }
+.player:is(.paused, :hover) .words { padding-bottom: var(--controls); }
+.poster { position: relative; width: 100%; height: 100%; cursor: pointer; }
+.poster img { display: block; width: 100%; height: 100%; }
+.poster svg { position: absolute; inset: 0; margin: auto; width: clamp(56px, 11%, 110px); transition: scale .25s cubic-bezier(.3, 2.2, .5, 1); }
+.poster circle { fill: var(--slime); }
+.poster path { fill: #0f172a; stroke: #0f172a; stroke-width: 6; stroke-linejoin: round; }
+.poster:hover svg { scale: 1.08 .94; }
+.cc { border: 0; background: none; color: #fff; font: 700 14px/1 system-ui, sans-serif; padding: 5px 6px; border-radius: 5px; cursor: pointer; }
+.cc[aria-pressed="true"] { background: var(--slime); color: #0f172a; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+nav button { border: 0; border-radius: 99px; padding: 8px 16px; background: var(--raised); color: inherit; font: 500 16px/1.3 var(--round); cursor: pointer; }
+nav button:hover { background: var(--line); }
+:focus-visible { outline: 2px solid var(--slime); outline-offset: 3px; }
+summary { margin-top: 14px; color: var(--quiet); cursor: pointer; }
+details p { margin-top: 10px; }
+.broken { padding: 20px; }
+@media (orientation: landscape) and (max-height: 520px) { main { width: min(100%, 100vh * 16 / 9); } main > :not(section), section > :not(.film) { margin-inline: 20px; } .film, .player { border-radius: 0; } nav { padding-inline: 20px; } }
+</style>
+<main>
+<a class="back" href="../"><svg viewBox="-14 -11.5 28 21.5" aria-hidden="true"><path d="M-14 5C-14 -7 -8 -11.5 0 -11.5S14 -7 14 5C14 11.5 -14 11.5 -14 5Z" fill="#a6e22e"/><circle cx="-4.5" cy="-1.5" r="4.2" fill="#fff"/><circle cx="6" cy="-1.5" r="4.2" fill="#fff"/><g class="pupils" fill="#0f172a"><circle cx="-3.5" cy="-1" r="2.3"/><circle cx="7" cy="-1" r="2.3"/></g><path d="M-2.5 4.5Q1 8 4.5 4.5" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/></svg>All the watch games</a>
+<section id="what">
+<h1>What monkeyjump does</h1>
+<p>The simulator these games run in: a frame taken apart, the 3D model behind it, and an agent building a game.</p>
+<div class="film" data-film="what"><img src="what.webp" alt=""></div>
+<details><summary>Read the words</summary><p>This looks like a console game. It's an app for a Garmin watch. And this isn't the watch. It's monkeyjump, a simulator that runs the real app, and can show you everything it does. Stop it anywhere, and the frame comes apart. The night sky. The dockyard. The soldiers. The smoke. And the score. That wall started as a 3D model. The watch can't draw 3D, so it gets a flat picture that remembers which way every brick was facing. When something explodes, the game swaps the picture's colours, and the right side of every brick lights up. The picture itself never changes. You can look inside any app like this. Export a debug page, with your source code in it, and it opens with its own DevTools. Every drawing call is listed with what it costs. Point at something on the watch to find the line that drew it. Pull the layers apart. Or find the frame that stuttered, and go back to it. The speeds come from a real watch. In Garmin's simulator, Rift Runner ran at forty frames a second. On a wrist, it ran at eleven. Monkeyjump predicted eleven point six. It has no window, so you can run lots at once. Here's one app on six watches. On a laptop chip, twenty-four simulators played twelve minutes of this game in thirty-two seconds. It runs your tests on every core. Then it plays by itself, 3,500 different ways, looking for a crash. So a coding agent can check its own work. This one got a single prompt: make a boxing game, with two clockwork robots. It writes the code, plays the game, looks at the screen, and fixes what it sees. And this is what it made. One more command turns the app into a web page. Anyone can play it, without owning the watch. If something goes wrong, they tap Report a problem, and send you the file. It holds every input, so your agent can go back to the very same frame. That's monkeyjump. Play the games in your browser, then make one.</p></details>
+</section>
+<section id="fast">
+<h1>Making watch graphics fast</h1>
+<p>How much time a frame has, what it costs to draw, and one fix that goes from 14 to 46 frames a second.</p>
+<div class="film" data-film="fast"><img src="fast.webp" alt=""></div>
+<details><summary>Read the words</summary><p>This chest turns as you drag it. But the watch has no 3D drawing calls. Here's the real one, in Blender. The watch never sees it. It gets two hundred and sixteen pictures, taken from all round. Most fast watch graphics work like that. A computer does the slow work once. The watch does a little, every frame. So how much is a little? At thirty frames a second, each frame gets thirty-three milliseconds. The watch never goes faster than one frame every twenty-one point seven. Finish sooner, and it just waits. Clearing the screen and showing the picture takes about seven of those. For full speed, that leaves fourteen for everything else. Here's a busy frame from Sorry We Missed You, one drawing call at a time. The big pictures cost the most. All the soldiers together cost less than the sky. Every call costs about a tenth of a millisecond, even for a single pixel. Filling the whole screen keeps your code for only twelve times as long. Shapes are drawn in rows, so wide is cheap and tall is costly. Stand this ellipse on its end, and it costs four times as much. And text costs by the letter. These seven take nearly two milliseconds. So, draw things once. Paint anything that stays still into a buffer, and copy the buffer every frame. Crop your sprites. The empty pixels round the edge cost the same as the ones you can see. Change colours, not pictures. A new palette takes twenty-six millionths of a second, whatever the size. And measure, don't guess. This skyline draws every window, every frame. M J perf says it manages 14 frames a second. M J prof names the line. It's the windows. Paint them into a buffer once, and the same picture runs at 46. Fewer calls, fewer pixels, and slow work done early. The guide has every measurement, and twenty demos to copy.</p></details>
+</section>
+<section><p>The voice is made by a computer. These aren't video files: the page draws them as they play, from <a href="https://github.com/sbrown345/watch-games/tree/main/video">this code</a>. Get <a href="https://github.com/sbrown345/monkeyjump">monkeyjump</a>.</p></section>
+</main>
+<script type="module" src="film.js"></script>
+</html>
