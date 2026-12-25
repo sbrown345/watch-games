@@ -143,6 +143,16 @@
               }
             },
             {
+              "slug": "switchback", "from": "demo:switchback",
+              "purpose": "Prove that a watch can race cars rendered from every angle along a hilly, textured 3D road.",
+              "slop": { "score": 4, "why": "Four cars, one mountain, two hairpins. You steer it with a thumb on a watch, so expect to meet the wall." },
+              "clip": { "video": "mj:assets/switchback.mp4", "still": 0.4 },
+              "page": {
+                "title": "MJ Switchback",
+                "about": "Tech demo: race a mountain circuit at dusk against three rivals. The car turns for as long as you hold a side, and goes where you point it."
+              }
+            },
+            {
               "slug": "skylark", "from": "demo:skylark",
               "purpose": "Prove that a watch can fly a camera anywhere over textured 3D mountains, banking as it goes.",
               "slop": { "score": 4, "why": "Let go and it flies itself. The scenery is best admired from a height." },
