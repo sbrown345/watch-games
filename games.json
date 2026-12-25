@@ -130,6 +130,51 @@
       "about": "These aren't trying to be games. Each one is here to prove or teach one thing about the watch.",
       "groups": [
         {
+          "title": "Fast 3D from ready-made parts",
+          "apps": [
+            {
+              "slug": "kitbash", "from": "demo:kitbash",
+              "purpose": "Prove that a small kit of ready-made wall pictures can carry a fast first-person shooter, indoors and out.",
+              "slop": { "score": 3, "why": "Every wall was photographed from 21 angles before you got here. Stand too close and it goes blocky." },
+              "clip": { "video": "mj:assets/kitbash.mp4", "still": 0.3 },
+              "page": {
+                "title": "MJ Kitbash",
+                "about": "Tech demo: a first-person shooter whose walls are ready-made parts, lit up by your shots, rockets and exploding barrels."
+              }
+            },
+            {
+              "slug": "skylark", "from": "demo:skylark",
+              "purpose": "Prove that a watch can fly a camera anywhere over textured 3D mountains, banking as it goes.",
+              "slop": { "score": 4, "why": "Let go and it flies itself. The scenery is best admired from a height." },
+              "clip": { "video": "mj:assets/skylark.mp4", "still": 0.8 },
+              "page": {
+                "title": "MJ Skylark",
+                "about": "Tech demo: fly a small plane through a mountain valley, under the viaduct, between the peaks and back onto the grass runway. Take your finger off and it flies on by itself."
+              }
+            },
+            {
+              "slug": "undercroft", "from": "demo:undercroft",
+              "purpose": "Prove that one moving lantern can light a whole first-person horror game.",
+              "slop": { "score": 4, "why": "Three floors, two monsters, one lantern. The best way to survive is not to see the graphics." },
+              "clip": { "video": "mj:assets/undercroft.mp4", "still": 0.86 },
+              "page": {
+                "title": "MJ Undercroft",
+                "about": "Tech demo: a slow horror crawler lit by one lantern. Climb three dark floors, find the gate keys, and put the light out when something comes."
+              }
+            },
+            {
+              "slug": "floodlit", "from": "demo:floodlit",
+              "purpose": "Find out whether tapping left and right feels like running, with eight runners in a full 3D stadium.",
+              "slop": { "score": 6, "why": "It's one race, and it lasts about ten seconds. Your fingers will be glad." },
+              "clip": { "video": "mj:assets/floodlit.mp4", "still": 0.4 },
+              "page": {
+                "title": "MJ Floodlit",
+                "about": "Tech demo: a 100 metres you run with your fingers. Tap left, right, left, right in a quick, steady rhythm."
+              }
+            }
+          ]
+        },
+        {
           "title": "Worlds to walk around",
           "apps": [
             {
