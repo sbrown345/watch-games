@@ -134,7 +134,7 @@
           "apps": [
             {
               "slug": "kitbash", "from": "demo:kitbash",
-              "purpose": "Prove that a small kit of ready-made wall pictures can carry a fast first-person shooter, indoors and out.",
+              "purpose": "Prove that a small kit of ready-made wall pictures can carry a fast first-person shooter, indoors and out, with water that mirrors the room.",
               "slop": { "score": 3, "why": "Every wall was photographed from 21 angles before you got here. Stand too close and it goes blocky." },
               "clip": { "video": "mj:assets/kitbash.mp4", "still": 0.3 },
               "page": {
