@@ -26,7 +26,7 @@ function view(t: number) {
 }
 
 function Chest() {
-  const { t, line, beat } = useScene(), clip = t + CHEST_FROM, real = line("real").at - 0.15, grid = beat("real", 2) - 0.1;
+  const { t, line, beat } = useScene(), clip = t + CHEST_FROM, real = line("real").at - 0.15, grid = beat("real", 3) - 0.1;
   const half = rise(t, real, 0.9), all = rise(t, grid, 0.9), now = view(clip), cell = 26, wide = 36;
   return (
     <>
@@ -131,9 +131,9 @@ function Costs() {
         <Text x={960} y={900} size={28} weight={400} align="center" colour={C.dim} show={rise(t, twelve + 1)}>Your code's time. The screen chip fills the pixels while your code carries on.</Text>
       </>)}
       {page(wide, text, <>
-        <Rows w={200} h={8} scale={3.2} x={500} y={410} k={rise(t, wide + 0.5, 0.35)} /><Rows w={8} h={200} scale={3.2} x={1420} y={410} k={Math.min(1, Math.max(0, (t - beat("wide", 1)) / 1.5))} />
-        <Text x={500} y={760} size={34} weight={400} align="center" colour={C.dim} show={rise(t, wide + 0.4)}>200 wide, 8 rows</Text><Text x={1420} y={760} size={34} weight={400} align="center" colour={C.dim} show={rise(t, beat("wide", 1))}>8 wide, 200 rows</Text>
-        {cost(300, 830, 0.225, "0.2 ms", rise(t, wide + 0.8))}{cost(1180, 830, 0.941, "0.9 ms", rise(t, beat("wide", 1) + 0.2, 1.3), C.bad)}
+        <Rows w={200} h={8} scale={3.2} x={500} y={410} k={rise(t, wide + 0.5, 0.35)} /><Rows w={8} h={200} scale={3.2} x={1420} y={410} k={Math.min(1, Math.max(0, (t - beat("wide", 3)) / 1.5))} />
+        <Text x={500} y={760} size={34} weight={400} align="center" colour={C.dim} show={rise(t, wide + 0.4)}>200 wide, 8 rows</Text><Text x={1420} y={760} size={34} weight={400} align="center" colour={C.dim} show={rise(t, beat("wide", 3))}>8 wide, 200 rows</Text>
+        {cost(300, 830, 0.225, "0.2 ms", rise(t, wide + 0.8))}{cost(1180, 830, 0.941, "0.9 ms", rise(t, beat("wide", 3) + 0.2, 1.3), C.bad)}
       </>)}
       {page(text, 99, <>
         <div style={{ position: "absolute", left: 0, right: 0, top: 260, display: "flex", justifyContent: "center", gap: 20, fontFamily: SANS, fontWeight: 600, fontSize: 210, color: C.text }}>
@@ -148,7 +148,7 @@ function Costs() {
 
 const hero = layers.layers.find((l) => l.name === "Hero.draw")!, HERO = hero.images[facts.freeze]!.box as [number, number, number, number];
 function Tricks() {
-  const { t, line, beat } = useScene(), crop = line("crop").at - 0.1, palette = line("palette").at - 0.1, copy = beat("buffer", 1);
+  const { t, line, beat } = useScene(), crop = line("crop").at - 0.1, palette = line("palette").at - 0.1, copy = beat("buffer", 2);
   const page = (from: number, to: number, children: ReactNode) => (t > from - 0.1 && t < to + 0.4 ? <AbsoluteFill style={{ opacity: Math.min(from ? rise(t, from, 0.4) : 1, 1 - rise(t, to, 0.35)) }}>{children}</AbsoluteFill> : null);
   const heading = (n: string, title: string) => <Text x={960} y={80} size={66} weight={800} align="center">{title}<span style={{ color: C.slime }}>{n}</span></Text>;
   const [bx, by, bw, bh] = HERO, tight = { x: 114, y: 233, w: 86, h: 83 }, pad = 160, zoom = 3.6, shrink = rise(t, beat("crop", 0) + 0.5, 0.9);
@@ -177,7 +177,7 @@ function Tricks() {
         {heading("", "Change colours, not pictures")}
         <Card x={96} y={250} w={1728} h={442}><div style={{ position: "absolute", inset: 0, overflow: "hidden" }}><Turns crisp srcs={LIGHTS} now={swing} style={{ position: "absolute", width: 1728 }} /></div></Card>
         <Text x={420} y={740} size={34} align="center">The picture never changes</Text><Text x={960} y={740} size={34} align="center" colour={C.slime}>Its colours do</Text><Text x={1510} y={740} size={34} align="center">So the light moves</Text>
-        <Text x={960} y={850} size={92} weight={800} align="center" colour={C.slime} show={rise(t, beat("palette", 1))}>0.026 ms</Text>
+        <Text x={960} y={850} size={92} weight={800} align="center" colour={C.slime} show={rise(t, beat("palette", 2))}>0.026 ms</Text>
       </>)}
     </>
   );
@@ -188,7 +188,7 @@ function Code({ x, y, w, lines, mark, show }: { x: number; y: number; w: number;
 }
 
 function Fix() {
-  const { t, line, beat } = useScene(), prof = line("line").at - 0.1, after = line("after").at - 0.1, measured = beat("slow", 2) - 0.2, top = facts.prof[0]!;
+  const { t, line, beat } = useScene(), prof = line("line").at - 0.1, after = line("after").at - 0.1, measured = beat("slow", 4) - 0.2, top = facts.prof[0]!;
   const both = rise(t, after, 0.8);
   return (
     <>
@@ -196,8 +196,8 @@ function Fix() {
       <Watch x={mix(400, 480, both)} y={mix(470, 430, both)} size={mix(560, 600, both)}><Clip src="skyline-slow.mp4" cuts={[{ at: 0, from: 0.4 }, { at: after, from: 8.9 }]} /></Watch>
       <Text x={mix(400, 480, both)} y={mix(800, 790, both)} size={92} weight={800} align="center" colour={C.bad} show={rise(t, measured + 0.7)}>{facts.beforeFps}<span style={{ fontSize: 38, fontWeight: 400, color: C.dim }}> fps</span></Text>
       <AbsoluteFill style={{ opacity: 1 - both }}>
-        <Text x={1305} y={330} size={190} weight={800} align="center" show={rise(t, beat("slow", 1) - 0.1) * (1 - rise(t, measured - 0.5, 0.3))}>406</Text>
-        <Text x={1305} y={570} size={44} weight={400} align="center" colour={C.dim} show={rise(t, beat("slow", 1) + 0.3) * (1 - rise(t, measured - 0.5, 0.3))}>windows, painted again in every frame</Text>
+        <Text x={1305} y={330} size={190} weight={800} align="center" show={rise(t, beat("slow", 2) - 0.1) * (1 - rise(t, measured - 0.5, 0.3))}>406</Text>
+        <Text x={1305} y={570} size={44} weight={400} align="center" colour={C.dim} show={rise(t, beat("slow", 2) + 0.3) * (1 - rise(t, measured - 0.5, 0.3))}>windows, painted again in every frame</Text>
         <Terminal x={800} y={130} w={1010} h={236} t={t} size={29} show={rise(t, measured - 0.3)} title="Skyline" lines={[
           { text: "mj perf .", at: measured, type: true }, { text: `${facts.beforeMs.toFixed(1)} ms a frame, ${facts.beforeFps} fps`, at: measured + 0.6, colour: C.bad, bold: true },
         ]} />
@@ -217,11 +217,11 @@ function Fix() {
 }
 
 function Recap() {
-  const { t, beat } = useScene(), end = beat("recap", 1);
+  const { t, beat } = useScene(), end = beat("recap", 3);
   return (
     <>
       <Backdrop />
-      {["Fewer calls", "Fewer pixels", "Slow work done early"].map((words, i) => <Text key={words} x={960} y={mix(270, 70, rise(t, end, 0.8)) + i * mix(170, 84, rise(t, end, 0.8))} size={mix(130, 62, rise(t, end, 0.8))} weight={800} align="center" colour={i === 2 ? C.slime : C.text} show={rise(t, 0.05 + i * 0.85, 0.35)}>{words}</Text>)}
+      {["Fewer calls", "Fewer pixels", "Slow work done early"].map((words, i) => <Text key={words} x={960} y={mix(270, 70, rise(t, end, 0.8)) + i * mix(170, 84, rise(t, end, 0.8))} size={mix(130, 62, rise(t, end, 0.8))} weight={800} align="center" colour={i === 2 ? C.slime : C.text} show={rise(t, beat("recap", i), 0.35)}>{words}</Text>)}
       {GAMES.slice(0, 6).map(([src, from], i) => <div key={src} style={{ opacity: rise(t, end + 0.3 + i * 0.08) }}><Watch x={210 + i * 300} y={540} size={236} body={0}><Clip src={src} cuts={[{ at: end, from }]} style={{ height: src.includes("starwake") ? "111.6%" : "100%" }} /></Watch></div>)}
       <Text x={960} y={735} size={72} weight={800} align="center" show={rise(t, end + 0.8)}><Mark size={72} t={t - end - 1.1} /></Text>
       <Text x={960} y={860} size={32} mono align="center" colour={C.slime} show={rise(t, end + 1.2)}>github.com/sbrown345/monkeyjump</Text>

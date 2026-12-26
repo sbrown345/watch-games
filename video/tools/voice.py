@@ -1,55 +1,51 @@
 # /// script
-# requires-python = ">=3.10,<3.14"
-# dependencies = ["kokoro-onnx==0.5.0", "soundfile", "numpy"]
+# requires-python = ">=3.10"
+# dependencies = ["soundfile>=0.12", "numpy"]
 # ///
-"""Speaks script/*.json with Kokoro, on this computer. Only lines whose words, voice or speed changed are made again.
+"""Speaks script/*.json with ElevenLabs, through fal.ai. Only lines whose words or voice changed are made again.
 
-uv run tools/voice.py            every film
+FAL_KEY=... uv run tools/voice.py    every film. Without a changed line it needs no key.
 """
 import hashlib
 import json
 import os
 import re
+import subprocess
+import sys
 import urllib.request
 from pathlib import Path
 
 import numpy as np
 import soundfile as sf
 
-VOICE, SPEED = "bf_emma", 1.0
+MODEL = "elevenlabs/tts/eleven-v4"
+VOICE = {"voice": "George", "language_code": "en"}
+SPEED = 1.15  # The scenes are cut to this pace. George reads more slowly.
 LOUDNESS = 0.09  # RMS of the spoken part
 CARD = 1.5  # seconds a chapter's title holds the film up
-PAUSE = 0.22  # seconds, where a script line has a |
 HERE = Path(__file__).resolve().parents[1]
-MODEL = Path(os.environ.get("KOKORO", Path.home() / ".cache/kokoro"))
-FROM = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
-
-kokoro = None
 
 
-def speak(text):
-    global kokoro
-    if kokoro is None:
-        from kokoro_onnx import Kokoro
-        MODEL.mkdir(parents=True, exist_ok=True)
-        for name in ("kokoro-v1.0.onnx", "voices-v1.0.bin"):
-            if not (MODEL / name).exists():
-                print("downloading", name)
-                urllib.request.urlretrieve(FROM + name, MODEL / name)
-        kokoro = Kokoro(str(MODEL / "kokoro-v1.0.onnx"), str(MODEL / "voices-v1.0.bin"))
-    sound, rate = kokoro.create(text, voice=VOICE, speed=SPEED, lang="en-gb")
+def speak(words, file):
+    key = os.environ.get("FAL_KEY")
+    if not key:
+        sys.exit(f"{file.stem} has new words, so set FAL_KEY to a key from fal.ai/dashboard/keys")
+    ask = urllib.request.Request(f"https://fal.run/{MODEL}", json.dumps({"text": words, **VOICE}).encode(), {"Authorization": f"Key {key}", "Content-Type": "application/json"})
+    with urllib.request.urlopen(ask, timeout=120) as answer:
+        url = json.load(answer)["audio"]["url"]
+    with urllib.request.urlopen(url, timeout=120) as sound:
+        file.write_bytes(sound.read())
+
+
+def trimmed(file):
+    """The line at the films' pace, without the silence round it, as loud as the others."""
+    rate = 44100
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", file, "-af", f"atempo={SPEED}", "-ac", "1", "-ar", str(rate), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    sound = np.frombuffer(raw, dtype="float32")
     loud = np.flatnonzero(np.abs(sound) > 0.01)
     sound = sound[max(0, loud[0] - rate // 50): loud[-1] + rate // 12]
     sound = sound * (LOUDNESS / np.sqrt(np.mean(sound[np.abs(sound) > 0.01] ** 2)))
     return np.clip(sound, -0.95, 0.95), rate
-
-
-def speak_in_parts(words):
-    """Reads each part between | marks by itself, with a pause after it."""
-    parts = [speak(part.strip()) for part in words.split("|")]
-    rate = parts[0][1]
-    pause = np.zeros(int(PAUSE * rate), dtype=parts[0][0].dtype)
-    return np.concatenate([piece for sound, _ in parts for piece in (sound, pause)][:-1]), rate
 
 
 def beats(file):
@@ -68,27 +64,31 @@ def beats(file):
 facts_file = HERE / "src/generated/facts.json"
 facts = json.loads(facts_file.read_text()) if facts_file.exists() else {}
 fill = lambda text: re.sub(r"\$\{(\w+)\}", lambda m: str(facts.get(m[1], "some")), text)
-# Kokoro reads the comma in 3,500 as a pause.
-spoken = lambda text: re.sub(r"(\d+),(\d{3})", lambda m: f"{m[1]} thousand" + (f" {int(m[2])}" if int(m[2]) else ""), text)
+stamps_file = HERE / "voice/stamps.json"
+stamps = json.loads(stamps_file.read_text()) if stamps_file.exists() else {}
 
 timings = {}
 for script in sorted((HERE / "script").glob("*.json")):
     out = HERE / "public/voice" / script.stem
     out.mkdir(parents=True, exist_ok=True)
+    kept = HERE / "voice" / script.stem
+    kept.mkdir(parents=True, exist_ok=True)
     timings[script.stem] = []
     for line in json.loads(script.read_text()):
-        words = spoken(fill(line.get("say", line["text"])))
-        stamp = hashlib.sha256(f"{VOICE} {SPEED} {LOUDNESS} {words}".encode()).hexdigest()[:12]
-        file, mark = out / f"{line['id']}.wav", out / f"{line['id']}.stamp"
+        words = fill(line.get("say", line["text"]))
+        stamp = hashlib.sha256(f"{MODEL} {json.dumps(VOICE)} {words}".encode()).hexdigest()[:12]
+        file, name = out / f"{line['id']}.wav", f"{script.stem}/{line['id']}"
         # A recording of your own: put it in voice/<film>/<id>.wav and it wins.
-        mine = HERE / "voice" / script.stem / f"{line['id']}.wav"
+        mine, theirs = kept / f"{line['id']}.wav", kept / f"{line['id']}.mp3"
         if mine.exists():
             file.write_bytes(mine.read_bytes())
-            mark.write_text("own")
-        elif not file.exists() or not mark.exists() or mark.read_text() != stamp:
-            sf.write(file, *speak_in_parts(words))
-            mark.write_text(stamp)
-            print("spoke", script.stem, line["id"])
+        else:
+            if not theirs.exists() or stamps.get(name) != stamp:
+                speak(words, theirs)
+                stamps[name] = stamp
+                stamps_file.write_text(json.dumps(stamps, indent=1, sort_keys=True) + "\n")
+                print("spoke", name)
+            sf.write(file, *trimmed(theirs))
         info = sf.info(file)
         timings[script.stem].append({"scene": line["scene"], "id": line["id"], "text": fill(line["text"]), "seconds": round(info.duration, 3), "beats": beats(file), "lead": line.get("lead", 0), "gap": line.get("gap", 0.3), "card": CARD if "chapter" in line else 0, "chapter": line.get("chapter", ""), "under": line.get("under", "")})
 (HERE / "src/generated").mkdir(parents=True, exist_ok=True)

@@ -61,7 +61,11 @@ Three things aren't filmed again:
 
 ## The voice
 
-[Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) reads the script on this computer. `bun run hear` listens to it and prints what it heard, to catch words it says wrongly. A line can have a `say` with another spelling for the voice, so when you change such a line, change both. A `|` in it makes the voice pause.
+George, from [ElevenLabs v4](https://fal.ai/models/elevenlabs/tts/eleven-v4), reads the script through fal.ai. His lines are kept in `voice/`, so only a line with new words is spoken again. That needs a key from [fal.ai](https://fal.ai/dashboard/keys) in `FAL_KEY` and costs less than a cent a line. `MODEL`, `VOICE` and `SPEED` at the top of `tools/voice.py` change who reads and how fast.
+
+`bun run hear` listens to it and prints what it heard, to catch words it says wrongly. A line can have a `say` with another spelling for the voice, so when you change such a line, change both.
+
+`beat("stop", 1)` in a scene is the line's second pause, and each reading pauses in its own places. After a line is spoken again, look at the scenes that use its beats.
 
 To use your own voice, put a recording in `voice/<film>/<line id>.wav`. It replaces that line, and the scene takes its length from it.
 

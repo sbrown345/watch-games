@@ -1,7 +1,7 @@
 [
-  {"scene": "chest", "id": "turn", "text": "This chest turns as you drag it. But the watch has no 3D drawing calls.", "say": "This chest turns as you drag it. But the watch has no three-D drawing calls.", "gap": 1.2},
-  {"scene": "chest", "id": "real", "text": "Here's the real one, in Blender. The watch never sees it. It gets two hundred and sixteen pictures, taken from all round.", "gap": 1.2},
-  {"scene": "chest", "id": "once", "text": "Most fast watch graphics work like that. A computer does the slow work once. The watch does a little, every frame.", "gap": 1.0},
+  {"scene": "chest", "id": "turn", "text": "This chest turns as you drag it. But the watch has no 3D drawing calls.", "say": "This chest turns as you drag it. But the watch has no three-D drawing calls.", "gap": 0.9},
+  {"scene": "chest", "id": "real", "text": "Here's the real one, in Blender. The watch never sees it. It gets two hundred and sixteen pictures, taken from all round.", "gap": 0.9},
+  {"scene": "chest", "id": "once", "text": "Most fast watch graphics work like that. A computer does the slow work once. The watch does a little, every frame.", "gap": 0.7},
   {"scene": "budget", "id": "thirty", "text": "So how much is a little? At thirty frames a second, each frame gets thirty-three milliseconds.", "gap": 0.7},
   {"scene": "budget", "id": "floor", "text": "The watch never goes faster than one frame every twenty-one point seven. Finish sooner, and it just waits.", "gap": 0.8},
   {"scene": "budget", "id": "left", "text": "Clearing the screen and showing the picture takes about seven of those. For full speed, that leaves fourteen for everything else.", "gap": 1.2},
