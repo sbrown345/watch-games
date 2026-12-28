@@ -19,7 +19,7 @@ const shown = (film: FilmName) => {
   const Film = FILMS[film];
   return ({ words }: { words: boolean }) => <><Film mixed={`${film}.m4a`} />{words && <Words film={film} />}</>;
 };
-const COMPONENTS: Record<FilmName, ReturnType<typeof shown>> = { what: shown("what"), fast: shown("fast") };
+const COMPONENTS: Record<FilmName, ReturnType<typeof shown>> = { what: shown("what"), fast: shown("fast"), loop: shown("loop") };
 
 /** The players on the page, by name: `films.what.seekTo(900)` in the console moves one. */
 const players: Partial<Record<FilmName, PlayerRef>> = {};

@@ -55,5 +55,70 @@
     "y": 591.34375
    }
   ]
- }
+ },
+ "pressed": [
+  {
+   "at": 0,
+   "key": "Enter"
+  },
+  {
+   "at": 1.6,
+   "key": "ArrowDown"
+  },
+  {
+   "at": 2.3,
+   "key": "ArrowDown"
+  },
+  {
+   "at": 3,
+   "key": "ArrowUp"
+  },
+  {
+   "at": 3.7,
+   "key": "ArrowUp"
+  },
+  {
+   "at": 4.4,
+   "key": "ArrowUp"
+  },
+  {
+   "at": 5.2,
+   "key": "ArrowDown"
+  },
+  {
+   "at": 6,
+   "key": "Enter"
+  },
+  {
+   "at": 7.2,
+   "key": "ArrowDown"
+  },
+  {
+   "at": 7.9,
+   "key": "ArrowDown"
+  },
+  {
+   "at": 8.6,
+   "key": "ArrowUp"
+  },
+  {
+   "at": 9.4,
+   "key": "ArrowUp"
+  }
+ ],
+ "told": {
+  "say": 1.9666666666666666,
+  "pointed": 3.1333333333333333,
+  "sent": 5.1,
+  "mended": 6.433333333333334
+ },
+ "crash": [
+  "search: 10761 states over 16216 paths, every input order up to 4 steps",
+  "walks:  588 random walks, 34634 steps (seed 1)",
+  "crash  Array Out Of Bounds Error: index 2, size 2",
+  "at FirebridgeScene.triggerGrenade (source/FirebridgeScene.mc:353)",
+  "seen 69x, 3 steps (shrunk from 3)",
+  "mj run bin/Firebridge.prg --no-log-file \"wait 500ms; press down; press down; press down\"",
+  "FAILED: 1 crash, 0 invariant, 0 leak, 0 frozen, 0 simulator, 0 trapped, 0 warning in 30.6 s"
+ ]
 }

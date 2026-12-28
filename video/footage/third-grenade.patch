@@ -1,0 +1,15 @@
+--- a/source/FirebridgeScene.mc
++++ b/source/FirebridgeScene.mc
+@@ -345,7 +345,12 @@
+         }
+     }
+ 
++    private var mLandsAt as Array<Float> = [0.0, 0.0];
++
+     function triggerGrenade() as Void {
++        var inTheAir = 0;
++        for (var b = 0; b < mBulletN; b++) { if (mBkind[b] == 2) { inTheAir++; } }
++        mLandsAt[inTheAir] = mHeroX + 18.0;
+         spawnBullet(mHeroX + 18.0, mHeroY - 40.0, 235.0, -265.0, 2);
+     }
+ 

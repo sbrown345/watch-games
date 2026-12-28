@@ -1,7 +1,7 @@
 import { createContext, type ComponentType, useContext } from "react";
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
-import { FPS, type FilmName, type Part, length, parts } from "./timing.ts";
-import { C, Face, Mixed, Text, mix, rise } from "./look.tsx";
+import { FPS, type FilmName, type Part, length, parts, subtitles } from "./timing.ts";
+import { C, Face, Mixed, SANS, Text, mix, rise } from "./look.tsx";
 
 const Playing = createContext<Part | null>(null);
 /** Seconds into the scene, its length, and when each line and each pause in it falls. */
@@ -45,8 +45,14 @@ function Card({ title, under, number, of, seconds }: { title: string; under: str
   );
 }
 
-/** `mixed` is a file with the whole film's sound in it, which a web page plays in place of the pieces. */
-export function Film({ film, scenes, music, from = 0, mixed }: { film: FilmName; scenes: Record<string, SceneOf>; music: string; from?: number; mixed?: string }) {
+/** The words that will be said now. */
+function Words({ film }: { film: FilmName }) {
+  const t = useCurrentFrame() / FPS, now = subtitles(film).find((c) => t >= c.from && t < c.to);
+  return now ? <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 26 }}><span style={{ maxWidth: "88%", padding: "0.25em 0.7em", borderRadius: "0.5em", background: "#0a101fd9", color: "#fff", font: `500 40px/1.35 ${SANS}`, textAlign: "center" }}>{now.text}</span></AbsoluteFill> : null;
+}
+
+/** `silent` is a film with no voice yet: it makes no sound and shows its words. `mixed` is a file with the whole film's sound in it, which a web page plays in place of the pieces. */
+export function Film({ film, scenes, music, from = 0, mixed, silent }: { film: FilmName; scenes: Record<string, SceneOf>; music: string; from?: number; mixed?: string; silent?: boolean }) {
   const all = parts(film), total = length(film), f = useCurrentFrame();
   return (
     <Mixed.Provider value={!!mixed}><AbsoluteFill style={{ background: C.back }}>
@@ -57,7 +63,7 @@ export function Film({ film, scenes, music, from = 0, mixed }: { film: FilmName;
         return (
           <Sequence key={part.name} name={part.name} from={part.from} durationInFrames={part.frames}>
             <Playing.Provider value={part}><Fade frames={part.frames} joins={found.joins}><Scene /></Fade></Playing.Provider>
-            {!mixed && Object.entries(part.lines).map(([id, line]) => (
+            {!mixed && !silent && Object.entries(part.lines).map(([id, line]) => (
               <Sequence key={id} name={id} from={Math.round(line.at * FPS)}><Audio src={staticFile(`voice/${film}/${id}.wav`)} volume={1.5} /></Sequence>
             ))}
           </Sequence>
@@ -68,7 +74,7 @@ export function Film({ film, scenes, music, from = 0, mixed }: { film: FilmName;
         const seconds = CARD_IN + chapter.card + OUT;
         return <Sequence key={chapter.title} name={chapter.title} from={start - Math.round((CARD_IN + chapter.card) * FPS)} durationInFrames={Math.round(seconds * FPS)}><Card {...chapter} of={all.filter((p) => p.chapter).length} seconds={seconds} /></Sequence>;
       })}
-      {mixed ? <Audio src={staticFile(mixed)} pauseWhenBuffering /> : <Sequence from={Math.round(from * FPS)} name="music">
+      {silent ? <Words film={film} /> : mixed ? <Audio src={staticFile(mixed)} pauseWhenBuffering /> : <Sequence from={Math.round(from * FPS)} name="music">
         <Audio loop src={staticFile(`footage/${music}`)} volume={() => 0.1 * interpolate(f, [from * FPS, from * FPS + 60, total - 75, total - 5], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />
       </Sequence>}
     </AbsoluteFill></Mixed.Provider>

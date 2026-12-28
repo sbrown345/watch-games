@@ -1,0 +1,11 @@
+--- a/source/Bellwake.mc
++++ b/source/Bellwake.mc
+@@ -331,7 +331,7 @@
+             dc.setFill(0x660D1920);
+             dc.fillEllipse(x, y, mFox.scale * 0.32, mFox.scale * 0.09);
+         }
+-        var ears = y - size - (lift * mFox.scale).toNumber();
++        var ears = y - size * 3 / 2 - (lift * mFox.scale).toNumber();
+         dc.drawScaledBitmap(x - size / 2, ears, size, size, mFoxes[facing * 2 + stride]);
+         if (clipped) { dc.clearClip(); }
+         if (far.scale > mFox.scale) { drawTree(dc, far); }

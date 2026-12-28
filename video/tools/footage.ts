@@ -8,6 +8,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, write
 import { join } from "node:path";
 import { APPS, GAME, GENERATED, HERE, MJ, SKYLINE, WORK, at, builtGame, facts, mj, note, run } from "./kit.ts";
 import { devtools, phone } from "./pages.ts";
+import { broken, pressed, told } from "./serve.ts";
 
 const RENDER = join(HERE, "out/render");
 const X264 = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-crf", "13", "-g", "15"];
@@ -127,6 +128,32 @@ const shots: Record<string, () => Promise<unknown>> = {
   },
   devtools,
   phone,
+  told,
+  pressed,
+  // A watch face and two small apps, so the film isn't all games.
+  async apps() {
+    const play = { station: "wait 8s", steps: "wait 8s", tinker: "wait 1500ms; press down; wait 700ms; press down; wait 700ms; press enter; wait 5s" };
+    await Promise.all(Object.entries(play).map(async ([name, script]) => {
+      await mj("build", join(MJ, "demos", name));
+      await mj("record", join(MJ, "demos", name), at(`app-${name}.mp4`), script, "--fps", "30", ...(name === "steps" ? ["--state", "steps=7240"] : []));
+    }));
+  },
+  // Firebridge with a bug planted in it: `mj verify` finds the crash, and 24 runs play side by side. The last one crashes.
+  async crash() {
+    const { app } = await broken("firebridge", "third-grenade.patch");
+    await mj("build", app);
+    const search = Bun.spawnSync(["bun", join(MJ, "src/cli.ts"), "verify", "."], { cwd: app }), said = search.stdout.toString();
+    if (search.exitCode !== 1) throw new Error(`mj verify was meant to find a crash: ${said}`);
+    const keys = ["enter", "up", "tap 330 280", "enter", "tap 330 130"], play = (i: number) => Array.from({ length: 14 }, (_, k) => `${(keys[(i * 3 + k * k) % 5]!).replace(/^(enter|up)$/, "press $1")}; wait ${300 + ((i * 7 + k * 5) % 9) * 90}ms`).join("; ");
+    await Promise.all(Array.from({ length: 24 }, (_, i) => mj("record", app, at(`crash/${i}.mp4`), `wait ${500 + (i % 7) * 60}ms; ${play(i)}`, "--frames", "400", "--fps", "30")));
+    const last = Bun.spawnSync(["bun", join(MJ, "src/cli.ts"), "record", app, at("crash/crashed.mp4"), "wait 900ms; press enter; wait 700ms; press up; wait 1s; press down; wait 120ms; press down; wait 120ms; press down; wait 1s", "--fps", "30"]);
+    if (last.exitCode !== 2) throw new Error(`the last run was meant to crash: ${last.stderr}`);
+    // The wall holds them all. The one that crashes stops on its last frame.
+    const crashed = 11, films = Array.from({ length: 24 }, (_, i) => at(i === crashed ? "crash/crashed.mp4" : `crash/${i}.mp4`));
+    const cells = films.map((_, i) => `[${i}:v]fps=30,scale=240:240,tpad=stop_mode=clone:stop_duration=9,trim=0:9,setpts=PTS-STARTPTS[v${i}]`).join(";");
+    await run("ffmpeg", "-v", "error", "-y", ...films.flatMap((f) => ["-i", f]), "-filter_complex", `${cells};${films.map((_, i) => `[v${i}]`).join("")}xstack=inputs=24:layout=${films.map((_, i) => `${(i % 8) * 240}_${Math.floor(i / 8) * 240}`).join("|")}[out]`, "-map", "[out]", "-an", "-pix_fmt", "yuv420p", ...X264, at("crash-wall.mp4"));
+    note({ crash: said.split("\n").filter((l) => /^(search|walks|crash|FAILED)|^  (at|mj run|seen)/.test(l)).map((l) => l.trim().replace(/; out\/verify.*$/, "")) });
+  },
 };
 
 if (import.meta.main) {

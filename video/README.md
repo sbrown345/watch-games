@@ -1,21 +1,22 @@
 # The videos
 
-Two short films about [monkeyjump](https://github.com/sbrown345/monkeyjump), made from code. [The videos page](https://sbrown345.github.io/watch-games/videos/) draws them live with React, so there is no video to render: change a line of the script or a scene, build the page, and the film is up to date.
+Three short films about [monkeyjump](https://github.com/sbrown345/monkeyjump), made from code. [The videos page](https://sbrown345.github.io/watch-games/videos/) draws `what` and `fast` live with React, so there is no video to render: change a line of the script or a scene, build the page, and the film is up to date.
 
 | Film | What it shows |
 | --- | --- |
 | `what` | What monkeyjump does: a frame taken apart, the 3D model behind it, DevTools, real timings, many watches at once, an agent building a game, the web page and its bug reports |
 | `fast` | How to draw fast: the time a frame has, what each call costs, three tricks and a fix from 14 to 46 fps |
+| `loop` | A draft: six things that get in the way of making a watch app, and the command that helps with each. It has no voice yet and isn't on the page |
 
 ## Change something
 
 | To change | Edit | Then |
 | --- | --- | --- |
-| The words, or the pauses | `script/what.json`, `script/fast.json` | `bun run voice` |
-| The pictures and text on the screen | `src/what.tsx`, `src/fast.tsx` | nothing |
+| The words, or the pauses | `script/what.json`, `script/fast.json`, `script/loop.json` | `bun run voice` |
+| The pictures and text on the screen | `src/what.tsx`, `src/fast.tsx`, `src/loop.tsx` | nothing |
 | The colours, type, slime and frames round things | `src/look.tsx` | nothing |
 | The player on the page | `src/web.tsx`, and its styles in `../videos-page.ts` | nothing |
-| The footage | `tools/footage.ts`, `tools/pages.ts` | `bun run footage <shot>` |
+| The footage | `tools/footage.ts`, `tools/pages.ts`, `tools/serve.ts` | `bun run footage <shot>` |
 | The 3D shots | `blender/` | `bun run footage pier3d chest3d` |
 
 A scene lasts as long as its lines, and things on the screen wait for the words (`line("sum").at`, `beat("stop", 1)`), so a new sentence moves everything after it.
@@ -37,8 +38,8 @@ The page plays each film's sound from one file, already mixed and evened out, an
 For a place that can't play a web page, such as a post on X:
 
 ```sh
-bun run draft           # both films at half size, with contact sheets
-bun run render          # out/what.mp4 and out/fast.mp4, with subtitles and posters
+bun run draft           # every film at half size, with contact sheets
+bun run render          # out/<film>.mp4, with subtitles and posters
 ```
 
 ## A new version of monkeyjump
@@ -68,6 +69,12 @@ George, from [ElevenLabs v4](https://fal.ai/models/elevenlabs/tts/eleven-v4), re
 `beat("stop", 1)` in a scene is the line's second pause, and each reading pauses in its own places. After a line is spoken again, look at the scenes that use its beats.
 
 To use your own voice, put a recording in `voice/<film>/<line id>.wav`. It replaces that line, and the scene takes its length from it.
+
+### A film with no voice yet
+
+`python3 tools/guess.py loop` times each line from its word count, at the pace of the lines already spoken. `silent` on the film in `src/films.tsx` shows the words and plays nothing. To give it a voice, run `bun run voice` and take `silent` away.
+
+Two bugs in `loop` are planted, by the patches in `footage/`: a fox that floats in Bellwake, and a third grenade that crashes Firebridge. The page and `mj verify` are real. No watch was connected: the controller is drawn, its screen is MJ Link in monkeyjump, and the same presses went to the page as keys.
 
 ## What it needs
 
