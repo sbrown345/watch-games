@@ -1,4 +1,5 @@
 import { monster, monsters, SCORES } from "./monsters.ts";
+import { EFFECTS, EFFECTS_ABOUT, EFFECTS_TITLE } from "./effects-page.ts";
 import { FONT, NIGHT, SLIME, slime, tabIcon } from "./theme.ts";
 import { FOLDER, haveVideos, VIDEOS } from "./videos-page.ts";
 import { type App, appsIn, isDemo, type PageSettings, type Section, type site as Site } from "./games.ts";
@@ -178,10 +179,11 @@ ${monsters}
 <main>
 ${featured.map((a) => banner(a, read(a))).join("\n")}
 ${site.note ? `<aside><h2>${escape(site.note.title)}</h2><p>${linked(site.note.text)}</p></aside>` : ""}
-${haveVideos() ? `<section><h2>How they work</h2>
+<section><h2>How they work</h2>
 <ul class="films">
-${VIDEOS.map((v) => `<li><a class="card" href="${FOLDER}/#${v.file}"><img src="${FOLDER}/${v.file}.webp" alt="" loading="lazy"><strong>${escape(v.title)}</strong><span class="about">${escape(v.about)}</span></a></li>`).join("\n")}
-</ul></section>` : ""}
+${!haveVideos() ? "" : VIDEOS.map((v) => `<li><a class="card" href="${FOLDER}/#${v.file}"><img src="${FOLDER}/${v.file}.webp" alt="" loading="lazy"><strong>${escape(v.title)}</strong><span class="about">${escape(v.about)}</span></a></li>`).join("\n")}
+<li><a class="card" href="${EFFECTS}/"><img src="${EFFECTS}/cover.webp" alt="" loading="lazy"><strong>${escape(EFFECTS_TITLE)}</strong><span class="about">${escape(EFFECTS_ABOUT)}</span></a></li>
+</ul></section>
 ${site.sections.map((s, i) => section(i === 0 ? { ...s, title: `More ${s.title.toLowerCase()}` } : s, featured, read)).join("\n")}
 </main>
 <div class="end">${monster(10)}</div>

@@ -4,6 +4,7 @@ import { basename, join, resolve } from "node:path";
 import { $ } from "bun";
 import { type App, apps, CLONES, DIST, faults, HERE, MJ, type PageSettings, pick, site } from "./games.ts";
 import { compile } from "./compile.ts";
+import { EFFECTS, writeEffects } from "./effects-page.ts";
 import { indexPage } from "./index-page.ts";
 import { addNames, checkPage, isPublic, repoOf } from "./source.ts";
 import { FONT } from "./theme.ts";
@@ -62,7 +63,9 @@ async function settingsOf(app: App, dir: string, out: string, open: boolean): Pr
     copyFileSync(join(dir, page.cursor), join(out, basename(page.cursor)));
     page.cursor = basename(page.cursor);
   }
-  const links = [{ text: "Source", url: sourceOf(app.from) }, { text: "More games", url: site.site }];
+  const links = [{ text: "More games", url: site.site }];
+  if (open) links.unshift({ text: "Source", url: sourceOf(app.from) });
+  if (app.guide) links.unshift({ text: "How it works", url: `${site.site}${app.guide}` });
   if (app.credit) links.push({ text: "Credits", url: `${site.site}#credits` });
   return { ...page, links };
 }
@@ -128,9 +131,10 @@ function writeVideos() {
 
 function writeIndex() {
   writeVideos();
+  writeEffects();
   const missing = apps.filter((a) => !existsSync(join(DIST, a.slug, "index.html")));
   if (missing.length) throw new Error(`not built yet: ${missing.map((a) => a.slug).join(" ")}`);
-  for (const name of readdirSync(DIST, { withFileTypes: true })) if (name.isDirectory() && name.name !== FOLDER && !apps.some((a) => a.slug === name.name)) rmSync(join(DIST, name.name), { recursive: true });
+  for (const name of readdirSync(DIST, { withFileTypes: true })) if (name.isDirectory() && name.name !== FOLDER && name.name !== EFFECTS && !apps.some((a) => a.slug === name.name)) rmSync(join(DIST, name.name), { recursive: true });
   writeFileSync(join(DIST, "index.html"), indexPage(site, (app) => {
     const page = readJson(join(DIST, app.slug, "page.json"));
     const files = readdirSync(join(DIST, app.slug)).filter((name) => /\.(html|zip)$/.test(name));

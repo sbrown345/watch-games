@@ -143,6 +143,18 @@
               }
             },
             {
+              "slug": "whiteout",
+              "from": "github:sbrown345/whiteout",
+              "guide": "effects/",
+              "purpose": "Prove that water, fire, frost, snow and northern lights can run in a first-person shooter by sliding lists of colours over still pictures.",
+              "slop": { "score": 4, "why": "Seventeen effects and three short levels to put them in. You'll have seen it all in a minute and a half." },
+              "clip": { "script": "wait 300ms; press enter; until view.walls != null 60s; call view.letBot true; wait 20s", "from": 8, "seconds": 14, "still": 0.3 },
+              "page": {
+                "title": "Whiteout",
+                "about": "Tech demo: a snowed-in base in three short levels, where the floors, walls, sky and visor move by changing colours, not pictures. Leave the title alone and it plays itself."
+              }
+            },
+            {
               "slug": "switchback", "from": "demo:switchback",
               "purpose": "Prove that a watch can race cars rendered from every angle along a hilly, textured 3D road.",
               "slop": { "score": 4, "why": "Four cars, one mountain, two hairpins. You steer it with a thumb on a watch, so expect to meet the wall." },
