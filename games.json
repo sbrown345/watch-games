@@ -24,7 +24,7 @@
                 "about": "A first-person shooter on a space station that has gone dark. You're the only one awake, and the station would like you to stop."
               },
               "slop": { "score": 1, "why": "Twelve levels, an ending, and a talking space station that would rather you stopped." },
-              "clip": { "video": "clips/tern.mp4", "still": 0.42 },
+              "clip": { "video": "clips/tern.mp4", "still": 0.475 },
               "credit": "The voices, sounds, fonts and pictures in Tern are listed in [its credits](https://github.com/sbrown345/tern/blob/main/CREDITS.md)."
             },
             {
