@@ -16,7 +16,7 @@
           "apps": [
             {
               "slug": "tern",
-              "from": "github:sbrown345/tern/demos/tern",
+              "from": "github:sbrown345/tern/game",
               "watch": "playthrough/",
               "top": {
                 "label": "Featured game",
