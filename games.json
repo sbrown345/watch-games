@@ -15,19 +15,24 @@
         {
           "apps": [
             {
+              "slug": "tern",
+              "from": "github:sbrown345/tern/demos/tern",
+              "watch": "playthrough/",
+              "top": {
+                "label": "Featured game",
+                "subtitle": "Do Not Open",
+                "about": "A first-person shooter on a space station that has gone dark. You're the only one awake, and the station would like you to stop."
+              },
+              "slop": { "score": 1, "why": "Twelve levels, an ending, and a talking space station that would rather you stopped." },
+              "clip": { "video": "clips/tern.mp4", "still": 0.42 },
+              "credit": "The voices, sounds, fonts and pictures in Tern are listed in [its credits](https://github.com/sbrown345/tern/blob/main/CREDITS.md)."
+            },
+            {
               "slug": "sorry-we-missed-you",
               "slop": { "score": 2, "why": "Five missions and a boss called Terms & Conditions. Somebody sweated the small print." },
               "top": { "label": "Featured game", "subtitle": "He Was In All Day", "about": "A run-and-gun about one parcel, a dressing gown and a very polite machine." }, "from": "github:sbrown345/sorry-we-missed-you",
               "clip": { "video": "mj:assets/missed-you.mp4" },
               "credit": "The meow in Sorry We Missed You is [a real cat](https://opengameart.org/content/meow), recorded by IgnasD (CC0)."
-            },
-            {
-              "slug": "tern",
-              "from": "github:sbrown345/tern/demos/tern",
-              "watch": "playthrough/",
-              "slop": { "score": 1, "why": "Twelve levels, an ending, and a talking space station that would rather you stopped." },
-              "clip": { "video": "clips/tern.mp4", "still": 0.42 },
-              "credit": "The voices, sounds, fonts and pictures in Tern are listed in [its credits](https://github.com/sbrown345/tern/blob/main/CREDITS.md)."
             },
             {
               "slug": "starwake", "from": "github:sbrown345/starwake/demos/starwake",
@@ -211,7 +216,6 @@
               "slug": "tilewind-3d", "from": "demo:tilewind-3d",
               "purpose": "Prove that the watch can draw a solid 3D town just by stretching pictures, since it has no 3D calls.",
               "slop": { "score": 4, "why": "The walls stay straight and the pigs wear bells. Somebody cared about the pigs." },
-              "top": { "label": "Featured tech demo", "subtitle": "Mind the Pigs", "about": "A small 3D town to walk and fly around. Deliver five letters before dawn. One is for the pigs, so follow the bells." },
               "clip": { "video": "mj:assets/tilewind-3d-pigs.mp4", "from": 1, "seconds": 8.6, "still": 0.62 }
             },
             {
