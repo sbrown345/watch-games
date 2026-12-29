@@ -4,6 +4,7 @@ import { DIST, site } from "./games.ts";
 import { FONT, NIGHT, SLIME, slime, tabIcon } from "./theme.ts";
 
 export const VIDEOS = [
+  { file: "loop", title: "What it helps with", about: "Six things that get in the way of making a watch app, and the monkeyjump command that helps with each." },
   { file: "what", title: "What monkeyjump does", about: "The simulator these games run in: a frame taken apart, the 3D model behind it, and an agent building a game." },
   { file: "fast", title: "Making watch graphics fast", about: "How much time a frame has, what it costs to draw, and one fix that goes from 14 to 46 frames a second." },
 ];
@@ -12,7 +13,7 @@ export const haveVideos = () => existsSync(join(DIST, FOLDER, "film.js"));
 
 const words = (file: string) => readFileSync(join(DIST, FOLDER, `${file}.vtt`), "utf8").split("\n").filter((line) => line && !/-->|^WEBVTT/.test(line)).join(" ");
 
-/** Both films, played live by video/'s own code, each with its words to read. */
+/** The films, played live by video/'s own code, each with its words to read. */
 export function videosPage(): string {
   const url = `${site.site}${FOLDER}/`, [first] = VIDEOS;
   return `<!DOCTYPE html>
@@ -20,7 +21,7 @@ export function videosPage(): string {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How the watch games work</title>
-<meta name="description" content="Two short films about monkeyjump, the simulator these watch games run in.">
+<meta name="description" content="Three short films about monkeyjump, the simulator these watch games run in.">
 <meta property="og:title" content="${first!.title}">
 <meta property="og:description" content="${first!.about}">
 <meta property="og:type" content="website">

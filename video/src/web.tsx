@@ -41,7 +41,7 @@ function Live({ film }: { film: FilmName }) {
     <>
       <Player ref={player} component={COMPONENTS[film]} inputProps={{ words }} durationInFrames={length(film)} fps={FPS} compositionWidth={SIZE.width} compositionHeight={SIZE.height}
         controls clickToPlay doubleClickToFullscreen showVolumeControls showPosterWhenUnplayed renderPoster={poster(film)} posterFillMode="player-size" defaultPremountInSeconds={PREMOUNT_SECONDS} acknowledgeRemotionLicense
-        renderCustomControls={() => <button className="cc" aria-pressed={words} aria-label="Subtitles" title="Subtitles" onClick={() => setWords(!words)}>CC</button>}
+        renderCustomControls={film === "loop" ? undefined : () => <button className="cc" aria-pressed={words} aria-label="Subtitles" title="Subtitles" onClick={() => setWords(!words)}>CC</button>}
         errorFallback={({ error }) => <p className="broken">The film stopped: {error.message}</p>} className={playing ? "player" : "player paused"} style={{ width: "100%", aspectRatio: "16 / 9" }} />
       {chapters.length > 0 && <nav aria-label="Chapters">{chapters.map(({ chapter, from }) => <button key={chapter!.title} onClick={(e) => { player.current!.seekTo(from - Math.round((chapter!.card + CARD_IN) * FPS)); player.current!.play(e); }}>{chapter!.title}</button>)}</nav>}
     </>

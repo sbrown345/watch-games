@@ -1,12 +1,12 @@
 # The videos
 
-Three short films about [monkeyjump](https://github.com/sbrown345/monkeyjump), made from code. [The videos page](https://sbrown345.github.io/watch-games/videos/) draws `what` and `fast` live with React, so there is no video to render: change a line of the script or a scene, build the page, and the film is up to date.
+Three short films about [monkeyjump](https://github.com/sbrown345/monkeyjump), made from code. [The videos page](https://sbrown345.github.io/watch-games/videos/) draws them live with React, so there is no video to render: change a line of the script or a scene, build the page, and the film is up to date.
 
 | Film | What it shows |
 | --- | --- |
 | `what` | What monkeyjump does: a frame taken apart, the 3D model behind it, DevTools, real timings, many watches at once, an agent building a game, the web page and its bug reports |
 | `fast` | How to draw fast: the time a frame has, what each call costs, three tricks and a fix from 14 to 46 fps |
-| `loop` | A draft: six things that get in the way of making a watch app, and the command that helps with each. It has no voice yet and isn't on the page |
+| `loop` | Six things that get in the way of making a watch app, and the command that helps with each. Its words are always on the picture |
 
 ## Change something
 

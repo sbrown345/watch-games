@@ -7,7 +7,7 @@ import { HERE } from "./kit.ts";
 export const NAMES: FilmName[] = ["what", "fast", "loop"];
 export const LOUDNESS = "loudnorm=I=-16:TP=-1.5:LRA=11";
 /** Seconds into each film for the picture shown before it plays. */
-const POSTER: Record<FilmName, number> = { what: 25, fast: 14, loop: 22 };
+const POSTER: Record<FilmName, number> = { what: 25, fast: 14, loop: 3 };
 
 export async function run(...command: string[]) {
   const child = Bun.spawn(command, { cwd: HERE, stdout: "ignore", stderr: "pipe" }), err = await new Response(child.stderr).text();
