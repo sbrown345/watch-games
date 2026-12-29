@@ -1,6 +1,6 @@
 [
   {"scene": "open", "id": "open", "text": "Pick the command that solves your problem.", "lead": 3.4, "gap": 2.34},
-  {"scene": "run", "id": "run-plays", "text": "mj runs the app, plays it, and takes pictures for the agent.", "lead": 3.0, "gap": 0.4},
+  {"scene": "run", "id": "run-plays", "text": "mj runs the app, plays it, and shows the agent what happened.", "lead": 3.0, "gap": 0.4},
   {"scene": "run", "id": "run-looks", "text": "The agent looks, and spots a black gap.", "lead": 0.2, "gap": 0.3},
   {"scene": "run", "id": "run-fixes", "text": "It fixes the code, and mj shows it the new picture.", "lead": 0.2, "gap": 0.9},
   {"scene": "perf", "id": "perf", "text": "See how fast it should run, before it's on your wrist.", "lead": 4.2, "gap": 2.25},

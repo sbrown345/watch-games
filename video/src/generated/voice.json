@@ -298,9 +298,9 @@
    "scene": "open",
    "id": "open",
    "text": "Pick the command that solves your problem.",
-   "seconds": 2.256,
+   "seconds": 2.068,
    "beats": [
-    0.0
+    0.02
    ],
    "lead": 3.4,
    "gap": 2.34,
@@ -311,12 +311,12 @@
   {
    "scene": "run",
    "id": "run-plays",
-   "text": "mj runs the app, plays it, and takes pictures for the agent.",
-   "seconds": 3.867,
+   "text": "mj runs the app, plays it, and shows the agent what happened.",
+   "seconds": 3.607,
    "beats": [
-    0.0,
-    1.29,
-    1.93
+    0.02,
+    1.38,
+    2.06
    ],
    "lead": 3.0,
    "gap": 0.4,
@@ -328,10 +328,9 @@
    "scene": "run",
    "id": "run-looks",
    "text": "The agent looks, and spots a black gap.",
-   "seconds": 2.578,
+   "seconds": 2.47,
    "beats": [
-    0.0,
-    0.97
+    0.02
    ],
    "lead": 0.2,
    "gap": 0.3,
@@ -343,10 +342,10 @@
    "scene": "run",
    "id": "run-fixes",
    "text": "It fixes the code, and mj shows it the new picture.",
-   "seconds": 3.545,
+   "seconds": 3.049,
    "beats": [
-    0.0,
-    1.29
+    0.02,
+    1.24
    ],
    "lead": 0.2,
    "gap": 0.9,
@@ -358,10 +357,10 @@
    "scene": "perf",
    "id": "perf",
    "text": "See how fast it should run, before it's on your wrist.",
-   "seconds": 3.545,
+   "seconds": 2.867,
    "beats": [
-    0.0,
-    1.93
+    0.02,
+    1.74
    ],
    "lead": 4.2,
    "gap": 2.25,
@@ -373,10 +372,9 @@
    "scene": "serve",
    "id": "serve-point",
    "text": "Play it in your browser, and point at what's wrong.",
-   "seconds": 3.223,
+   "seconds": 2.491,
    "beats": [
-    0.0,
-    1.61
+    0.02
    ],
    "lead": 2.3,
    "gap": 2.58,
@@ -388,9 +386,9 @@
    "scene": "serve",
    "id": "serve-gets",
    "text": "Your agent gets that exact moment.",
-   "seconds": 1.934,
+   "seconds": 2.243,
    "beats": [
-    0.0
+    0.02
    ],
    "lead": 0.3,
    "gap": 1.5,
@@ -402,9 +400,9 @@
    "scene": "serve",
    "id": "serve-fixed",
    "text": "The fixed build opens right where you were.",
-   "seconds": 2.578,
+   "seconds": 2.15,
    "beats": [
-    0.0
+    0.02
    ],
    "lead": 0.2,
    "gap": 1.39,
@@ -416,9 +414,9 @@
    "scene": "controller",
    "id": "controller",
    "text": "Use your real watch as the controller.",
-   "seconds": 2.256,
+   "seconds": 2.104,
    "beats": [
-    0.0
+    0.02
    ],
    "lead": 2.2,
    "gap": 2.85,
@@ -430,10 +428,10 @@
    "scene": "controller",
    "id": "controller-setup",
    "text": "One-time setup: install MJ Link on your watch.",
-   "seconds": 2.578,
+   "seconds": 3.367,
    "beats": [
-    0.0,
-    0.64
+    0.02,
+    1.39
    ],
    "lead": 0.2,
    "gap": 0.42,
@@ -445,9 +443,9 @@
    "scene": "verify",
    "id": "verify-tries",
    "text": "mj tries thousands of ways to play.",
-   "seconds": 2.256,
+   "seconds": 2.436,
    "beats": [
-    0.0
+    0.02
    ],
    "lead": 2.2,
    "gap": 4.0,
@@ -459,11 +457,10 @@
    "scene": "verify",
    "id": "verify-finds",
    "text": "When one crashes, it shows you where, and what to press.",
-   "seconds": 3.545,
+   "seconds": 3.49,
    "beats": [
-    0.0,
-    0.97,
-    2.26
+    0.02,
+    1.21
    ],
    "lead": 0.2,
    "gap": 1.75,
@@ -475,10 +472,10 @@
    "scene": "web",
    "id": "web",
    "text": "Send it as a web page. There's nothing to install.",
-   "seconds": 3.223,
+   "seconds": 2.781,
    "beats": [
-    0.0,
-    1.93
+    0.02,
+    1.55
    ],
    "lead": 2.5,
    "gap": 2.28,
@@ -490,10 +487,10 @@
    "scene": "end",
    "id": "end-any",
    "text": "Use one, or all of them.",
-   "seconds": 1.934,
+   "seconds": 1.764,
    "beats": [
-    0.0,
-    0.64
+    0.02,
+    0.84
    ],
    "lead": 0.4,
    "gap": 4.9,
@@ -505,9 +502,9 @@
    "scene": "end",
    "id": "end-works",
    "text": "It works with the app you already have.",
-   "seconds": 2.578,
+   "seconds": 2.011,
    "beats": [
-    0.0
+    0.02
    ],
    "lead": 0.2,
    "gap": 2.0,

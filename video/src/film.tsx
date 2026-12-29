@@ -16,7 +16,7 @@ export function useScene() {
 }
 
 /** A scene that starts or ends on the same picture as its neighbour isn't faded on that side.
- *  `writes` is a scene that writes the words in its own picture, so a silent film doesn't show them again. */
+ *  `writes` is a scene that writes the words in its own picture, so `words` doesn't show them again. */
 export interface SceneOf { scene: ComponentType; joins?: "before" | "after" | "both"; writes?: boolean }
 
 function Fade({ frames, joins, children }: { frames: number; joins?: SceneOf["joins"]; children: React.ReactNode }) {
@@ -55,8 +55,8 @@ function Words({ film, scenes }: { film: FilmName; scenes: Record<string, SceneO
   return <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 28, opacity: show }}><span style={{ color: "#fff", font: `600 52px/1.35 ${SANS}`, textAlign: "center" }}>{now.text}</span></AbsoluteFill>;
 }
 
-/** `silent` is a film with no voice yet: it makes no sound and shows its words. `mixed` is a file with the whole film's sound in it, which a web page plays in place of the pieces. */
-export function Film({ film, scenes, music, from = 0, mixed, silent }: { film: FilmName; scenes: Record<string, SceneOf>; music: string; from?: number; mixed?: string; silent?: boolean }) {
+/** `words` shows on the picture what is said. `mixed` is a file with the whole film's sound in it, which a web page plays in place of the pieces. */
+export function Film({ film, scenes, music, from = 0, mixed, words }: { film: FilmName; scenes: Record<string, SceneOf>; music: string; from?: number; mixed?: string; words?: boolean }) {
   const all = parts(film), total = length(film), f = useCurrentFrame();
   return (
     <Mixed.Provider value={!!mixed}><AbsoluteFill style={{ background: C.back }}>
@@ -67,7 +67,7 @@ export function Film({ film, scenes, music, from = 0, mixed, silent }: { film: F
         return (
           <Sequence key={part.name} name={part.name} from={part.from} durationInFrames={part.frames}>
             <Playing.Provider value={part}><Fade frames={part.frames} joins={found.joins}><Scene /></Fade></Playing.Provider>
-            {!mixed && !silent && Object.entries(part.lines).map(([id, line]) => (
+            {!mixed && Object.entries(part.lines).map(([id, line]) => (
               <Sequence key={id} name={id} from={Math.round(line.at * FPS)}><Audio src={staticFile(`voice/${film}/${id}.wav`)} volume={1.5} /></Sequence>
             ))}
           </Sequence>
@@ -78,7 +78,8 @@ export function Film({ film, scenes, music, from = 0, mixed, silent }: { film: F
         const seconds = CARD_IN + chapter.card + OUT;
         return <Sequence key={chapter.title} name={chapter.title} from={start - Math.round((CARD_IN + chapter.card) * FPS)} durationInFrames={Math.round(seconds * FPS)}><Card {...chapter} of={all.filter((p) => p.chapter).length} seconds={seconds} /></Sequence>;
       })}
-      {silent ? <Words film={film} scenes={scenes} /> : mixed ? <Audio src={staticFile(mixed)} pauseWhenBuffering /> : <Sequence from={Math.round(from * FPS)} name="music">
+      {words && <Words film={film} scenes={scenes} />}
+      {mixed ? <Audio src={staticFile(mixed)} pauseWhenBuffering /> : <Sequence from={Math.round(from * FPS)} name="music">
         <Audio loop src={staticFile(`footage/${music}`)} volume={() => 0.1 * interpolate(f, [from * FPS, from * FPS + 60, total - 75, total - 5], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />
       </Sequence>}
     </AbsoluteFill></Mixed.Provider>

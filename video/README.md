@@ -72,7 +72,7 @@ To use your own voice, put a recording in `voice/<film>/<line id>.wav`. It repla
 
 ### A film with no voice yet
 
-`python3 tools/guess.py loop` times each line from its word count, at the pace of the lines already spoken. `silent` on the film in `src/films.tsx` shows the words and plays nothing. To give it a voice, run `bun run voice` and take `silent` away.
+`python3 tools/guess.py loop` times each line from its word count, at the pace of the lines already spoken. Render it like that to check the scenes, then run `bun run voice`. `words` on a film in `src/films.tsx` shows on the picture what is said, as `loop` does.
 
 What in `loop` isn't what it seems:
 
