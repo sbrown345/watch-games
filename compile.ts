@@ -40,7 +40,9 @@ export async function compile(app: App, dir: string): Promise<{ prg: string; reu
     if (last.key === key && existsSync(last.prg) && existsSync(`${last.prg}.debug.xml`) && sha256(readFileSync(last.prg)) === last.sha256) return { prg: last.prg, reused: true };
   }
   if (app.prepare) await $`sh -c ${app.prepare}`.cwd(dir).env({ ...process.env, MJ }).quiet();
-  const { prg } = await $`bun ${MJ}/src/cli.ts build ${dir} --release --json`.quiet().json() as { prg: string };
+  // A game can have a build of its own for the browser.
+  const web = join(dir, "web.jungle"), jungle = existsSync(web) ? ["--jungle", web] : [];
+  const { prg } = await $`bun ${MJ}/src/cli.ts build ${dir} --release ${jungle} --json`.quiet().json() as { prg: string };
   if (key) {
     mkdirSync(STAMPS, { recursive: true });
     writeFileSync(stamp, JSON.stringify({ key, prg, sha256: sha256(readFileSync(prg)) } satisfies Stamp));

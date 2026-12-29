@@ -44,7 +44,9 @@ async function locate(where: string, app = HERE): Promise<string> {
 
 function sourceOf(from: string): string {
   const [owner, repo, ...rest] = repoOf(from);
-  return `https://github.com/${owner}/${repo}${rest.length ? `/tree/main/${rest.join("/")}` : ""}`;
+  // A game with its own repo is introduced on that repo's front page, wherever its code sits. Demos share one repo.
+  const folder = from.startsWith("github:") ? "" : rest.join("/");
+  return `https://github.com/${owner}/${repo}${folder && `/tree/main/${folder}`}`;
 }
 
 async function settingsOf(app: App, dir: string, out: string, open: boolean): Promise<PageSettings> {
