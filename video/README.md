@@ -29,7 +29,7 @@ bun run studio          # edit with a live preview
 bun run web             # out/web: the player, the sound and the footage made small
 ```
 
-`bun run web --quiet` keeps the sound it made last time, for when only the pictures changed. Then, in the folder above, `bun site.ts index` and `bun run serve` show the page here, and `bun run publish` puts it on the site.
+`bun run web --quiet` keeps the sound it made last time, for when only the pictures changed. Then, in the folder above, `bun site.ts index` and `bun run serve` show the page here, and `bun run publish` puts it on the site. Before you publish, `bun tools/watch.ts http://localhost:8080/videos/` steps through every film and fails if one stops or a file is missing. `web` only copies footage whose whole name is written in `src/`.
 
 The page plays each film's sound from one file, already mixed and evened out, and the footage without its sound. A browser speeds up footage badly, so a big clip that plays much faster than it was filmed gets a file of its own, like `dev-layers-quick.mp4`.
 

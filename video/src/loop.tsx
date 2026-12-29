@@ -45,7 +45,7 @@ function Open() {
   );
 }
 
-const PLAYED = ["flash", "duck", "swing", "before", "after"].map((name) => `agent-roof-${name}.png`), FRAME = { x: 960, y: 610, size: 560 }, ZOOM = 2.3;
+const PLAYED = ["agent-roof-flash.png", "agent-roof-duck.png", "agent-roof-swing.png", "agent-roof-before.png", "agent-roof-after.png"], FRAME = { x: 960, y: 610, size: 560 }, ZOOM = 2.3;
 /** Where the gap is on the 466 px screen. */
 const GAP = { x: 268, y: 430, w: 122, h: 48 };
 function Run() {
