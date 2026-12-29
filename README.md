@@ -48,6 +48,7 @@ Add an entry to `apps` in a section of [games.json](games.json), then run `bun r
 | `top` | Gives it a banner at the top of the page instead of a card: the label, subtitle and description it has there. Banners follow the order of the file |
 | `credit` | A line for the credits at the foot of the page |
 | `guide` | A page of this site that explains the app, such as `effects/`. Its page links to it |
+| `watch` | A page of this site with a film of the app being played, such as `playthrough/`. Its page links to it |
 
 A section's `kind` says what its apps are: `Game`, `Game / tech demo`, `Tech demo` or `Watch face`. The two tech demo kinds put a mark on each card, and each app in them needs a `purpose`. Start its `about` with "Tech demo: " or "Game / tech demo: " too, so that its own page says what it is. The cards leave those words out. A section's `groups` split it under smaller headings.
 
@@ -71,6 +72,8 @@ The site is public. Anyone can take the compiled app out of its page, with its p
 [video/](video/) makes the two films about monkeyjump on [the videos page](https://sbrown345.github.io/watch-games/videos/). They aren't video files: the page draws them as they play. `bun run web` there builds them, and the next `bun run update` or `bun run publish` here puts them on the site.
 
 [effects-page.ts](effects-page.ts) makes [the page on Whiteout's effects](https://sbrown345.github.io/watch-games/effects/) from the clips, pictures and lists in [effects/](effects/). Whiteout's `clips.ts` and `shown.ts` make those.
+
+[playthrough-page.ts](playthrough-page.ts) makes [the page with all of Tern played](https://sbrown345.github.io/watch-games/playthrough/). The film is too big for Git, so a new one goes in `out/playthrough` as `tern.mp4`, with `tern.webp` and `marks.json`. Without them there, `publish` keeps the film the site has.
 
 ## What it needs
 

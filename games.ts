@@ -32,6 +32,8 @@ export interface App {
   credit?: string;
   // A page of this site that explains it.
   guide?: string;
+  // A page of this site with a film of it played.
+  watch?: string;
   // Gives it a banner at the top of the page, with these words.
   top?: { label: string; subtitle: string; about: string };
 }

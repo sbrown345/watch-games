@@ -22,6 +22,14 @@
               "credit": "The meow in Sorry We Missed You is [a real cat](https://opengameart.org/content/meow), recorded by IgnasD (CC0)."
             },
             {
+              "slug": "tern",
+              "from": "github:sbrown345/tern/demos/tern",
+              "watch": "playthrough/",
+              "slop": { "score": 2, "why": "Twelve levels, an ending, and a talking space station that would rather you stopped." },
+              "clip": { "video": "clips/tern.mp4", "still": 0.42 },
+              "credit": "The voices, sounds, fonts and pictures in Tern are listed in [its credits](https://github.com/sbrown345/tern/blob/main/CREDITS.md)."
+            },
+            {
               "slug": "starwake", "from": "github:sbrown345/starwake/demos/starwake",
               "slop": { "score": 2, "why": "A computer raced 24,576 tracks to choose the league. Twelve made the cut." },
               "clip": { "video": "github:sbrown345/starwake/media/pursuit-and-race.mp4", "from": 17.5, "seconds": 9, "crop": 466 },
