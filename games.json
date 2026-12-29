@@ -25,7 +25,7 @@
               "slug": "tern",
               "from": "github:sbrown345/tern/demos/tern",
               "watch": "playthrough/",
-              "slop": { "score": 2, "why": "Twelve levels, an ending, and a talking space station that would rather you stopped." },
+              "slop": { "score": 1, "why": "Twelve levels, an ending, and a talking space station that would rather you stopped." },
               "clip": { "video": "clips/tern.mp4", "still": 0.42 },
               "credit": "The voices, sounds, fonts and pictures in Tern are listed in [its credits](https://github.com/sbrown345/tern/blob/main/CREDITS.md)."
             },
