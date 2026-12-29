@@ -15,8 +15,9 @@ export function useScene() {
   return { t, seconds: part.seconds, line, beat: (id: string, n: number) => line(id).beats[n] ?? line(id).at };
 }
 
-/** A scene that starts or ends on the same picture as its neighbour isn't faded on that side. */
-export interface SceneOf { scene: ComponentType; joins?: "before" | "after" | "both" }
+/** A scene that starts or ends on the same picture as its neighbour isn't faded on that side.
+ *  `writes` is a scene that writes the words in its own picture, so a silent film doesn't show them again. */
+export interface SceneOf { scene: ComponentType; joins?: "before" | "after" | "both"; writes?: boolean }
 
 function Fade({ frames, joins, children }: { frames: number; joins?: SceneOf["joins"]; children: React.ReactNode }) {
   const f = useCurrentFrame(), before = joins === "before" || joins === "both", after = joins === "after" || joins === "both";
@@ -45,10 +46,13 @@ function Card({ title, under, number, of, seconds }: { title: string; under: str
   );
 }
 
-/** The words that will be said now. */
-function Words({ film }: { film: FilmName }) {
-  const t = useCurrentFrame() / FPS, now = subtitles(film).find((c) => t >= c.from && t < c.to);
-  return now ? <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 26 }}><span style={{ maxWidth: "88%", padding: "0.25em 0.7em", borderRadius: "0.5em", background: "#0a101fd9", color: "#fff", font: `500 40px/1.35 ${SANS}`, textAlign: "center" }}>{now.text}</span></AbsoluteFill> : null;
+/** The words that will be said now. They stay until the next ones, or the end of the scene. */
+function Words({ film, scenes }: { film: FilmName; scenes: Record<string, SceneOf> }) {
+  const f = useCurrentFrame(), t = f / FPS, part = parts(film).findLast((p) => f >= p.from)!;
+  const now = scenes[part.name]!.writes ? undefined : subtitles(film).findLast((c) => t >= c.from && c.from >= part.from / FPS);
+  if (!now) return null;
+  const show = Math.min(rise(t, now.from, 0.25), 1 - rise(f, part.from + part.frames - 8, 8));
+  return <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 28, opacity: show }}><span style={{ color: "#fff", font: `600 52px/1.35 ${SANS}`, textAlign: "center" }}>{now.text}</span></AbsoluteFill>;
 }
 
 /** `silent` is a film with no voice yet: it makes no sound and shows its words. `mixed` is a file with the whole film's sound in it, which a web page plays in place of the pieces. */
@@ -74,7 +78,7 @@ export function Film({ film, scenes, music, from = 0, mixed, silent }: { film: F
         const seconds = CARD_IN + chapter.card + OUT;
         return <Sequence key={chapter.title} name={chapter.title} from={start - Math.round((CARD_IN + chapter.card) * FPS)} durationInFrames={Math.round(seconds * FPS)}><Card {...chapter} of={all.filter((p) => p.chapter).length} seconds={seconds} /></Sequence>;
       })}
-      {silent ? <Words film={film} /> : mixed ? <Audio src={staticFile(mixed)} pauseWhenBuffering /> : <Sequence from={Math.round(from * FPS)} name="music">
+      {silent ? <Words film={film} scenes={scenes} /> : mixed ? <Audio src={staticFile(mixed)} pauseWhenBuffering /> : <Sequence from={Math.round(from * FPS)} name="music">
         <Audio loop src={staticFile(`footage/${music}`)} volume={() => 0.1 * interpolate(f, [from * FPS, from * FPS + 60, total - 75, total - 5], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />
       </Sequence>}
     </AbsoluteFill></Mixed.Provider>

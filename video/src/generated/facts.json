@@ -58,59 +58,28 @@
  },
  "pressed": [
   {
-   "at": 0,
-   "key": "Enter"
+   "at": 1.327096229999999,
+   "until": 1.827096229999999,
+   "button": "UP"
   },
   {
-   "at": 1.6,
-   "key": "ArrowDown"
+   "at": 2.827096229999999,
+   "until": 3.327096230000001,
+   "button": "START"
   },
   {
-   "at": 2.3,
-   "key": "ArrowDown"
-  },
-  {
-   "at": 3,
-   "key": "ArrowUp"
-  },
-  {
-   "at": 3.7,
-   "key": "ArrowUp"
-  },
-  {
-   "at": 4.4,
-   "key": "ArrowUp"
-  },
-  {
-   "at": 5.2,
-   "key": "ArrowDown"
-  },
-  {
-   "at": 6,
-   "key": "Enter"
-  },
-  {
-   "at": 7.2,
-   "key": "ArrowDown"
-  },
-  {
-   "at": 7.9,
-   "key": "ArrowDown"
-  },
-  {
-   "at": 8.6,
-   "key": "ArrowUp"
-  },
-  {
-   "at": 9.4,
-   "key": "ArrowUp"
+   "at": 4.327096230000001,
+   "until": 4.827096230000001,
+   "button": "UP"
   }
  ],
  "told": {
-  "say": 1.9666666666666666,
-  "pointed": 3.1333333333333333,
-  "sent": 5.1,
-  "mended": 6.433333333333334
+  "say": 1.4,
+  "pointed": 2.3666666666666667,
+  "written": 4.233333333333333,
+  "sent": 6.233333333333333,
+  "mended": 7.066666666666666,
+  "walks": 11.566666666666666
  },
  "crash": [
   "search: 10761 states over 16216 paths, every input order up to 4 steps",

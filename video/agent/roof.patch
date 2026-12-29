@@ -1,0 +1,14 @@
+--- a/source/BrassBoutView.mc
++++ b/source/BrassBoutView.mc
+@@ -299,6 +299,11 @@
+         dc.drawBitmap(0, 0, mBitmaps[:sky] as BufferedBitmap);
+         strip(dc, mBitmaps[:far] as BufferedBitmap, FAR_RATE, 196, 0.3);
+         strip(dc, mBitmaps[:near] as BufferedBitmap, NEAR_RATE, 194, 0.55);
++        if (mZoom > 1) {
++            // Zooming drops the roof edge below the foot of the near skyline.
++            dc.setColor(0x3A2050, 0x3A2050);
++            dc.fillRectangle(0, 330, 466, 136);
++        }
+         strip(dc, mBitmaps[:roof] as BufferedBitmap, 1.0, 294, 1.0);
+ 
+         var you = mYouArt as BoxerArt;

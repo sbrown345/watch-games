@@ -127,6 +127,8 @@ export class Film {
   async key(key: string, code = key, vk = 0) {
     for (const type of ["keyDown", "keyUp"]) await this.send("Input.dispatchKeyEvent", { type, key, code, windowsVirtualKeyCode: vk });
   }
+  async hold(key: string, vk: number) { await this.send("Input.dispatchKeyEvent", { type: "keyDown", key, code: key, windowsVirtualKeyCode: vk }); }
+  async letGo(key: string, vk: number) { await this.send("Input.dispatchKeyEvent", { type: "keyUp", key, code: key, windowsVirtualKeyCode: vk }); }
 
   async type(text: string, seconds: number) {
     for (const letter of text) { await this.send("Input.insertText", { text: letter }); await this.play(seconds / text.length); }

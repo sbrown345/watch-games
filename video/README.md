@@ -74,7 +74,11 @@ To use your own voice, put a recording in `voice/<film>/<line id>.wav`. It repla
 
 `python3 tools/guess.py loop` times each line from its word count, at the pace of the lines already spoken. `silent` on the film in `src/films.tsx` shows the words and plays nothing. To give it a voice, run `bun run voice` and take `silent` away.
 
-Two bugs in `loop` are planted, by the patches in `footage/`: a fox that floats in Bellwake, and a third grenade that crashes Firebridge. The page and `mj verify` are real. No watch was connected: the controller is drawn, its screen is MJ Link in monkeyjump, and the same presses went to the page as keys.
+What in `loop` isn't what it seems:
+
+- **Two bugs are planted**, by the patches in `footage/`: a fox that floats in Bellwake, and a third grenade that crashes Firebridge. The page and `mj verify` are real, but the agent's reply about the fox is written by `tools/serve.ts`. The film says so.
+- **The black gap was a real bug** in the agent's recorded session. Its code from before the fix was built again, with and without its own fix (`agent/roof.patch`), so that `agent/roof-before.png` and `agent/roof-after.png` show the same frame.
+- **No watch was connected.** The controller is drawn, its screen is MJ Link in monkeyjump, and the same presses went to the page as keys. The scene covers the simulated link's speed and count.
 
 ## What it needs
 
