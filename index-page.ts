@@ -179,7 +179,7 @@ ${monsters}
 <main>
 ${featured.map((a) => banner(a, read(a))).join("\n")}
 ${site.note ? `<aside><h2>${escape(site.note.title)}</h2><p>${linked(site.note.text)}</p></aside>` : ""}
-<section><h2>How they work</h2>
+<section><h2>How I made them</h2>
 <ul class="films">
 ${!haveVideos() ? "" : VIDEOS.map((v) => `<li><a class="card" href="${FOLDER}/#${v.file}"><img src="${FOLDER}/${v.file}.webp" alt="" loading="lazy"><strong>${escape(v.title)}</strong><span class="about">${escape(v.about)}</span></a></li>`).join("\n")}
 <li><a class="card" href="${EFFECTS}/"><img src="${EFFECTS}/cover.webp" alt="" loading="lazy"><strong>${escape(EFFECTS_TITLE)}</strong><span class="about">${escape(EFFECTS_ABOUT)}</span></a></li>
