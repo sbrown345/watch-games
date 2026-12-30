@@ -17,6 +17,7 @@
             {
               "slug": "tern",
               "from": "github:sbrown345/tern/game",
+              "prepare": "bun art/getsounds.ts",
               "watch": "playthrough/",
               "top": {
                 "label": "Featured game",
