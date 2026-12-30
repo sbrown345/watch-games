@@ -24,6 +24,8 @@ export interface PageSettings {
 export interface App {
   slug: string;
   from: string;
+  // The watches its page can switch between, first the one it opens on.
+  devices?: string[];
   prepare?: string;
   purpose?: string;
   slop: { score: number; why: string };
@@ -48,6 +50,9 @@ export interface Section {
 export const site: { title: string; about: string; meter: string; note?: { title: string; text: string }; site: string; sections: Section[] } = games;
 export const appsIn = (section: Section) => section.groups.flatMap((g) => g.apps);
 export const apps = site.sections.flatMap(appsIn);
+
+export const DEVICE = "fenix9pro51mm";
+export const devicesOf = (app: App) => app.devices ?? [DEVICE];
 
 export const isDemo = (kind: string) => /tech demo$/i.test(kind);
 

@@ -44,6 +44,7 @@ Add an entry to `apps` in a section of [games.json](games.json), then run `bun r
 | `slop` | The slop-o-meter. `score` goes from 0 (polished) to 10 (pure slop) and is your own overall verdict. `why` is one short, true line about it |
 | `clip` | The moving preview. `script` plays the game with monkeyjump's script steps and films it. `video` uses a film you have (`app:` is the game's folder, `mj:` is monkeyjump's). `from` and `seconds` cut it, and `still` picks the picture shown before it plays, from 0 to 1 |
 | `page` | Title, description, colours, button labels, the controls to point out (`highlight`), keyboard keys (`keys`) and button icons (files in the game's folder). Leave it out if the game has a `web.json` |
+| `devices` | The watches its page can switch between, such as `["fenix9pro51mm", "fenix7x"]`. It opens on the first. Leave it out for the fēnix 9 Pro alone. The game's `manifest.xml` has to list each one |
 | `prepare` | A shell command to run in the game's folder before building |
 | `top` | Gives it a banner at the top of the page instead of a card: the label, subtitle and description it has there. Banners follow the order of the file |
 | `credit` | A line for the credits at the foot of the page |
@@ -78,7 +79,7 @@ The site is public. Anyone can take the compiled app out of its page, with its p
 ## What it needs
 
 - [Bun](https://bun.sh), [ffmpeg](https://ffmpeg.org) and Chromium or Chrome
-- the [Connect IQ SDK](https://developer.garmin.com/connect-iq/sdk/) and the fēnix 9 Pro device files
+- the [Connect IQ SDK](https://developer.garmin.com/connect-iq/sdk/) and the device files of the fēnix 9 Pro and of any other watch in `devices`
 
 Run `bun .apps/monkeyjump/src/cli.ts doctor` in a game's folder if a build fails for no clear reason.
 

@@ -1,7 +1,7 @@
 import { mkdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { DIST, faults, HERE, pick, site } from "./games.ts";
+import { devicesOf, DIST, faults, HERE, pick, site } from "./games.ts";
 
 const TABS = 5;
 const PLAY_MS = 6000;
@@ -81,16 +81,16 @@ const DRAWS = `(async () => {
   for (const end = performance.now() + ${DRAW_MS}; performance.now() < end; await new Promise((r) => setTimeout(r, 250))) {
     const message = [...document.querySelectorAll("body *")].find((e) => e.children.length === 0 && e.checkVisibility() && /crashed/.test(e.textContent));
     if (message) return message.textContent.replaceAll("\\n", " ");
-    const screen = [...document.querySelectorAll("canvas")].sort((a, b) => b.width - a.width)[0];
+    const screen = document.querySelector("canvas.screen");
     if (!screen) continue;
     copy.drawImage(screen, 0, 0, 60, 60);
-    if (performance.now() > ${PLAY_MS} && new Set(new Uint32Array(copy.getImageData(0, 0, 60, 60).data.buffer)).size > MANY) return true;
+    if (performance.now() > ${PLAY_MS} && new Set(new Uint32Array(copy.getImageData(0, 0, 60, 60).data.buffer)).size > ${MANY_COLOURS}) return true;
   }
   return "the screen stays blank";
-})()`.replace("MANY", String(MANY_COLOURS));
+})()`;
 const LISTS = `new Promise((r) => setTimeout(r, 2000)).then(() => document.querySelectorAll(".lead, .apps .card").length === ${pick([]).length} && document.querySelectorAll(".meter").length === ${pick([]).length} && [...document.querySelectorAll("video")].some((v) => v.currentTime > 0) || "the list is short, a slop-o-meter is missing, or no preview plays")`;
 
-const jobs = [...(slugs.length ? [] : [{ slug: "", look: LISTS }]), ...pick(slugs).map((a) => ({ slug: `${a.slug}/`, look: DRAWS }))];
+const jobs = [...(slugs.length ? [] : [{ slug: "", look: LISTS }]), ...pick(slugs).flatMap((a) => devicesOf(a).map((device, i) => ({ slug: `${a.slug}/${i ? `#watch=${device}` : ""}`, look: DRAWS })))];
 let failed = 0;
 for (const fault of faults()) {
   failed++;
@@ -98,7 +98,7 @@ for (const fault of faults()) {
 }
 await Promise.all(Array.from({ length: TABS }, async () => {
   for (let job = jobs.shift(); job; job = jobs.shift()) {
-    const name = job.slug.replace("/", "") || "index", wrong = await open(base + job.slug, name, job.look);
+    const name = job.slug.replace("/#watch=", "-").replace("/", "") || "index", wrong = await open(base + job.slug, name, job.look);
     if (wrong.length) failed++;
     console.log(wrong.length ? `${name} WRONG: ${wrong.join("; ")}` : `${name} ok`);
   }

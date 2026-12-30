@@ -1,6 +1,6 @@
 import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { dirname, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { $ } from "bun";
 import { type App, MJ } from "./games.ts";
 
@@ -50,7 +50,7 @@ export async function addNames(prg: string): Promise<string> {
   const head = Buffer.alloc(8);
   head.writeUInt32BE(SECTION.SYMBOLS);
   head.writeUInt32BE(end, 4);
-  const named = join(dirname(prg), "named.prg");
+  const named = join(dirname(prg), `named-${basename(prg)}`);
   writeFileSync(named, Buffer.concat([head, index, ...strings, readFileSync(prg)]));
   copyFileSync(`${prg}.debug.xml`, `${named}.debug.xml`);
   return named;

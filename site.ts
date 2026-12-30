@@ -2,7 +2,7 @@ import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync,
 import { availableParallelism } from "node:os";
 import { basename, join, resolve } from "node:path";
 import { $ } from "bun";
-import { type App, apps, CLONES, DIST, faults, HERE, MJ, type PageSettings, pick, site } from "./games.ts";
+import { type App, apps, CLONES, devicesOf, DIST, faults, HERE, MJ, type PageSettings, pick, site } from "./games.ts";
 import { compile } from "./compile.ts";
 import { EFFECTS, writeEffects } from "./effects-page.ts";
 import { indexPage } from "./index-page.ts";
@@ -71,7 +71,7 @@ async function settingsOf(app: App, dir: string, out: string, open: boolean): Pr
   if (app.watch) links.unshift({ text: "Watch it played", url: `${site.site}${app.watch}` });
   if (app.guide) links.unshift({ text: "How it works", url: `${site.site}${app.guide}` });
   if (app.credit) links.push({ text: "Credits", url: `${site.site}#credits` });
-  return { ...page, links };
+  return { ...page, url: `${site.site}${app.slug}/`, links };
 }
 
 async function film(app: App, dir: string, prg: string, out: string) {
@@ -95,23 +95,26 @@ async function build(app: App) {
   if (!existsSync(dir)) throw new Error(`there is no ${dir}`);
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
-  const { prg, reused } = await compile(app, dir);
+  // One after the other, because they share the game's folder.
+  const compiled: { device: string; prg: string; reused: boolean }[] = [];
+  for (const device of devicesOf(app)) compiled.push({ device, ...await compile(app, dir, device) });
   const open = await isPublic(app), settings = join(out, "page.json"), html = join(out, "index.html");
   writeFileSync(settings, JSON.stringify(await settingsOf(app, dir, out, open)));
   // Not the folder: mj would add the game's tests, a second copy of the app for every player to download.
-  const named = open ? await addNames(prg) : null, from = named ? [named] : [prg, "--no-source"];
+  const named = open ? await Promise.all(compiled.map(({ prg }) => addNames(prg))) : [];
+  const from = compiled.map(({ device, prg }, i) => `${device}=${named[i] ?? prg}`);
   try {
-    const page = await $`bun ${MJ}/src/cli.ts web ${from} ${html} --split --debug --page ${settings} --url ${`${site.site}${app.slug}/`} --json`.quiet().json() as { sourceFiles: number; beside: string[] };
+    const page = await $`bun ${join(HERE, "web.ts")} ${html} ${settings} ${dir} ${open ? "source" : "no-source"} ${from}`.quiet().json() as { sourceFiles: number; beside: string[] };
     if (open !== page.sourceFiles > 0) throw new Error(open ? "the page has no source code, though its repo is public" : "the page holds source code, and its repo isn't public");
-    if (open) await checkPage(app, dir, html, page.beside[0]!);
+    if (open) for (const zip of page.beside) await checkPage(app, dir, html, zip);
   } finally {
-    if (named) for (const file of [named, `${named}.debug.xml`]) rmSync(file);
+    for (const file of named.flatMap((prg) => [prg, `${prg}.debug.xml`])) rmSync(file);
   }
-  await film(app, dir, prg, out);
+  await film(app, dir, compiled[0]!.prg, out);
   const live = join(DIST, app.slug);
   rmSync(live, { recursive: true, force: true });
   renameSync(out, live);
-  return reused;
+  return compiled.every(({ reused }) => reused);
 }
 
 async function restore() {
@@ -142,7 +145,8 @@ function writeIndex() {
   for (const name of readdirSync(DIST, { withFileTypes: true })) if (name.isDirectory() && name.name !== FOLDER && name.name !== EFFECTS && name.name !== PLAYTHROUGH && !apps.some((a) => a.slug === name.name)) rmSync(join(DIST, name.name), { recursive: true });
   writeFileSync(join(DIST, "index.html"), indexPage(site, (app) => {
     const page = readJson(join(DIST, app.slug, "page.json"));
-    const files = readdirSync(join(DIST, app.slug)).filter((name) => /\.(html|zip)$/.test(name));
+    // A visitor fetches the app for one watch.
+    const files = ["index.html", `index-${devicesOf(app)[0]}.zip`];
     return { ...page, bytes: files.reduce((sum, name) => sum + statSync(join(DIST, app.slug, name)).size, 0) };
   }));
   copyFileSync(join(HERE, "node_modules/@fontsource-variable/fredoka/files/fredoka-latin-wght-normal.woff2"), join(DIST, FONT));
