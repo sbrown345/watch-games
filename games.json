@@ -133,6 +133,13 @@
                 "background": "#101826", "accent": "#e8b56a",
                 "controls": { "up": "Show what you can use", "down": "Scrapbook", "start": "Satchel", "back": "Pause", "touch": "Tap the floor to walk, or a thing to look at it" }
               }
+            },
+            {
+              "slug": "second-hands", "from": "demo:second-hands",
+              "purpose": "Prove that a rhythm game with a full band works on a watch that plays one sound at a time.",
+              "slop": { "score": 4, "why": "Five songs, a skeleton drummer and 897 notes. Every instrument is a sum, and the pictures came from an image generator." },
+              "clip": { "video": "clips/second-hands.mp4" },
+              "page": { "about": "Game / tech demo: a rhythm game. Turn up the sound and play guitar with the ghosts stuck in a pawn shop watch, in time for their midnight gig." }
             }
           ]
         }
@@ -315,6 +322,12 @@
               "purpose": "Prove that ready-made pictures from Blender can stand in for detailed 3D objects on a watch.",
               "slop": { "score": 4, "why": "Each treasure sat for 216 portraits. You won't find its bad side." },
               "clip": { "video": "mj:assets/vitrine2.mp4", "from": 6, "seconds": 6 }
+            },
+            {
+              "slug": "curios", "from": "demo:curios",
+              "purpose": "Find out which old ways to fake a 3D world still pay off on a watch when Blender does the drawing.",
+              "slop": { "score": 8, "why": "Twelve tiny 3D worlds in one app. I didn't know what it was until I was told." },
+              "clip": { "video": "mj:assets/curios.mp4", "from": 23, "seconds": 14 }
             },
             {
               "slug": "afterglow", "from": "demo:afterglow", "clip": { "video": "mj:assets/afterglow.mp4", "seconds": 12 },
