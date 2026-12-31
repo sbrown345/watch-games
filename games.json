@@ -305,6 +305,12 @@
           "title": "Graphics experiments",
           "apps": [
             {
+              "slug": "sdf-hybrids", "from": "demo:sdf-hybrids",
+              "purpose": "Show five ways signed distance fields run on a watch without shaders: morphing digits, lit 16×16 bevels, 3D shockwaves, ByteArray shadows and 30-column sphere-tracing.",
+              "slop": { "score": 6, "why": "Five SDF tricks behind one button. The 3D shockwave over the temple does the heavy lifting." },
+              "clip": { "script": "until view.mReady == true 15s; wait 2.2s; press enter; wait 1.8s; press enter; wait 2.4s; press enter; wait 2.0s; press enter; wait 2.0s", "from": 1.6, "seconds": 10.2, "still": 0.48 }
+            },
+            {
               "slug": "vitrine2", "from": "demo:vitrine2",
               "purpose": "Prove that ready-made pictures from Blender can stand in for detailed 3D objects on a watch.",
               "slop": { "score": 4, "why": "Each treasure sat for 216 portraits. You won't find its bad side." },
