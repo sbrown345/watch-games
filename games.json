@@ -264,6 +264,19 @@
               }
             },
             {
+              "slug": "canyon-hop",
+              "from": "demo:canyon-hop",
+              "purpose": "Find out whether one set of 360° pictures can carry a car, a wingsuit and a plane in the same canyon.",
+              "slop": { "score": 7, "why": "Three vehicles, one canyon, and it didn't work out as I had hoped." },
+              "clip": {
+                "script": "wait 1s; press enter; wait 2500ms; drag 390 230 390 230 500; wait 600ms; drag 80 230 80 230 500; wait 400ms; press up; wait 2800ms; drag 390 230 390 230 700; wait 500ms; press up; wait 1500ms; drag 110 60 110 60 900; wait 800ms; drag 233 420 233 420 5000; wait 1500ms",
+                "from": 3,
+                "seconds": 17,
+                "still": 0.3
+              },
+              "credit": "The rocks in Canyon Hop are CC0 models from [Poly Haven](https://polyhaven.com/)."
+            },
+            {
               "slug": "bellwake", "from": "demo:bellwake",
               "purpose": "Prove that a few layers of flat pictures can make a scene you walk through and turn all the way round.",
               "slop": { "score": 7, "why": "The orchard is flat pictures standing very still. The fox hasn't noticed." },
