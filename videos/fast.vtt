@@ -1,0 +1,112 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.135
+This chest turns as you drag it.
+
+00:00:02.135 --> 00:00:04.671
+But the watch has no 3D drawing calls.
+
+00:00:05.571 --> 00:00:07.506
+Here's the real one, in Blender.
+
+00:00:07.506 --> 00:00:08.957
+The watch never sees it.
+
+00:00:08.957 --> 00:00:12.767
+It gets two hundred and sixteen pictures, taken from all round.
+
+00:00:13.667 --> 00:00:16.083
+Most fast watch graphics work like that.
+
+00:00:16.083 --> 00:00:18.198
+A computer does the slow work once.
+
+00:00:18.198 --> 00:00:20.433
+The watch does a little, every frame.
+
+00:00:21.133 --> 00:00:22.615
+So how much is a little?
+
+00:00:22.615 --> 00:00:26.876
+At thirty frames a second, each frame gets thirty-three milliseconds.
+
+00:00:27.576 --> 00:00:31.640
+The watch never goes faster than one frame every twenty-one point seven.
+
+00:00:31.640 --> 00:00:33.503
+Finish sooner, and it just waits.
+
+00:00:34.303 --> 00:00:37.933
+Clearing the screen and showing the picture takes about seven of those.
+
+00:00:37.933 --> 00:00:40.847
+For full speed, that leaves fourteen for everything else.
+
+00:00:42.033 --> 00:00:46.336
+Here's a busy frame from Sorry We Missed You, one drawing call at a time.
+
+00:00:50.836 --> 00:00:52.711
+The big pictures cost the most.
+
+00:00:52.711 --> 00:00:55.675
+All the soldiers together cost less than the sky.
+
+00:00:57.300 --> 00:01:01.305
+Every call costs about a tenth of a millisecond, even for a single pixel.
+
+00:01:01.305 --> 00:01:05.200
+Filling the whole screen keeps your code for only twelve times as long.
+
+00:01:06.201 --> 00:01:10.314
+Shapes are drawn in rows, so wide is cheap and tall is costly.
+
+00:01:10.314 --> 00:01:14.493
+Stand this ellipse on its end, and it costs four times as much.
+
+00:01:15.494 --> 00:01:17.357
+And text costs by the letter.
+
+00:01:17.357 --> 00:01:19.993
+These seven take nearly two milliseconds.
+
+00:01:21.166 --> 00:01:22.486
+So, draw things once.
+
+00:01:22.486 --> 00:01:27.452
+Paint anything that stays still into a buffer, and copy the buffer every frame.
+
+00:01:28.852 --> 00:01:29.897
+Crop your sprites.
+
+00:01:29.897 --> 00:01:33.962
+The empty pixels round the edge cost the same as the ones you can see.
+
+00:01:35.162 --> 00:01:36.980
+Change colours, not pictures.
+
+00:01:36.980 --> 00:01:41.554
+A new palette takes twenty-six millionths of a second, whatever the size.
+
+00:01:43.166 --> 00:01:45.019
+And measure, don't guess.
+
+00:01:45.019 --> 00:01:48.354
+This skyline draws every window, every frame.
+
+00:01:48.354 --> 00:01:51.614
+M J perf says it manages 14 frames a second.
+
+00:01:52.614 --> 00:01:54.318
+M J prof names the line.
+
+00:01:54.318 --> 00:01:55.524
+It's the windows.
+
+00:01:56.924 --> 00:02:00.612
+Paint them into a buffer once, and the same picture runs at 46.
+
+00:02:03.633 --> 00:02:07.042
+Fewer calls, fewer pixels, and slow work done early.
+
+00:02:07.042 --> 00:02:10.845
+The guide has every measurement, and twenty demos to copy.

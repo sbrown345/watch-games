@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the effects in Whiteout work</title>
+<meta name="description" content="Water, fire, frost, snow and northern lights, each from one still picture. See the stored picture, slide its colours yourself, and watch it in the game.">
+<meta property="og:title" content="How the effects in Whiteout work">
+<meta property="og:description" content="Water, fire, frost, snow and northern lights, each from one still picture. See the stored picture, slide its colours yourself, and watch it in the game.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sbrown345.github.io/watch-games/effects/">
+<meta property="og:image" content="https://sbrown345.github.io/watch-games/effects/cover.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230f172a%22%2F%3E%3Cg%20transform%3D%22translate(16%2016.5)%20rotate(8)%22%3E%3Cpath%20d%3D%22M-14%205C-14%20-7%20-8%20-11.5%200%20-11.5S14%20-7%2014%205C14%2011.5%20-14%2011.5%20-14%205Z%22%20fill%3D%22%23a6e22e%22%2F%3E%3Ccircle%20cx%3D%22-4.5%22%20cy%3D%22-1.5%22%20r%3D%224.2%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%22-1.5%22%20r%3D%224.2%22%20fill%3D%22%23fff%22%2F%3E%3Cg%20class%3D%22pupils%22%20fill%3D%22%230f172a%22%3E%3Ccircle%20cx%3D%22-3.5%22%20cy%3D%22-1%22%20r%3D%222.3%22%2F%3E%3Ccircle%20cx%3D%227%22%20cy%3D%22-1%22%20r%3D%222.3%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M-2.5%204.5Q1%208%204.5%204.5%22%20fill%3D%22none%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="preload" href="../fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Fredoka; src: url(../fredoka.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
+:root { color-scheme: dark; --slime: #a6e22e; --soft: #c5cfdf; --quiet: #97a5bd; --raised: #18223a; --line: #2b3854; --round: Fredoka, ui-rounded, system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body { margin: 0; background: #0f172a; color: #eef2f8; font: 17px/1.55 system-ui, sans-serif; }
+main { width: min(1080px, 100% - 40px); margin: 36px auto 80px; }
+a { color: var(--slime); }
+.back { display: inline-flex; gap: 10px; align-items: center; font-family: var(--round); font-weight: 500; text-decoration: none; }
+.back svg { width: 30px; }
+h1, h2, h3 { font-family: var(--round); line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(34px, 6vw, 56px); font-weight: 600; color: var(--slime); margin: 40px 0 14px; }
+h2 { font-size: 34px; font-weight: 600; margin: 88px 0 8px; }
+h3 { font-size: 25px; font-weight: 500; margin: 0 0 8px; }
+p { margin: 0 0 12px; color: var(--soft); max-width: 68ch; }
+b { color: #eef2f8; font-weight: 600; }
+.play { display: inline-block; margin: 10px 0 0; background: var(--slime); color: #0f172a; font: 600 19px/1.5 var(--round); padding: 9px 28px; border-radius: 99px; text-decoration: none; }
+ol { padding-left: 1.2em; color: var(--soft); max-width: 68ch; }
+article { display: grid; grid-template-columns: 300px 1fr; gap: 20px 32px; padding: 32px 0; border-top: 1px solid var(--line); }
+h2 + p + article { margin-top: 20px; }
+video { display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; background: #000; }
+.game { grid-row: span 2; }
+.use { color: var(--quiet); margin: 0; }
+.works { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-content: start; }
+figure { margin: 0; min-width: 0; }
+figure canvas { display: block; width: 100%; height: 190px; object-fit: contain; image-rendering: pixelated; background: #0a101f; border-radius: 12px; }
+figcaption { display: flex; justify-content: space-between; gap: 8px; margin-top: 5px; font-size: 14px; color: var(--quiet); }
+.pick { font-variant-numeric: tabular-nums; color: var(--slime); }
+.slide { grid-column: 1 / -1; }
+.list { position: relative; }
+.list canvas { display: block; width: 100%; height: 22px; image-rendering: pixelated; border-radius: 5px; background: #0a101f; }
+.list i { position: absolute; top: -3px; bottom: -3px; border: 2px solid #fff; border-radius: 6px; }
+label { display: flex; align-items: center; gap: 12px; margin-top: 10px; font-size: 14px; color: var(--quiet); }
+input { flex: 1; accent-color: var(--slime); }
+.stills { list-style: none; margin: 28px 0 0; padding: 0; max-width: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 32px 24px; }
+.stills h3 { font-size: 19px; margin: 12px 0 2px; color: #eef2f8; }
+.stills p { font-size: 14.5px; line-height: 1.45; margin: 0 0 4px; }
+.stills .holds { color: var(--quiet); }
+.wide { overflow-x: auto; }
+table { border-collapse: collapse; margin: 18px 0; }
+th, td { text-align: left; padding: 8px 22px 8px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+td { white-space: nowrap; }
+th { color: var(--quiet); font-weight: 500; font-size: 14.5px; }
+ul.plain { color: var(--soft); max-width: 68ch; padding-left: 1.2em; }
+li { margin-bottom: 6px; }
+:focus-visible { outline: 2px solid var(--slime); outline-offset: 3px; }
+@media (max-width: 760px) { article { grid-template-columns: 1fr; } .game { grid-row: auto; width: min(100%, 300px); margin-inline: auto; } figure canvas { height: 140px; } .stills { grid-template-columns: 1fr 1fr; gap: 24px 16px; } h2 { font-size: 29px; } }
+</style>
+<main>
+<a class="back" href="../"><svg viewBox="-14 -11.5 28 21.5" aria-hidden="true"><path d="M-14 5C-14 -7 -8 -11.5 0 -11.5S14 -7 14 5C14 11.5 -14 11.5 -14 5Z" fill="#a6e22e"/><circle cx="-4.5" cy="-1.5" r="4.2" fill="#fff"/><circle cx="6" cy="-1.5" r="4.2" fill="#fff"/><g class="pupils" fill="#0f172a"><circle cx="-3.5" cy="-1" r="2.3"/><circle cx="7" cy="-1" r="2.3"/></g><path d="M-2.5 4.5Q1 8 4.5 4.5" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/></svg>All the watch games</a>
+<h1>How the effects in Whiteout work</h1>
+<p>Whiteout is a small shooter for a fēnix 9 Pro watch, set in a snowed-in base. Its water runs, its fire burns and its sky glows, and none of that is a film.</p>
+<a class="play" href="../whiteout/">Play Whiteout</a>
+<h2>The trick</h2>
+<ol>
+<li>A picture on the watch can store a <b>number</b> from 0 to 255 in each pixel, and keep a separate <b>list</b> that says which colour each number is.</li>
+<li>So we don't store what colour a pixel is. We store something about it: when the water gets there, or how far along the cable it is.</li>
+<li>Then we slide the list. Every pixel with the same number changes at once, and the still picture moves.</li>
+</ol>
+<p>Try it on each effect below. The white frame shows which part of the list is in use. Point at a stored picture to read its numbers. These are the game's own pictures and lists.</p>
+<h2>On the floor and ceiling</h2>
+<p>The game draws a floor by turning and stretching one flat plan of it, strip by strip. An effect is painted on to that plan first, so it lies flat and turns with the room.</p>
+<article id="flood" data-effect="flood">
+<div class="game"><video muted loop playsinline preload="none" data-src="walk/flood.mp4" aria-label="Rising water, in the game"></video></div>
+<div class="words"><h3>Rising water</h3>
+<p><b>Each pixel stores</b> when the water arrives there, and how deep it looks. The list starts see-through. As it slides, each number turns to water when its time comes. Once the floor is covered, the last part of the list goes round and round as ripples.</p>
+<p class="use"><b>Good for:</b> A timer you can see. Acid, oil or blood with another list.</p></div>
+<div class="works">
+<figure><canvas class="numbers"></canvas><figcaption>The stored picture<span class="pick"></span></figcaption></figure>
+<figure><canvas class="coloured"></canvas><figcaption>With its colours now</figcaption></figure>
+<div class="slide"><div class="list"><canvas></canvas><i></i></div>
+<label>Slide the list <input type="range" min="0" value="0"></label></div>
+</div>
+</article>
+<article id="river" data-effect="river">
+<div class="game"><video muted loop playsinline preload="none" data-src="walk/river.mp4" aria-label="Burning fuel, in the game"></video></div>
+<div class="words"><h3>Burning fuel</h3>
+<p><b>Each pixel stores</b> where in a swirl it is, and how thick the flame is there. The list is a loop from black through red to white. The game also adds a real light beside the player, so the walls glow.</p>
+<p class="use"><b>Good for:</b> Lava, molten metal, a moat you mustn't fall in.</p></div>
+<div class="works">
+<figure><canvas class="numbers"></canvas><figcaption>The stored picture<span class="pick"></span></figcaption></figure>
+<figure><canvas class="coloured"></canvas><figcaption>With its colours now</figcaption></figure>
+<div class="slide"><div class="list"><canvas></canvas><i></i></div>
+<label>Slide the list <input type="range" min="0" value="0"></label></div>
+</div>
+</article>
+<article id="fuse" data-effect="fuse">
+<div class="game"><video muted loop playsinline preload="none" data-src="walk/fuse.mp4" aria-label="A fuse that runs ahead, in the game"></video></div>
+<div class="words"><h3>A fuse that runs ahead</h3>
+<p><b>Each pixel stores</b> how far along the line it is. All of the list is ash, but for a few bright colours. Those run along the line, and a light goes with them.</p>
+<p class="use"><b>Good for:</b> A race against a spark, or a way to lead the player through the dark.</p></div>
+<div class="works">
+<figure><canvas class="numbers"></canvas><figcaption>The stored picture<span class="pick"></span></figcaption></figure>
+<figure><canvas class="coloured"></canvas><figcaption>With its colours now</figcaption></figure>
+<div class="slide"><div class="list"><canvas></canvas><i></i></div>
+<label>Slide the list <input type="range" min="0" value="0"></label></div>
+</div>
+</article>
+<article id="beam" data-effect="beam">
+<div class="game"><video muted loop playsinline preload="none" data-src="walk/beam.mp4" aria-label="Searchlight, in the game"></video></div>
+<div class="words"><h3>Searchlight</h3>
+<p><b>Each pixel stores</b> the compass direction from the tower. A few bright colours go round, so the light sweeps the snow and leaves the hut's shadow dark. The beam in the air is drawn on top, from the lamp to the ground. The game knows which way it points, and guards wake if it finds you. Hide behind the hut.</p>
+<p class="use"><b>Good for:</b> Sneaking past a tower, a lighthouse, a sentry's torch.</p></div>
+<div class="works">
+<figure><canvas class="numbers"></canvas><figcaption>The stored picture<span class="pick"></span></figcaption></figure>
+<figure><canvas class="coloured"></canvas><figcaption>With its colours now</figcaption></figure>
+<div class="slide"><div class="list"><canvas></canvas><i></i></div>
+<label>Slide the list <input type="range" min="0" value="0"></label></div>
+</div>
+</article>
+<article id="prints" data-effect="prints">
+<div class="game"><video muted loop playsinline preload="none" data-src="walk/prints.mp4" aria-label="Footprints that lead the way, in the game"></video></div>
+<div class="words"><h3>Footprints that lead the way</h3>
+<p><b>Each pixel stores</b> which step of the walk it belongs to. The colours are hot at one step and cool down behind it, so the trail seems to be walked again and again.</p>
+<p class="use"><b>Good for:</b> Following someone, or showing which way to go without an arrow.</p></div>
+<div class="works">
+<figure><canvas class="numbers"></canvas><figcaption>The stored picture<span class="pick"></span></figcaption></figure>
+<figure><canvas class="coloured"></canvas><figcaption>With its colours now</figcaption></figure>
+<div class="slide"><div class="list"><canvas></canvas><i></i></div>
+<label>Slide the list <input type="range" min="0" value="0"></label></div>
+</div>
+</article>
+<article id="cable" data-effect="cable">
+<div class="game"><video muted loop playsinline preload="none" data-src="walk/cable.mp4" aria-label="Live cable, in the game"></video></div>
+<div class="words"><h3>Live cable</h3>
+<p><b>Each pixel stores</b> how far along the cable it is, and how round it looks there. Short pulses slide along the list.</p>
+<p class="use"><b>Good for:</b> Finding which cable feeds a door. Pipes and conveyor belts work the same way.</p></div>
+<div class="works">
+<figure><canvas class="numbers"></canvas><figcaption>The stored picture<span class="pick"></span></figcaption></figure>
+<figure><canvas class="coloured"></canvas><figcaption>With its colours now</figcaption></figure>
+<div class="slide"><div class="list"><canvas></canvas><i></i></div>
+<label>Slide the list <input type="range" min="0" value="0"></label></div>
+</div>
+</article>
+<article id="chevrons" data-effect="chevrons">
+<div class="game"><video muted loop playsinline preload="none" data-src="walk/chevrons.mp4" aria-label="Arrows on the floor, in the game"></video></div>
+<div class="words"><h3>Arrows on the floor</h3>
+<p><b>Each pixel stores</b> which arrow it belongs to. One arrow after another lights up.</p>
+<p class="use"><b>Good for:</b> Runways, exits, boost strips.</p></div>
+<div class="works">
+<figure><canvas class="numbers"></canvas><figcaption>The stored picture<span class="pick"></span></figcaption></figure>
+<figure><canvas class="coloured"></canvas><figcaption>With its colours now</figcaption></figure>
+<div class="slide"><div class="list"><canvas></canvas><i></i></div>
+<label>Slide the list <input type="range" min="0" value="0"></label></div>
+</div>
+</article>
+<article id="frost" data-effect="frost">
+<div class="game"><video muted loop playsinline preload="none" data-src="walk/frost.mp4" aria-label="Frost over a floor, in the game"></video></div>
+<div class="words"><h3>Frost over a floor</h3>
+<p><b>Each pixel stores</b> when it freezes, with crystals that run ahead. It is the rising water with an icy list. It starts when you walk in.</p>
+<p class="use"><b>Good for:</b> A room you shouldn't stay in.</p></div>
+<div class="works">
+<figure><canvas class="numbers"></canvas><figcaption>The stored picture<span class="pick"></span></figcaption></figure>
+<figure><canvas class="coloured"></canvas><figcaption>With its colours now</figcaption></figure>
+<div class="slide"><div class="list"><canvas></canvas><i></i></div>
+<label>Slide the list <input type="range" min="0" value="0"></label></div>
+</div>
+</article>
+<article id="reactor" data-effect="reactor">
+<div class="game"><video muted loop playsinline preload="none" data-src="walk/reactor.mp4" aria-label="Reactor, in the game"></video></div>
+<div class="words"><h3>Reactor</h3>
+<p><b>Each pixel stores</b> where it is in a spiral, and how near the middle. A loop of blues slides through three arms, so the still spiral turns.</p>
+<p class="use"><b>Good for:</b> Portals, whirlpools, a boss's weak spot.</p></div>
+<div class="works">
+<figure><canvas class="numbers"></canvas><figcaption>The stored picture<span class="pick"></span></figcaption></figure>
+<figure><canvas class="coloured"></canvas><figcaption>With its colours now</figcaption></figure>
+<div class="slide"><div class="list"><canvas></canvas><i></i></div>
+<label>Slide the list <input type="range" min="0" value="0"></label></div>
+</div>
+</article>
+<article id="ripples" data-effect="ripples">
+<div class="game"><video muted loop playsinline preload="none" data-src="walk/ripples.mp4" aria-label="Light off the water, in the game"></video></div>
+<div class="words"><h3>Light off the water</h3>
+<p><b>Each pixel stores</b> where in a net of ripples it is. The bright threads move because the list goes round. It is drawn on the ceiling, over the flooded room.</p>
+<p class="use"><b>Good for:</b> Any room with water in it. It makes the water look real for very little.</p></div>
+<div class="works">
+<figure><canvas class="numbers"></canvas><figcaption>The stored picture<span class="pick"></span></figcaption></figure>
+<figure><canvas class="coloured"></canvas><figcaption>With its colours now</figcaption></figure>
+<div class="slide"><div class="list"><canvas></canvas><i></i></div>
+<label>Slide the list <input type="range" min="0" value="0"></label></div>
+</div>
+</article>
+<h2>On the walls</h2>
+<p>The game keeps 21 pictures of each piece of wall, from square on to nearly side on. The numbers were worked out for every one, so the effect leans with the wall. Here are seven of them.</p>
+<article id="tank" data-effect="tank">
+<div class="game"><video muted loop playsinline preload="none" data-src="walk/tank.mp4" aria-label="Tanks, in the game"></video></div>
+<div class="words"><h3>Tanks</h3>
+<p><b>Each pixel stores</b> its height in the tank, or a colour that never changes. Some of the list stays put and paints the steel. The rest moves and paints the liquid.</p>
+<p class="use"><b>Good for:</b> Coolant, aquariums, growing things.</p></div>
+<div class="works">
+<figure><canvas class="numbers"></canvas><figcaption>The stored picture<span class="pick"></span></figcaption></figure>
+<figure><canvas class="coloured"></canvas><figcaption>With its colours now</figcaption></figure>
+<div class="slide"><div class="list"><canvas></canvas><i></i></div>
+<label>Slide the list <input type="range" min="0" value="0"></label></div>
+</div>
+</article>
+<article id="screens" data-effect="screens">
+<div class="game"><video muted loop playsinline preload="none" data-src="walk/screens.mp4" aria-label="Radar and traces, in the game"></video></div>
+<div class="words"><h3>Radar and traces</h3>
+<p><b>Each pixel stores</b> its angle on the radar, or how far along the trace it is. A bright line goes round and leaves a tail, because the colours behind it are darker.</p>
+<p class="use"><b>Good for:</b> Control rooms. Every screen of the kind costs one list.</p></div>
+<div class="works">
+<figure><canvas class="numbers"></canvas><figcaption>The stored picture<span class="pick"></span></figcaption></figure>
+<figure><canvas class="coloured"></canvas><figcaption>With its colours now</figcaption></figure>
+<div class="slide"><div class="list"><canvas></canvas><i></i></div>
+<label>Slide the list <input type="range" min="0" value="0"></label></div>
+</div>
+</article>
+<article id="vein" data-effect="vein">
+<div class="game"><video muted loop playsinline preload="none" data-src="walk/vein.mp4" aria-label="Glowing ice, in the game"></video></div>
+<div class="words"><h3>Glowing ice</h3>
+<p><b>Each pixel stores</b> how high up the vein it is, and how near the middle. Light climbs the veins. They keep their glow in the dark, where only your lantern lights the rest.</p>
+<p class="use"><b>Good for:</b> Finding your way in a cave. Runes, circuits, something alive in the wall.</p></div>
+<div class="works">
+<figure><canvas class="numbers"></canvas><figcaption>The stored picture<span class="pick"></span></figcaption></figure>
+<figure><canvas class="coloured"></canvas><figcaption>With its colours now</figcaption></figure>
+<div class="slide"><div class="list"><canvas></canvas><i></i></div>
+<label>Slide the list <input type="range" min="0" value="0"></label></div>
+</div>
+</article>
+<h2>In the sky and over the screen</h2>
+<p>The sky turns with you, but has no depth. Snow and ice lie over the finished picture.</p>
+<article id="aurora" data-effect="aurora">
+<div class="game"><video muted loop playsinline preload="none" data-src="walk/aurora.mp4" aria-label="Northern lights, in the game"></video></div>
+<div class="words"><h3>Northern lights</h3>
+<p><b>Each pixel stores</b> how far along the curtain it is, or a colour of the mountains. Green and violet slide along the curtain. The mountains below use the part of the list that stays.</p>
+<p class="use"><b>Good for:</b> Skies, sunsets, storms on the horizon.</p></div>
+<div class="works">
+<figure><canvas class="numbers"></canvas><figcaption>The stored picture<span class="pick"></span></figcaption></figure>
+<figure><canvas class="coloured"></canvas><figcaption>With its colours now</figcaption></figure>
+<div class="slide"><div class="list"><canvas></canvas><i></i></div>
+<label>Slide the list <input type="range" min="0" value="0"></label></div>
+</div>
+</article>
+<article id="snow" data-effect="snow">
+<div class="game"><video muted loop playsinline preload="none" data-src="walk/snow.mp4" aria-label="Blizzard, in the game"></video></div>
+<div class="words"><h3>Blizzard</h3>
+<p><b>Each pixel stores</b> where on its flake's path it is. No flake is drawn. Each path is there already, and a bright spot slides down all of them at once. The same picture with an orange list is the embers of the meltdown.</p>
+<p class="use"><b>Good for:</b> Rain, sparks, ash, dust, bubbles.</p></div>
+<div class="works">
+<figure><canvas class="numbers"></canvas><figcaption>The stored picture<span class="pick"></span></figcaption></figure>
+<figure><canvas class="coloured"></canvas><figcaption>With its colours now</figcaption></figure>
+<div class="slide"><div class="list"><canvas></canvas><i></i></div>
+<label>Slide the list <input type="range" min="0" value="0"></label></div>
+</div>
+</article>
+<article id="visor" data-effect="visor">
+<div class="game"><video muted loop playsinline preload="none" data-src="walk/visor.mp4" aria-label="Ice on your visor, in the game"></video></div>
+<div class="words"><h3>Ice on your visor</h3>
+<p><b>Each pixel stores</b> how long it takes to freeze. The list slides one way while you are in the cold, and back when you leave.</p>
+<p class="use"><b>Good for:</b> Cold, heat, lack of air, poison. You see how long you have left without a number.</p></div>
+<div class="works">
+<figure><canvas class="numbers"></canvas><figcaption>The stored picture<span class="pick"></span></figcaption></figure>
+<figure><canvas class="coloured"></canvas><figcaption>With its colours now</figcaption></figure>
+<div class="slide"><div class="list"><canvas></canvas><i></i></div>
+<label>Slide the list <input type="range" min="0" value="0"></label></div>
+</div>
+</article>
+<h2>Everything at once</h2>
+<p>Changing all the lists changes the place.</p>
+<article id="meltdown" data-effect="meltdown">
+<div class="game"><video muted loop playsinline preload="none" data-src="walk/meltdown.mp4" aria-label="Meltdown, in the game"></video></div>
+<div class="words"><h3>Meltdown</h3>
+<p><b>Each pixel stores</b> the same as before. Every blue list is swapped for a red one: the reactor, the runes, the windows and the arrows. No new pictures are loaded.</p>
+<p class="use"><b>Good for:</b> Alarm, night, the past, the level after something went wrong.</p></div>
+<div class="works">
+<figure><canvas class="numbers"></canvas><figcaption>The stored picture<span class="pick"></span></figcaption></figure>
+<figure><canvas class="coloured"></canvas><figcaption>With its colours now</figcaption></figure>
+<div class="slide"><div class="list"><canvas></canvas><i></i></div>
+<label>Slide the list <input type="range" min="0" value="0"></label></div>
+</div>
+</article>
+<article id="thermal">
+<div class="game"><video muted loop playsinline preload="none" data-src="walk/thermal.mp4" aria-label="Thermal sight, in the game"></video></div>
+<div class="words"><h3>Thermal sight</h3>
+<p>The lights go out and the room is tinted deep blue. The machines are drawn from a second set of pictures, white where they are hot. This one isn't a sliding list.</p>
+<p class="use"><b>Good for:</b> Hunting, or being hunted, in the dark.</p></div>
+
+</article>
+<article id="mirror">
+<div class="game"><video muted loop playsinline preload="none" data-src="walk/mirror.mp4" aria-label="Water that mirrors the room, in the game"></video></div>
+<div class="words"><h3>Water that mirrors the room</h3>
+<p>The walls are drawn a second time, upside down, through a hole in the floor. It comes from the engine and isn't a sliding list either.</p>
+<p class="use"><b>Good for:</b> Lakes, wet streets, polished floors.</p></div>
+
+</article>
+<h2>What it costs</h2>
+<p>One step of an effect is one new list and one drawing. Only one patch of floor or ceiling is redrawn in each frame, and the rest wait their turn. These times come from the engine's own bot walking each level for 12 seconds.</p>
+<div class="wide"><table><tr><th>Level</th><th>Effects held still</th><th>Effects running</th><th>Frames a second</th></tr>
+<tr><td>Whiteout</td><td>67.8 ms</td><td>82.6 ms</td><td>12.3</td></tr>
+<tr><td>Ice Mine</td><td>52.9 ms</td><td>65.4 ms</td><td>15.0</td></tr>
+<tr><td>The Core</td><td>58.3 ms</td><td>75.7 ms</td><td>13.3</td></tr></table></div>
+<p>They are the middle frame of each run, as <a href="https://github.com/sbrown345/monkeyjump">monkeyjump</a> predicts it for firmware 8.26. Whiteout hasn't run on a real watch yet.</p>
+<h2>Twenty more, for views that stay still</h2>
+<p>When the camera doesn't move, each pixel can store more: its distance, the way it faces, how the light on it changes. These suit scopes, security cameras and cutscenes. In a room you walk through they would need new numbers for every step. They run at 46 frames a second in monkeyjump.</p>
+<ul class="stills">
+<li><video muted loop playsinline preload="none" data-src="still/torch.mp4" aria-label="Torch"></video><h3>Torch</h3><p>A beam that catches every brick and rivet as it passes.</p><p class="holds"><b>Stores</b> which way it faces.</p></li>
+<li><video muted loop playsinline preload="none" data-src="still/searchlight.mp4" aria-label="Searchlight from a tower"></video><h3>Searchlight from a tower</h3><p>The beam lies over huts and snow as it would for real.</p><p class="holds"><b>Stores</b> when the beam crosses it, and how brightly.</p></li>
+<li><video muted loop playsinline preload="none" data-src="still/heat.mp4" aria-label="Still warm"></video><h3>Still warm</h3><p>One picture gives thermal, white hot and night vision.</p><p class="holds"><b>Stores</b> how warm it is, and the order of the footprints.</p></li>
+<li><video muted loop playsinline preload="none" data-src="still/blizzard.mp4" aria-label="Lost in the blizzard"></video><h3>Lost in the blizzard</h3><p>The mountain goes first, then the tower. Lit windows get through.</p><p class="holds"><b>Stores</b> how far away it is.</p></li>
+<li><video muted loop playsinline preload="none" data-src="still/flare.mp4" aria-label="Flare"></video><h3>Flare</h3><p>Shadows stretch, swing round and close in.</p><p class="holds"><b>Stores</b> how its light changes as the flare falls.</p></li>
+<li><video muted loop playsinline preload="none" data-src="still/swing.mp4" aria-label="Swinging lamp"></video><h3>Swinging lamp</h3><p>Every shadow in the hall moves with the lamp.</p><p class="holds"><b>Stores</b> how its light changes over one swing.</p></li>
+<li><video muted loop playsinline preload="none" data-src="still/day.mp4" aria-label="Wait for dark"></video><h3>Wait for dark</h3><p>Noon, sunset, night and dawn from one picture.</p><p class="holds"><b>Stores</b> how much sun and how much sky it sees.</p></li>
+<li><video muted loop playsinline preload="none" data-src="still/aurora.mp4" aria-label="Northern lights"></video><h3>Northern lights</h3><p>The snow below lights up with the sky.</p><p class="holds"><b>Stores</b> how far along the curtain it is.</p></li>
+<li><video muted loop playsinline preload="none" data-src="still/sonar.mp4" aria-label="Sonar"></video><h3>Sonar</h3><p>It's pitch dark. A sound goes out and draws the room.</p><p class="holds"><b>Stores</b> how far away it is.</p></li>
+<li><video muted loop playsinline preload="none" data-src="still/patrol.mp4" aria-label="Behind things"></video><h3>Behind things</h3><p>A guard walks behind the crates of a flat picture.</p><p class="holds"><b>Stores</b> how deep in the room it is.</p></li>
+<li><video muted loop playsinline preload="none" data-src="still/power.mp4" aria-label="Power back on"></video><h3>Power back on</h3><p>The current runs down the cable, and the lamps come on as it gets there.</p><p class="holds"><b>Stores</b> how far along the wire it is, and which lamp lights it.</p></li>
+<li><video muted loop playsinline preload="none" data-src="still/cut.mp4" aria-label="Cutting in"></video><h3>Cutting in</h3><p>Someone burns through the door while you wait.</p><p class="holds"><b>Stores</b> where along the cut it is.</p></li>
+<li><video muted loop playsinline preload="none" data-src="still/shield.mp4" aria-label="Force field"></video><h3>Force field</h3><p>You see the shield only where something strikes it.</p><p class="holds"><b>Stores</b> how far it is from the hit.</p></li>
+<li><video muted loop playsinline preload="none" data-src="still/fire.mp4" aria-label="Fire"></video><h3>Fire</h3><p>A whole recorded fire, with its light on the walls.</p><p class="holds"><b>Stores</b> how it flickers over 48 moments.</p></li>
+<li><video muted loop playsinline preload="none" data-src="still/creep.mp4" aria-label="The cold gets in"></video><h3>The cold gets in</h3><p>Frost crawls from a cracked pipe over all you see.</p><p class="holds"><b>Stores</b> when the frost reaches it.</p></li>
+<li><video muted loop playsinline preload="none" data-src="still/flood.mp4" aria-label="Burst pipe"></video><h3>Burst pipe</h3><p>It finds its way round the crates to your feet.</p><p class="holds"><b>Stores</b> when the water arrives.</p></li>
+<li><video muted loop playsinline preload="none" data-src="still/film.mp4" aria-label="Spilled fuel"></video><h3>Spilled fuel</h3><p>Rainbows slide over a puddle that mirrors the crates.</p><p class="holds"><b>Stores</b> how thick the film is.</p></li>
+<li><video muted loop playsinline preload="none" data-src="still/coolant.mp4" aria-label="Living pipes"></video><h3>Living pipes</h3><p>The colour and speed show how the reactor is doing.</p><p class="holds"><b>Stores</b> how far along the pipe it is.</p></li>
+<li><video muted loop playsinline preload="none" data-src="still/caustics.mp4" aria-label="Underwater"></video><h3>Underwater</h3><p>Two pictures are multiplied, so the light never repeats.</p><p class="holds"><b>Stores</b> its place in two sets of ripples.</p></li>
+<li><video muted loop playsinline preload="none" data-src="still/weather.mp4" aria-label="1,500 flakes"></video><h3>1,500 flakes</h3><p>None of them is drawn one by one.</p><p class="holds"><b>Stores</b> where on its flake's path it is.</p></li>
+</ul>
+<h2>What to watch out for</h2>
+<ul class="plain">
+<li><b>It's paint.</b> The water has no depth and the fire doesn't stand up. The rooms, stairs and doors are what is really in 3D.</li>
+<li><b>Memory runs out first.</b> A list of 700 colours takes about 3.5 KB, and the game has 764 KB for everything. Whiteout loads a floor's numbers and colours only when you come near.</li>
+<li><b>It can't be stretched directly.</b> The watch's call that turns and stretches pictures refuses one with its own list, so each is first painted on to an ordinary picture.</li>
+</ul>
+<h2>Not in the game yet</h2>
+<p>Ideas for a snowy mission that haven't been built as places to walk through: climbing the watchtower, a sniper scope, night vision, huts to search, sonar in the mine, a door being cut open, and mountains you can walk towards.</p>
+</main>
+<script type="module">
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, CODES = 256;
+const lists = await (await fetch("walk/lists.json")).json();
+
+async function numbersOf(name) {
+  const picture = new Image();
+  picture.src = "walk/" + name + ".png";
+  await picture.decode();
+  const { width, height } = picture, pen = Object.assign(document.createElement("canvas"), { width, height }).getContext("2d");
+  pen.drawImage(picture, 0, 0);
+  const { data } = pen.getImageData(0, 0, width, height), numbers = new Uint8Array(width * height);
+  for (let i = 0; i < numbers.length; i++) numbers[i] = (data[i * 4] >> 5) << 5 | (data[i * 4 + 1] >> 5) << 2 | data[i * 4 + 2] >> 6;
+  return { width, height, numbers };
+}
+
+function paint(canvas, { width, height, numbers }, colourOf) {
+  if (canvas.width !== width || canvas.height !== height) Object.assign(canvas, { width, height });
+  const pen = canvas.getContext("2d"), image = pen.createImageData(width, height), colours = Uint32Array.from({ length: CODES }, (_, n) => {
+    const c = colourOf(n);
+    return c < 0 ? 0 : 0xff000000 | (c & 255) << 16 | c & 0xff00 | c >> 16;
+  });
+  const out = new Uint32Array(image.data.buffer);
+  for (let i = 0; i < numbers.length; i++) out[i] = colours[numbers[i]];
+  pen.putImageData(image, 0, 0);
+}
+
+async function start(article) {
+  const { map, head, list, from, ms } = lists[article.dataset.effect], stored = await numbersOf(map);
+  const [numbers, coloured, strip] = article.querySelectorAll("canvas"), frame = article.querySelector(".list i"), slider = article.querySelector("input"), pick = article.querySelector(".pick");
+  paint(numbers, stored, (n) => n === 0 ? -1 : (40 + n * 215 / 255 | 0) * 0x010101);
+  paint(strip, { width: list.length, height: 1, numbers: Uint8Array.from({ length: list.length }, (_, i) => i & 255) }, () => -1);
+  const pen = strip.getContext("2d");
+  list.forEach((c, i) => { if (c >= 0) { pen.fillStyle = "#" + c.toString(16).padStart(6, "0"); pen.fillRect(i, 0, 1, 1); } });
+  frame.style.width = (CODES - head.length) / list.length * 100 + "%";
+  slider.max = from.length - 1;
+  const at = (n, step) => n < head.length ? head[n] : list[from[step] + n - head.length];
+  const show = (step) => {
+    paint(coloured, stored, (n) => at(n, step));
+    frame.style.left = from[step] / list.length * 100 + "%";
+  };
+  numbers.addEventListener("pointermove", (e) => {
+    const box = numbers.getBoundingClientRect(), scale = Math.min(box.width / stored.width, box.height / stored.height);
+    const x = Math.floor((e.clientX - box.left - (box.width - stored.width * scale) / 2) / scale), y = Math.floor((e.clientY - box.top - (box.height - stored.height * scale) / 2) / scale);
+    pick.textContent = x >= 0 && y >= 0 && x < stored.width && y < stored.height ? stored.numbers[y * stored.width + x] || "nothing" : "";
+  });
+  numbers.addEventListener("pointerleave", () => { pick.textContent = ""; });
+  let held = calm, seen = false, step = 0, last = 0;
+  slider.addEventListener("input", () => { held = true; step = +slider.value; show(step); });
+  slider.addEventListener("change", () => { if (!calm) setTimeout(() => { held = false; }, 2500); });
+  const tick = (now) => {
+    if (!seen) return;
+    if (!held && now - last >= ms) {
+      last = now;
+      step = (step + 1) % from.length;
+      slider.value = step;
+      show(step);
+    }
+    requestAnimationFrame(tick);
+  };
+  show(calm ? from.length >> 1 : 0);
+  new IntersectionObserver(([entry]) => { const was = seen; seen = entry.isIntersecting; if (seen && !was) requestAnimationFrame(tick); }).observe(article);
+}
+
+const near = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries) if (isIntersecting) { near.unobserve(target); start(target); }
+}, { rootMargin: "400px" });
+for (const article of document.querySelectorAll("[data-effect]")) near.observe(article);
+
+const playing = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries) {
+    if (!isIntersecting) { target.pause(); continue; }
+    target.src ||= target.dataset.src;
+    if (calm) target.controls = true; else target.play().catch(() => {});
+  }
+}, { threshold: .2 });
+for (const video of document.querySelectorAll("video")) playing.observe(video);
+</script>
+</html>
