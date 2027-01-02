@@ -140,6 +140,13 @@
               "slop": { "score": 4, "why": "Five songs, a skeleton drummer and 897 notes. Every instrument is a sum, and the pictures came from an image generator." },
               "clip": { "video": "clips/second-hands.mp4" },
               "page": { "about": "Game / tech demo: a rhythm game. Turn up the sound and play guitar with the ghosts stuck in a pawn shop watch, in time for their midnight gig." }
+            },
+            {
+              "slug": "whiteout-descent", "from": "github:sbrown345/whiteout-descent",
+              "purpose": "Prove that the watch can make up a whole ski mountain from one number and draw it at about 26 frames a second.",
+              "slop": { "score": 5, "why": "A test game. The mountains never run out, but there's one skier, one lake and one sky." },
+              "clip": { "video": "app:media/run.mp4", "still": 0.3 },
+              "credit": "The look of the snow in Whiteout: Descent was learned from frames of Cold Smoke, © 2026 Huisky, under the [MIT licence](https://opensource.org/license/mit)."
             }
           ]
         }

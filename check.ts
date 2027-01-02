@@ -25,11 +25,10 @@ const home = join(tmpdir(), `watch-games-check-${process.pid}`), shots = join(HE
 rmSync(shots, { recursive: true, force: true });
 mkdirSync(shots, { recursive: true });
 const chrome = Bun.spawn([browser, "--headless=new", "--remote-debugging-port=0", `--user-data-dir=${home}`, "--no-first-run", "--mute-audio", "--disable-backgrounding-occluded-windows", "--disable-renderer-backgrounding", "--window-size=1200,900", "about:blank"], { stdout: "ignore", stderr: "ignore" });
-const portFile = Bun.file(join(home, "DevToolsActivePort"));
-while (!(await portFile.exists())) await Bun.sleep(50);
-const port = (await portFile.text()).split("\n")[0];
-
-const [, controlPath] = (await portFile.text()).split("\n");
+// Bun.file remembers a file's size, and the browser makes this one before it writes it.
+const portLines = async () => (await Bun.file(join(home, "DevToolsActivePort")).text().catch(() => "")).split("\n");
+while ((await portLines()).length < 2) await Bun.sleep(50);
+const [port, controlPath] = await portLines();
 const control = new WebSocket(`ws://127.0.0.1:${port}${controlPath}`);
 await new Promise((r) => { control.onopen = r; });
 let asked = 0;
