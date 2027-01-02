@@ -48,6 +48,8 @@ Add an entry to `apps` in a section of [games.json](games.json), then run `bun r
 | `prepare` | A shell command to run in the game's folder before building |
 | `top` | Gives it a banner at the top of the page instead of a card: the label, subtitle and description it has there. Banners follow the order of the file |
 | `credit` | A line for the credits at the foot of the page |
+| `links` | More links for the game's page, each with a `text` and a `url` |
+| `tabs` | `true` puts a private game's own DevTools tabs on its page. Its field names go with them, but not its code |
 | `guide` | A page of this site that explains the app, such as `effects/`. Its page links to it |
 | `watch` | A page of this site with a film of the app being played, such as `playthrough/`. Its page links to it |
 

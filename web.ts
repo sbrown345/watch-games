@@ -16,5 +16,6 @@ const sims = built.map((each) => {
   return session.sim;
 });
 const page = readSettings(settings);
-const made = await exportWeb(sims[0], html, { title: page.title, page, debug: true, noSource: source === "no-source", split: true, sourceDir: dir }, sims.slice(1).map((sim) => ({ sim })));
+// "tabs" is for a private repo: no folder to take code from, so the page gets the game's own DevTools tabs and nothing else.
+const made = await exportWeb(sims[0], html, { title: page.title, page, debug: true, noSource: source === "no-source", split: true, sourceDir: source === "tabs" ? null : dir }, sims.slice(1).map((sim) => ({ sim })));
 console.log(JSON.stringify(made));

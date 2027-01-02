@@ -52,7 +52,7 @@ function sourceOf(from: string): string {
 async function settingsOf(app: App, dir: string, out: string, open: boolean): Promise<PageSettings> {
   const own = join(dir, "web.json");
   const { devtools, ...page } = { ...(existsSync(own) && readJson(own)), ...app.page };
-  if (devtools && open) {
+  if (devtools && (open || app.tabs)) {
     copyFileSync(join(dir, devtools), join(out, "devtools.js"));
     page.devtools = "devtools.js";
   }
@@ -70,6 +70,7 @@ async function settingsOf(app: App, dir: string, out: string, open: boolean): Pr
   if (open) links.unshift({ text: "Source", url: sourceOf(app.from) });
   if (app.watch) links.unshift({ text: "Watch it played", url: `${site.site}${app.watch}` });
   if (app.guide) links.unshift({ text: "How it works", url: `${site.site}${app.guide}` });
+  if (app.links) links.push(...app.links);
   if (app.credit) links.push({ text: "Credits", url: `${site.site}#credits` });
   return { ...page, url: `${site.site}${app.slug}/`, links };
 }
@@ -101,12 +102,13 @@ async function build(app: App) {
   const open = await isPublic(app), settings = join(out, "page.json"), html = join(out, "index.html");
   writeFileSync(settings, JSON.stringify(await settingsOf(app, dir, out, open)));
   // Not the folder: mj would add the game's tests, a second copy of the app for every player to download.
-  const named = open ? await Promise.all(compiled.map(({ prg }) => addNames(prg))) : [];
+  const source = open ? "source" : app.tabs ? "tabs" : "no-source";
+  const named = source !== "no-source" ? await Promise.all(compiled.map(({ prg }) => addNames(prg))) : [];
   const from = compiled.map(({ device, prg }, i) => `${device}=${named[i] ?? prg}`);
   try {
-    const page = await $`bun ${join(HERE, "web.ts")} ${html} ${settings} ${dir} ${open ? "source" : "no-source"} ${from}`.quiet().json() as { sourceFiles: number; beside: string[] };
+    const page = await $`bun ${join(HERE, "web.ts")} ${html} ${settings} ${dir} ${source} ${from}`.quiet().json() as { sourceFiles: number; beside: string[] };
     if (open !== page.sourceFiles > 0) throw new Error(open ? "the page has no source code, though its repo is public" : "the page holds source code, and its repo isn't public");
-    if (open) for (const zip of page.beside) await checkPage(app, dir, html, zip);
+    if (source !== "no-source") for (const zip of page.beside) await checkPage(app, dir, html, zip);
   } finally {
     for (const file of named.flatMap((prg) => [prg, `${prg}.debug.xml`])) rmSync(file);
   }
