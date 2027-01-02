@@ -32,9 +32,11 @@ const STRING = 1;
 // and a debug build can print to the screen and has another app's saves. So this is the release build with its names added.
 export async function addNames(prg: string): Promise<string> {
   const { SECTION } = await import(join(MJ, "src/prg/reader.ts"));
-  const { readSymbolTable } = await import(join(MJ, "src/prg/debugxml.ts"));
-  const names: [id: number, name: string][] = [...readSymbolTable(readFileSync(`${prg}.debug.xml`, "utf8"))];
-  if (!names.length) throw new Error(`${prg}.debug.xml has no names`);
+  const { harvestedApiSymbols, readSymbolTable } = await import(join(MJ, "src/prg/debugxml.ts"));
+  const own: Map<number, string> = readSymbolTable(readFileSync(`${prg}.debug.xml`, "utf8"));
+  if (!own.size) throw new Error(`${prg}.debug.xml has no names`);
+  // mj takes a build with names for a debug build, and those name every Garmin symbol they use.
+  const names: [id: number, name: string][] = [...new Map<number, string>([...harvestedApiSymbols(), ...own])];
   const index = Buffer.alloc(2 + 8 * names.length), strings: Buffer[] = [];
   index.writeUInt16BE(names.length);
   let end = index.length;
